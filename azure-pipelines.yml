@@ -1,0 +1,66 @@
+# Runs the Android tests on a Microsoft-hosted Linux machine with an emulator.
+#
+# NOT YET RUN. Before the first run, add these pipeline variables in Azure DevOps:
+#   APK_URL          (secret) direct download link for Test_App.apk
+#   NORMAL_PASSWORD  (secret)
+#   LOCKED_PASSWORD  (secret)
+
+trigger:
+  - main
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  SYSTEM_IMAGE: system-images;android-34;google_apis;x86_64
+
+steps:
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: "3.13"
+
+  - script: |
+      set -e
+      pip install -r requirements.txt
+      npm ci
+      npm run setup:android
+    displayName: Install Python packages and Appium
+
+  - script: behave --dry-run --no-junit -f progress
+    displayName: Check that every step is defined
+
+  - script: |
+      set -e
+      sudo chmod 666 /dev/kvm
+      SDK="$ANDROID_HOME/cmdline-tools/latest/bin"
+      yes | "$SDK/sdkmanager" --install "$(SYSTEM_IMAGE)" emulator platform-tools > /dev/null
+      echo no | "$SDK/avdmanager" create avd -n ci -k "$(SYSTEM_IMAGE)" -d pixel_6 --force
+      nohup "$ANDROID_HOME/emulator/emulator" -avd ci -no-window -no-audio -no-boot-anim -no-snapshot > emulator.log 2>&1 &
+      "$ANDROID_HOME/platform-tools/adb" wait-for-device
+      timeout 300 bash -c 'until [ "$($ANDROID_HOME/platform-tools/adb shell getprop sys.boot_completed | tr -d "\r")" = "1" ]; do sleep 3; done'
+    displayName: Start the Android emulator
+
+  - script: |
+      set -e
+      curl -fsSL "$APK_URL" -o Test_App.apk
+      nohup npm run appium > appium.log 2>&1 &
+      timeout 60 bash -c 'until curl -fs http://127.0.0.1:4723/status > /dev/null; do sleep 2; done'
+      behave
+    displayName: Run the tests
+    env:
+      APK_URL: $(APK_URL)
+      APP_PATH: Test_App.apk
+      NORMAL_USERNAME: bod@example.com
+      NORMAL_PASSWORD: $(NORMAL_PASSWORD)
+      LOCKED_USERNAME: alice@example.com
+      LOCKED_PASSWORD: $(LOCKED_PASSWORD)
+
+  - task: PublishTestResults@2
+    condition: always()
+    inputs:
+      testResultsFormat: JUnit
+      testResultsFiles: reports/junit/*.xml
+
+  - publish: reports
+    artifact: test-report
+    condition: always()
