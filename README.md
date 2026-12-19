@@ -80,7 +80,7 @@ open reports/allure-report/index.html
 
 In Allure, each scenario has its screen recording attached, a failed step has its screenshot attached, and the tags can be used as filters. Delete `reports/allure-results` before a run to keep older runs out of the report.
 
-The `reports` folder is not in Git. A sample of both reports from a full run (8 of 8 passed, 19 December 2026) is in `docs/sample-report`.
+The `reports` folder is not in Git. A sample of both reports from a full run (8 of 8 passed, 20 December 2026) is in `docs/sample-report`.
 
 ## Project layout
 

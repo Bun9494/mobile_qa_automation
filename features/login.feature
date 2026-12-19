@@ -24,7 +24,7 @@ Feature: Login
 
   # The iOS app has no locked-out message in its source code
   @TC3 @required @negative @android
-  @Login-TC07 @Login-AC04 @P1
+  @Login-TC07 @Login-AC04 @P0
   Scenario: [TC3] Locked-out user cannot log in
     When I log in with the below account:
       | username   | password   |
