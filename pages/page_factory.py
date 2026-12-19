@@ -2,6 +2,8 @@
 from pages import (
     cart_page_adr,
     cart_page_ios,
+    checkout_page_adr,
+    checkout_page_ios,
     login_page_adr,
     login_page_ios,
     products_page_adr,
@@ -15,6 +17,10 @@ PAGES = {
         "products": products_page_adr.ProductsPageAdr,
         "product_details": products_page_adr.ProductDetailsPageAdr,
         "cart": cart_page_adr.CartPageAdr,
+        "address": checkout_page_adr.AddressPageAdr,
+        "payment": checkout_page_adr.PaymentPageAdr,
+        "review": checkout_page_adr.ReviewPageAdr,
+        "complete": checkout_page_adr.CompletePageAdr,
     },
     "ios": {
         "menu": login_page_ios.MenuPageIOS,
@@ -22,6 +28,10 @@ PAGES = {
         "products": products_page_ios.ProductsPageIOS,
         "product_details": products_page_ios.ProductDetailsPageIOS,
         "cart": cart_page_ios.CartPageIOS,
+        "address": checkout_page_ios.AddressPageIOS,
+        "payment": checkout_page_ios.PaymentPageIOS,
+        "review": checkout_page_ios.ReviewPageIOS,
+        "complete": checkout_page_ios.CompletePageIOS,
     },
 }
 
