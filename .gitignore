@@ -1,0 +1,9 @@
+.venv/
+node_modules/
+.appium/
+__pycache__/
+.env
+*.apk
+reports/
+.DS_Store
+INTERVIEW_NOTES.md
