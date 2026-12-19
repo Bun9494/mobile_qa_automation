@@ -1,5 +1,7 @@
 """Gives the steps one object with every page, using the right classes for the platform."""
 from pages import (
+    cart_page_adr,
+    cart_page_ios,
     login_page_adr,
     login_page_ios,
     products_page_adr,
@@ -12,12 +14,14 @@ PAGES = {
         "login": login_page_adr.LoginPageAdr,
         "products": products_page_adr.ProductsPageAdr,
         "product_details": products_page_adr.ProductDetailsPageAdr,
+        "cart": cart_page_adr.CartPageAdr,
     },
     "ios": {
         "menu": login_page_ios.MenuPageIOS,
         "login": login_page_ios.LoginPageIOS,
         "products": products_page_ios.ProductsPageIOS,
         "product_details": products_page_ios.ProductDetailsPageIOS,
+        "cart": cart_page_ios.CartPageIOS,
     },
 }
 
