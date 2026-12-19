@@ -1,0 +1,15 @@
+{
+  "address": {
+    "full_name": "Zoe Tester",
+    "address_line_1": "1 High Street",
+    "city": "Truro",
+    "zip_code": "12345",
+    "country": "United Kingdom"
+  },
+  "card": {
+    "name": "Zoe Tester",
+    "number": "4111111111111111",
+    "expiration": "1230",
+    "security_code": "123"
+  }
+}

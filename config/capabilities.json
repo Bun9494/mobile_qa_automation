@@ -1,0 +1,20 @@
+{
+  "android": {
+    "platformName": "Android",
+    "appium:automationName": "UiAutomator2",
+    "appium:appPackage": "com.saucelabs.mydemoapp.android",
+    "appium:appActivity": "com.saucelabs.mydemoapp.android.view.activities.SplashActivity",
+    "appium:appWaitActivity": "*",
+    "appium:noReset": false,
+    "appium:newCommandTimeout": 120,
+    "appium:adbExecTimeout": 90000,
+    "appium:uiautomator2ServerInstallTimeout": 90000
+  },
+  "ios": {
+    "platformName": "iOS",
+    "appium:automationName": "XCUITest",
+    "appium:bundleId": "com.saucelabs.mydemo.app.ios",
+    "appium:noReset": false,
+    "appium:newCommandTimeout": 120
+  }
+}
