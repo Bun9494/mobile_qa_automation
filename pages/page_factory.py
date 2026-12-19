@@ -1,0 +1,30 @@
+"""Gives the steps one object with every page, using the right classes for the platform."""
+from pages import (
+    login_page_adr,
+    login_page_ios,
+    products_page_adr,
+    products_page_ios,
+)
+
+PAGES = {
+    "android": {
+        "menu": login_page_adr.MenuPageAdr,
+        "login": login_page_adr.LoginPageAdr,
+        "products": products_page_adr.ProductsPageAdr,
+        "product_details": products_page_adr.ProductDetailsPageAdr,
+    },
+    "ios": {
+        "menu": login_page_ios.MenuPageIOS,
+        "login": login_page_ios.LoginPageIOS,
+        "products": products_page_ios.ProductsPageIOS,
+        "product_details": products_page_ios.ProductDetailsPageIOS,
+    },
+}
+
+
+class PageFactory:
+    """Example: context.pages.login is LoginPageAdr on Android and LoginPageIOS on iOS."""
+
+    def __init__(self, driver, platform):
+        for name, page_class in PAGES[platform].items():
+            setattr(self, name, page_class(driver))
