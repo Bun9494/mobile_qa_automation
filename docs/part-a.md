@@ -1,7 +1,7 @@
 # Part A: Requirements, test cases and bugs
 
 **App:** Sauce Labs My Demo App for Android 2.2.0
-**Tested on:** Android 17 emulator (Pixel 10 Pro XL), 17 to 19 December 2026
+**Tested on:** Android 17 emulator (Pixel 10 Pro XL), 17 to 20 December 2026
 
 ## 1. Requirements
 
@@ -129,16 +129,20 @@ Each case starts logged in as the normal user, with one Sauce Labs Backpack in t
 |  | **Checkout-TC20**<br><sub>Req: Checkout 4</sub> | **Spaces only in required address fields**<br>1. Enter the address.<br>2. Tap To Payment. | Full Name = 3 spaces, rest valid. Then all 5 required fields = 3 spaces | P2 | To automate | • Red error on each field that holds only spaces.<br>• User stays on the address screen. | Pass |
 |  | **Checkout-TC21**<br><sub>Req: Checkout 4</sub> | **Name and address with symbols**<br>1. Enter the address.<br>2. Tap To Payment. | Full Name = `Zoe O'Brien-Smith`, Address Line 1 = `Apt #4, 1 High St.`, rest valid | P2 | To automate | • The address is accepted.<br>• Payment screen is shown. | Pass |
 | **Error scenario** | **Checkout-TC22**<br><sub>Req: Checkout 7</sub> | **App in background during payment**<br>1. Enter the card on the payment screen.<br>2. Put the app in the background for 60 seconds.<br>3. Open the app again. | valid card | P2 | Manual | • Payment screen is shown.<br>• The details are kept. | Pass |
+|  | **Checkout-TC23**<br><sub>Req: Checkout 1</sub> | **App closed and opened again during checkout**<br>1. Add a product and go to the address screen.<br>2. Fill in the address.<br>3. Close the app completely.<br>4. Open the app again. | normal user, valid address | P2 | Manual | • The app opens without a crash.<br>• The user can start checkout again. | Pass<br><sub>The cart was emptied and the user was logged out. See the product owner questions.</sub> |
+|  | **Checkout-TC24**<br><sub>Req: Checkout 9</sub> | **Place Order tapped twice quickly**<br>1. Go to the review screen.<br>2. Double-tap Place Order. | valid address, valid card | P1 | Manual | • Checkout Complete is shown once.<br>• The app does not crash or freeze. | Pass<br><sub>The app has no order history, so a second order cannot be ruled out.</sub> |
+|  | **Checkout-TC25**<br><sub>Req: Checkout 9</sub> | **Back button after the order is placed**<br>1. Place an order.<br>2. On Checkout Complete, press the phone's Back button. | valid address, valid card | P1 | After fix | • The review screen is not shown again.<br>• The same order cannot be placed again. | **Fail**<br>BUG-09 |
+|  | **Checkout-TC26**<br><sub>Req: Checkout 4</sub> | **Phone rotated on the address screen**<br>1. Fill in the address.<br>2. Rotate the phone to landscape, then back. | valid address | P2 | Manual | • The entered values are kept. | Pass<br><sub>The app stays in portrait.</sub> |
 
 ### Not covered
 
 These were left out on purpose, to keep to Login and Checkout.
 
 - **Products catalogue.** It was explored but no test cases were designed for it. BUG-01 was found there, and sorting by price is automated as B2.
-- **Cart housekeeping.** Remove Item, Go Shopping, the cart icon on each screen, and whether the cart is kept after the app is closed.
+- **Cart housekeeping.** Remove Item, Go Shopping, and the cart icon on each screen.
 - **Billing address option** on the payment screen.
-- **Less common checkout paths.** Placing an order while offline, going back through the checkout screens, the same product in two colours, and very large quantities.
-- **Other devices.** Only one Android emulator was used. iOS, tablets and screen rotation were not tested.
+- **Less common checkout paths.** Placing an order while offline, the Back button on the address and payment screens, the same product in two colours, and very large quantities.
+- **Other devices.** Only one Android emulator was used. iOS and tablets were not tested.
 
 ## 3. Bugs
 
@@ -152,6 +156,7 @@ These were left out on purpose, to keep to Login and Checkout.
 | BUG-06 | Cart still holds the order on the Checkout Complete screen | Checkout | Medium | P1 |
 | BUG-07 | Locked-out check matches part of the username | Login | Medium | P2 |
 | BUG-08 | "Username is required" stays after a username is entered | Login | Low | P2 |
+| BUG-09 | Back from Checkout Complete returns to the review screen, and the order can be placed again | Checkout | Medium | P1 |
 
 ### BUG-01: [P0][Products] App crashes when opening products at some positions in the list
 
@@ -309,6 +314,25 @@ These were left out on purpose, to keep to Login and Checkout.
 **Actual:** It stays under the filled-in username, next to the locked-out message.
 
 <img src="screenshots/bug-08-old-error-stays.png" alt="Old error next to a filled-in username" width="240">
+
+### BUG-09: [P1][Checkout] Back from Checkout Complete returns to the review screen, and the order can be placed again
+
+| Severity | Priority | Area | Reproducibility | Found by |
+|---|---|---|---|---|
+| Medium | P1 | Checkout | Always, 3 of 3 | Checkout-TC25 |
+
+**Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
+**Impact:** A customer who presses Back after ordering can place the same order a second time.
+
+**Steps**
+1. Add a product, go through checkout and tap Place Order.
+2. On Checkout Complete, press the phone's Back button.
+3. Tap Place Order.
+
+**Expected:** Back leaves checkout, for example to the Products screen. The order that was just placed cannot be placed again.
+**Actual:** The review screen is shown again with the same order and the Place Order button. Tapping it shows Checkout Complete a second time.
+
+<img src="screenshots/bug-09-checkout-complete.png" alt="Checkout Complete" width="240"> <img src="screenshots/bug-09-back-on-review.png" alt="Review screen after Back" width="240">
 
 ### Observations
 
