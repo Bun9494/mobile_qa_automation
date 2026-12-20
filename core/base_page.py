@@ -19,8 +19,8 @@ class BasePage:
             EC.visibility_of_element_located(locator), f"Not visible: {locator}"
         )
 
-    def tap(self, locator):
-        self.wait().until(EC.element_to_be_clickable(locator), f"Not tappable: {locator}").click()
+    def click(self, locator):
+        self.wait().until(EC.element_to_be_clickable(locator), f"Not clickable: {locator}").click()
 
     def text_of(self, locator):
         return self.wait_until_visible(locator).text
@@ -44,7 +44,7 @@ class BasePage:
         if self.driver.is_keyboard_shown():
             self.driver.hide_keyboard()
 
-    def is_open(self, timeout=None):
+    def title_is_visible(self, timeout=None):
         return self.is_visible(self.TITLE, timeout or self.TIMEOUT)
 
     def scroll_to(self, locator):

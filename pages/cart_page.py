@@ -3,8 +3,12 @@ from core.base_page import BasePage
 
 
 class CartPage(BasePage):
-    PRODUCT_NAME = PRODUCT_PRICE = CHECKOUT = None
+    # ---------- Locators: each platform file fills these in ----------
+    PRODUCT_NAME = None
+    PRODUCT_PRICE = None
+    CHECKOUT = None
 
+    # ---------- Actions ----------
     def product_name(self):
         return self.text_of(self.PRODUCT_NAME)
 
@@ -12,4 +16,4 @@ class CartPage(BasePage):
         return self.text_of(self.PRODUCT_PRICE)
 
     def proceed_to_checkout(self):
-        self.tap(self.CHECKOUT)
+        self.click(self.CHECKOUT)

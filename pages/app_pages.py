@@ -9,6 +9,10 @@ from pages import (
     products_page_adr,
     products_page_ios,
 )
+from pages.cart_page import CartPage
+from pages.checkout_page import AddressPage, CompletePage, PaymentPage, ReviewPage
+from pages.login_page import LoginPage, MenuPage
+from pages.products_page import ProductDetailsPage, ProductsPage
 
 PAGES = {
     "android": {
@@ -36,9 +40,20 @@ PAGES = {
 }
 
 
-class PageFactory:
-    """Example: context.pages.login is LoginPageAdr on Android and LoginPageIOS on iOS."""
+class AppPages:
+    """Example: context.pages.login is LoginPageAdr on Android and LoginPageIOS on iOS.
+
+    Each page is written out with its type, so the editor can jump to its methods.
+    """
 
     def __init__(self, driver, platform):
-        for name, page_class in PAGES[platform].items():
-            setattr(self, name, page_class(driver))
+        pages = PAGES[platform]
+        self.menu: MenuPage = pages["menu"](driver)
+        self.login: LoginPage = pages["login"](driver)
+        self.products: ProductsPage = pages["products"](driver)
+        self.product_details: ProductDetailsPage = pages["product_details"](driver)
+        self.cart: CartPage = pages["cart"](driver)
+        self.address: AddressPage = pages["address"](driver)
+        self.payment: PaymentPage = pages["payment"](driver)
+        self.review: ReviewPage = pages["review"](driver)
+        self.complete: CompletePage = pages["complete"](driver)

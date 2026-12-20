@@ -1,18 +1,20 @@
+# Run this file:      .venv/bin/behave features/checkout.feature
+# Run one scenario:   .venv/bin/behave --tags=@B1
+# Device and users come from .env (see README)
+
 @checkout @regression
 Feature: Checkout
   Logged-in users enter an address and payment details, then place the order.
 
   Background:
-    Given I have a product in the cart
+    Given I have the product "Sauce Labs Backpack" in the cart
     And I proceed to checkout
     And I log in with the below account:
       | username   | password   |
       | normal     | normal     |
     And I am on the address screen
 
-  # iOS shows one alert at a time instead of an error on each field
-  @TC5 @required @negative @android
-  @Checkout-TC07 @Checkout-AC04 @P1
+  @TC5 @Checkout-TC07 @P1 @android @ios
   Scenario: [TC5] Required address fields cannot be empty
     When I continue to payment without an address
     Then these address fields show an error:
@@ -24,8 +26,7 @@ Feature: Checkout
       | Country        |
     And I am still on the address screen
 
-  @B1 @bonus @positive @smoke @e2e @android @ios
-  @Checkout-TC03 @Checkout-AC09 @P0
+  @B1 @Checkout-TC03 @P0 @smoke @e2e @android @ios
   Scenario: [B1] Complete an order
     When I enter a valid address
     And I enter valid payment details

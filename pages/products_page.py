@@ -16,14 +16,25 @@ def join_lists(seen, visible):
 
 
 class ProductsPage(BasePage):
-    PRODUCT_IMAGE = PRICE = SORT = SORT_PRICE_ASCENDING = None
+    # ---------- Locators: each platform file fills these in ----------
+    PRICE = None
+    SORT = None
+    SORT_PRICE_ASCENDING = None
 
-    def open_first_product(self):
-        self.tap(self.PRODUCT_IMAGE)
+    # ---------- Actions ----------
+    def product_named(self, name):
+        """The locator of one product in the list. Each platform builds it its own way."""
+        raise NotImplementedError
+
+    def open_product(self, name):
+        """Example: open_product("Sauce Labs Backpack")"""
+        product = self.product_named(name)
+        self.scroll_to(product)
+        self.click(product)
 
     def sort_by_price_ascending(self):
-        self.tap(self.SORT)
-        self.tap(self.SORT_PRICE_ASCENDING)
+        self.click(self.SORT)
+        self.click(self.SORT_PRICE_ASCENDING)
         self.wait_until_visible(self.PRICE)
 
     def all_prices(self):
@@ -41,14 +52,24 @@ class ProductsPage(BasePage):
         visible = [to_number(e.text) for e in self.driver.find_elements(*self.PRICE)]
         return join_lists(prices, visible)
 
+    def wait_until_app_is_ready(self):
+        """Waits for the first screen after the app starts. Each platform does it its own way."""
+        raise NotImplementedError
+
     def scroll_down(self):
         """Scrolls part of a screen. Returns False at the end of the list."""
         raise NotImplementedError
 
 
 class ProductDetailsPage(BasePage):
-    NAME = PRICE = ADD_TO_CART = CART = CART_BADGE = None
+    # ---------- Locators: each platform file fills these in ----------
+    NAME = None
+    PRICE = None
+    ADD_TO_CART = None
+    CART = None
+    CART_BADGE = None
 
+    # ---------- Actions ----------
     def name(self):
         return self.text_of(self.NAME)
 
@@ -56,10 +77,10 @@ class ProductDetailsPage(BasePage):
         return self.text_of(self.PRICE)
 
     def add_to_cart(self):
-        self.tap(self.ADD_TO_CART)
+        self.click(self.ADD_TO_CART)
 
     def cart_badge(self):
         return self.text_of(self.CART_BADGE)
 
     def open_cart(self):
-        self.tap(self.CART)
+        self.click(self.CART)

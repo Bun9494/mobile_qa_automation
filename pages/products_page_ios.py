@@ -1,18 +1,25 @@
-"""Products pages on iOS: the locators, and what only iOS does."""
-from appium.webdriver.common.appiumby import AppiumBy
+"""Products pages on iOS: the locators, and what only iOS does.
 
-from core.ios_page import IOSPage, button, by_id, text_in
+NOT YET RUN. The locators mirror the Android page and assume the iOS build
+uses the same identifiers as accessibility IDs. Check them in Appium Inspector
+before the first iOS run.
+"""
+from core.ios_page import IOSPage, by_accessibility_id, by_accessibility_id_and_text, by_text
 from pages.products_page import ProductDetailsPage, ProductsPage
 
 
 class ProductsPageIOS(IOSPage, ProductsPage):
-    TITLE = by_id("Catalog-screen")
-    PRODUCT_IMAGE = by_id("Product Image")
-    PRICE = by_id("Product Price")
-    SORT = AppiumBy.IOS_PREDICATE, "type == 'XCUIElementTypeButton' AND name CONTAINS 'Sort'"
-    SORT_PRICE_ASCENDING = button("Price - Ascending")
+    # ---------- Locators ----------
+    TITLE = by_accessibility_id_and_text("productTV", "Products")
+    PRICE = by_accessibility_id("priceTV")
+    SORT = by_accessibility_id("sortIV")
+    SORT_PRICE_ASCENDING = by_text("Price - Ascending")
 
-    def wait_until_ready(self):
+    # ---------- iOS-only behaviour ----------
+    def product_named(self, name):
+        return by_accessibility_id_and_text("titleTV", name)
+
+    def wait_until_app_is_ready(self):
         self.wait_until_visible(self.TITLE, timeout=40)
 
     def scroll_down(self):
@@ -22,12 +29,10 @@ class ProductsPageIOS(IOSPage, ProductsPage):
 
 
 class ProductDetailsPageIOS(IOSPage, ProductDetailsPage):
-    TITLE = by_id("ProductDetails-screen")
-    NAME = text_in("ProductDetails-screen", 1)
-    PRICE = by_id("Price")
-    ADD_TO_CART = by_id("AddToCart")
-    CART = by_id("Cart-tab-item")
-    CART_BADGE = (
-        AppiumBy.IOS_PREDICATE,
-        "type == 'XCUIElementTypeStaticText' AND label MATCHES '[0-9]+' AND name != 'Amount'",
-    )
+    # ---------- Locators ----------
+    TITLE = by_accessibility_id("productHeightLightsTV")
+    NAME = by_accessibility_id("productTV")
+    PRICE = by_accessibility_id("priceTV")
+    ADD_TO_CART = by_accessibility_id("cartBt")
+    CART = by_accessibility_id("cartRL")
+    CART_BADGE = by_accessibility_id("cartTV")

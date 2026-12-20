@@ -6,8 +6,9 @@ import re
 import allure
 
 from config import settings
+from core.context import AppContext
 from core.driver import create_driver
-from pages.page_factory import PageFactory
+from pages.app_pages import AppPages
 
 REPORTS = settings.ROOT / "reports"
 logger = logging.getLogger(__name__)
@@ -18,7 +19,7 @@ VIDEO_OPTIONS = {
 }
 
 
-def before_all(context):
+def before_all(context: AppContext):
     REPORTS.mkdir(exist_ok=True)
     logging.basicConfig(
         filename=REPORTS / "test.log",
@@ -29,15 +30,15 @@ def before_all(context):
     context.platform = settings.get_platform()
 
 
-def before_scenario(context, scenario):
+def before_scenario(context: AppContext, scenario):
     # A scenario runs only on the platforms it is tagged with: @android, @ios or both.
     if context.platform not in scenario.effective_tags:
         scenario.skip(f"Not tagged @{context.platform}")
         return
     logger.info("Scenario: %s", scenario.name)
     context.driver = create_driver(context.platform)
-    context.pages = PageFactory(context.driver, context.platform)
-    context.pages.products.wait_until_ready()
+    context.pages = AppPages(context.driver, context.platform)
+    context.pages.products.wait_until_app_is_ready()
     context.recording = False
     if settings.RECORD_VIDEO:
         try:
@@ -47,7 +48,7 @@ def before_scenario(context, scenario):
             logger.warning("Screen recording did not start: %s", error)
 
 
-def after_step(context, step):
+def after_step(context: AppContext, step):
     if step.status.name in ("failed", "error") and getattr(context, "driver", None):
         logger.error("Failed step: %s", step.name)
         folder = REPORTS / "screenshots"
@@ -58,7 +59,7 @@ def after_step(context, step):
         allure.attach.file(str(path), name="Screen at failure", attachment_type=allure.attachment_type.PNG)
 
 
-def _save_video(context, scenario):
+def _save_video(context: AppContext, scenario):
     try:
         video = context.driver.stop_recording_screen()
     except Exception as error:
@@ -71,7 +72,7 @@ def _save_video(context, scenario):
     allure.attach.file(str(path), name="Screen recording", attachment_type=allure.attachment_type.MP4)
 
 
-def after_scenario(context, scenario):
+def after_scenario(context: AppContext, scenario):
     if getattr(context, "driver", None):
         if getattr(context, "recording", False):
             _save_video(context, scenario)

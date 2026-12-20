@@ -1,34 +1,23 @@
 """What every iOS page needs: ways to find elements, and scrolling.
 
-NOT YET RUN: needs a Mac with Xcode and an iOS simulator.
-All iOS locators come from https://github.com/saucelabs/my-demo-app-ios
+NOT YET RUN: needs a Mac with Xcode, an iOS simulator and an iOS build of the app.
 """
 from appium.webdriver.common.appiumby import AppiumBy
 
 from core.base_page import BasePage
 
 
-def by_id(name):
+def by_accessibility_id(name):
     return AppiumBy.ACCESSIBILITY_ID, name
 
 
-def button(label):
-    return AppiumBy.IOS_PREDICATE, f"type == 'XCUIElementTypeButton' AND label == '{label}'"
+def by_text(label):
+    return AppiumBy.IOS_PREDICATE, f"label == '{label}'"
 
 
-def text(label):
-    return AppiumBy.IOS_PREDICATE, f"type == 'XCUIElementTypeStaticText' AND label == '{label}'"
-
-
-def text_in(screen, position):
-    return (
-        AppiumBy.IOS_CLASS_CHAIN,
-        f"**/*[`name == '{screen}'`]/**/XCUIElementTypeStaticText[{position}]",
-    )
-
-
-def field(placeholder):
-    return AppiumBy.IOS_PREDICATE, f"placeholderValue == '{placeholder}'"
+def by_accessibility_id_and_text(name, text):
+    """Some screens reuse the same id, so the screen title is found by id and text together."""
+    return AppiumBy.IOS_PREDICATE, f"name == '{name}' AND label == '{text}'"
 
 
 class IOSPage(BasePage):

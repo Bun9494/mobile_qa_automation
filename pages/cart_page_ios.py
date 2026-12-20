@@ -1,18 +1,16 @@
-"""Cart pages on iOS: the locators, and what only iOS does."""
-from appium.webdriver.common.appiumby import AppiumBy
+"""Cart pages on iOS: the locators.
 
-from core.ios_page import IOSPage, by_id
+NOT YET RUN. The locators mirror the Android page and assume the iOS build
+uses the same identifiers as accessibility IDs. Check them in Appium Inspector
+before the first iOS run.
+"""
+from core.ios_page import IOSPage, by_accessibility_id, by_accessibility_id_and_text
 from pages.cart_page import CartPage
 
 
 class CartPageIOS(IOSPage, CartPage):
-    TITLE = by_id("Cart-screen")
-    PRODUCT_NAME = (
-        AppiumBy.IOS_PREDICATE,
-        "type == 'XCUIElementTypeStaticText' AND label BEGINSWITH 'Sauce Labs'",
-    )
-    PRODUCT_PRICE = (
-        AppiumBy.IOS_PREDICATE,
-        "type == 'XCUIElementTypeStaticText' AND label BEGINSWITH '$'",
-    )
-    CHECKOUT = by_id("ProceedToCheckout")
+    # ---------- Locators ----------
+    TITLE = by_accessibility_id_and_text("productTV", "My Cart")
+    PRODUCT_NAME = by_accessibility_id("titleTV")
+    PRODUCT_PRICE = by_accessibility_id("priceTV")
+    CHECKOUT = by_accessibility_id("cartBt")

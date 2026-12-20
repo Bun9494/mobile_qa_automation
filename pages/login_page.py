@@ -3,23 +3,41 @@ from core.base_page import BasePage
 
 
 class MenuPage(BasePage):
-    OPEN_MENU = LOG_IN = None
+    # ---------- Locators: each platform file fills these in ----------
+    OPEN_MENU = None
+    LOG_IN = None
 
+    # ---------- Actions ----------
     def open_login(self):
-        self.tap(self.OPEN_MENU)
-        self.tap(self.LOG_IN)
+        self.click(self.OPEN_MENU)
+        self.click(self.LOG_IN)
 
 
 class LoginPage(BasePage):
-    USERNAME = PASSWORD = SUBMIT = None
+    # ---------- Locators: each platform file fills these in ----------
+    USERNAME = None
+    PASSWORD = None
+    SUBMIT = None
+    USERNAME_ERROR = None
+    PASSWORD_ERROR = None
 
+    # ---------- Actions ----------
     def log_in(self, username, password):
         """An empty value leaves that field untouched."""
         if username:
             self.type_into(self.USERNAME, username)
         if password:
             self.type_into(self.PASSWORD, password)
-        self.tap(self.SUBMIT)
+        self.click(self.SUBMIT)
 
     def error_message(self):
-        raise NotImplementedError
+        """The message appears under the username or under the password."""
+
+        def message(driver):
+            for locator in (self.USERNAME_ERROR, self.PASSWORD_ERROR):
+                for element in driver.find_elements(*locator):
+                    if element.text:
+                        return element.text
+            return False
+
+        return self.wait().until(message, "No login error was shown")

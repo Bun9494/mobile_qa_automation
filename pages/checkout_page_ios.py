@@ -1,38 +1,57 @@
-"""Checkout pages on iOS: the locators, and what only iOS does."""
-from core.ios_page import IOSPage, button, field, text
+"""Checkout pages on iOS: the locators.
+
+NOT YET RUN. The locators mirror the Android page and assume the iOS build
+uses the same identifiers as accessibility IDs. Check them in Appium Inspector
+before the first iOS run.
+"""
+from core.ios_page import IOSPage, by_accessibility_id, by_accessibility_id_and_text
 from pages.checkout_page import AddressPage, CompletePage, PaymentPage, ReviewPage
 
 
 class AddressPageIOS(IOSPage, AddressPage):
-    TITLE = text("Enter a shipping address")
+    # ---------- Locators ----------
+    TITLE = by_accessibility_id_and_text("enterShippingAddressTV", "Enter a shipping address")
     FIELDS = {
-        "full_name": field("Rebecca Winter"),
-        "address_line_1": field("Mandorley 112"),
-        "city": field("Truro"),
-        "zip_code": field("89750"),
-        "country": field("United Kingdom"),
+        "full_name": by_accessibility_id("fullNameET"),
+        "address_line_1": by_accessibility_id("address1ET"),
+        "city": by_accessibility_id("cityET"),
+        "zip_code": by_accessibility_id("zipET"),
+        "country": by_accessibility_id("countryET"),
     }
-    TO_PAYMENT = button("To Payment")
-
-    def field_has_error(self, field_label):
-        raise NotImplementedError("iOS shows one alert at a time, so TC5 is Android only")
+    ERRORS = {
+        "Full Name": (
+            by_accessibility_id("fullNameErrorTV"),
+            by_accessibility_id("fullNameErrorIV"),
+        ),
+        "Address Line 1": (
+            by_accessibility_id("address1ErrorTV"),
+            by_accessibility_id("address1ErrorIV"),
+        ),
+        "City": (by_accessibility_id("cityErrorTV"), by_accessibility_id("cityIV")),
+        "Zip Code": (by_accessibility_id("zipErrorTV"), by_accessibility_id("zipIV")),
+        "Country": (by_accessibility_id("countryErrorTV"), by_accessibility_id("countryIV")),
+    }
+    TO_PAYMENT = by_accessibility_id("paymentBtn")
 
 
 class PaymentPageIOS(IOSPage, PaymentPage):
-    TITLE = text("Enter a payment method")
+    # ---------- Locators ----------
+    TITLE = by_accessibility_id("enterPaymentMethodTV")
     FIELDS = {
-        "name": field("Maxim Winter"),
-        "number": field("3258 1265 7568 7896"),
-        "expiration": field("03/25"),
-        "security_code": field("123"),
+        "name": by_accessibility_id("nameET"),
+        "number": by_accessibility_id("cardNumberET"),
+        "expiration": by_accessibility_id("expirationDateET"),
+        "security_code": by_accessibility_id("securityCodeET"),
     }
-    REVIEW_ORDER = button("Review Order")
+    REVIEW_ORDER = by_accessibility_id("paymentBtn")
 
 
 class ReviewPageIOS(IOSPage, ReviewPage):
-    TITLE = text("Review your order")
-    PLACE_ORDER = button("Place Order")
+    # ---------- Locators ----------
+    TITLE = by_accessibility_id_and_text("enterShippingAddressTV", "Review your order")
+    PLACE_ORDER = by_accessibility_id("paymentBtn")
 
 
 class CompletePageIOS(IOSPage, CompletePage):
-    TITLE = text("Checkout Complete")
+    # ---------- Locators ----------
+    TITLE = by_accessibility_id("completeTV")
