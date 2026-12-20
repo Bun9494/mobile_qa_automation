@@ -1,7 +1,7 @@
 # Part A: Requirements, test cases and bugs
 
 **App:** Sauce Labs My Demo App for Android 2.2.0
-**Tested on:** Android 17 emulator (Pixel 10 Pro XL), 17 to 20 December 2026
+**Tested on:** Android 17 emulator (Pixel 10 Pro XL), 17 to 21 December 2026
 
 ## 1. Requirements
 
@@ -113,7 +113,7 @@ Each case starts logged in as the normal user, with one Sauce Labs Backpack in t
 |  | **Checkout-TC04**<br><sub>Req: Checkout 3</sub> | **Login required before checkout**<br>1. Start logged out.<br>2. Tap Proceed To Checkout.<br>3. Log in. | normal user | P0 | To automate | • Login is shown first.<br>• After login, the address screen is shown. | Pass |
 |  | **Checkout-TC05**<br><sub>Req: Checkout 5</sub> | **Required address fields only**<br>1. Enter the address.<br>2. Tap To Payment. | valid address, with Address Line 2 and State/Region = *(empty)* | P2 | To automate | • Payment screen is shown. | Pass |
 |  | **Checkout-TC06**<br><sub>Req: Checkout 8</sub> | **Chosen colour and quantity on the review screen**<br>1. Add the product and start checkout.<br>2. Enter the address and the card.<br>3. Look at the review screen. | Sauce Labs Backpack, colour = blue, quantity = 3, valid address, valid card | P1 | To automate | • The product is shown in blue.<br>• 3 items are shown.<br>• Total is $95.96, including $5.99 delivery. | Pass |
-| **Negative** | **Checkout-TC07**<br><sub>Req: Checkout 4</sub> | **Empty address**<br>1. Leave the address fields empty.<br>2. Tap To Payment. | all address fields = *(empty)* | P1 | Automated<br><sub>[TC5](../features/checkout.feature)</sub> | • Red error on each of the 5 required fields.<br>• User stays on the address screen. | Pass<br><sub>Country message is cut off: "Please provide your".</sub> |
+| **Negative** | **Checkout-TC07**<br><sub>Req: Checkout 4</sub> | **Empty address**<br>1. Leave the address fields empty.<br>2. Tap To Payment. | all address fields = *(empty)* | P1 | Automated<br><sub>[TC5](../features/checkout.feature)</sub> | • Red error on each of the 5 required fields.<br>• User stays on the address screen. | Pass<br><sub>The Zip Code and Country messages are incomplete. See BUG-10.</sub> |
 |  | **Checkout-TC08**<br><sub>Req: Checkout 7</sub> | **Incomplete card number**<br>1. Enter the card.<br>2. Tap Review Order. | valid card, except card number = 4111 | P1 | After fix | • Card number error is shown. | **Fail**<br>BUG-03 |
 |  | **Checkout-TC09**<br><sub>Req: Checkout 7</sub> | **Expired card**<br>1. Enter the card.<br>2. Tap Review Order. | valid card, except expiration date = 01/20 | P1 | After fix | • Expiration date error is shown. | **Fail**<br>BUG-03 |
 |  | **Checkout-TC10**<br><sub>Req: Checkout 4</sub> | **Each required address field empty on its own**<br>1. Enter the address.<br>2. Tap To Payment.<br>3. Repeat for each of the 5 required fields. | valid address, except one required field = *(empty)* | P1 | To automate | • Red error on the empty field only.<br>• User stays on the address screen. | Pass |
@@ -157,6 +157,7 @@ These were left out on purpose, to keep to Login and Checkout.
 | BUG-07 | Locked-out check matches part of the username | Login | Medium | P2 |
 | BUG-08 | "Username is required" stays after a username is entered | Login | Low | P2 |
 | BUG-09 | Back from Checkout Complete returns to the review screen, and the order can be placed again | Checkout | Medium | P1 |
+| BUG-10 | Error messages for Zip Code and Country are incomplete | Checkout | Low | P2 |
 
 ### BUG-01: [P0][Products] App crashes when opening products at some positions in the list
 
@@ -167,7 +168,7 @@ These were left out on purpose, to keep to Login and Checkout.
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
 **Impact:** Customers cannot view or buy most products, and the cart is lost.
 
-**Steps**
+**Steps to reproduce**
 1. Open the app and stay on the Products screen.
 2. Tap the picture of the 2nd product, Sauce Labs Backpack (green).
 
@@ -187,7 +188,7 @@ These were left out on purpose, to keep to Login and Checkout.
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
 **Impact:** Anyone can log in to any account without knowing the password.
 
-**Steps**
+**Steps to reproduce**
 1. Open Menu > Log In.
 2. Enter bod@example.com and the password `wrongpass`.
 3. Tap Login.
@@ -208,7 +209,7 @@ These were left out on purpose, to keep to Login and Checkout.
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
 **Impact:** Orders are placed with payment details that cannot be charged.
 
-**Steps**
+**Steps to reproduce**
 1. Add a product, log in and enter a valid address.
 2. Enter card number `4111`, expiration date `01/20` and security code `12`.
 3. Tap Review Order, then Place Order.
@@ -229,7 +230,7 @@ These were left out on purpose, to keep to Login and Checkout.
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
 **Impact:** The full card number can be read by anyone who sees the screen or a screenshot of it. Nothing stops working, but card data must not be shown, so it is fixed first.
 
-**Steps**
+**Steps to reproduce**
 1. Check out with card number 4111 1111 1111 1111.
 2. Look at Payment Method on the review screen.
 
@@ -247,7 +248,7 @@ These were left out on purpose, to keep to Login and Checkout.
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
 **Impact:** Customers in countries with letters in the postcode, such as the United Kingdom, cannot enter their address.
 
-**Steps**
+**Steps to reproduce**
 1. Go to the address screen.
 2. Tap Zip Code and try to type the UK postcode TR1 2AB.
 
@@ -265,7 +266,7 @@ These were left out on purpose, to keep to Login and Checkout.
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
 **Impact:** A customer can place the same order twice by mistake.
 
-**Steps**
+**Steps to reproduce**
 1. Complete an order.
 2. On Checkout Complete, tap the cart icon instead of Continue Shopping.
 
@@ -283,7 +284,7 @@ These were left out on purpose, to keep to Login and Checkout.
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
 **Impact:** Users whose username contains a locked-out username are refused. The lock can also be passed by changing a capital letter.
 
-**Steps**
+**Steps to reproduce**
 1. Open Menu > Log In.
 2. Enter `alice@example.com d` and the valid password.
 3. Tap Login.
@@ -304,7 +305,7 @@ These were left out on purpose, to keep to Login and Checkout.
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
 **Impact:** The screen shows an error that no longer applies, which can confuse the user.
 
-**Steps**
+**Steps to reproduce**
 1. Open Menu > Log In.
 2. Tap Login with both fields empty.
 3. Enter `alice@example.com d` and the valid password.
@@ -324,7 +325,7 @@ These were left out on purpose, to keep to Login and Checkout.
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
 **Impact:** A customer who presses Back after ordering can place the same order a second time.
 
-**Steps**
+**Steps to reproduce**
 1. Add a product, go through checkout and tap Place Order.
 2. On Checkout Complete, press the phone's Back button.
 3. Tap Place Order.
@@ -334,9 +335,41 @@ These were left out on purpose, to keep to Login and Checkout.
 
 <img src="screenshots/bug-09-checkout-complete.png" alt="Checkout Complete" width="240"> <img src="screenshots/bug-09-back-on-review.png" alt="Review screen after Back" width="240">
 
+### BUG-10: [P2][Checkout] Error messages for Zip Code and Country are incomplete
+
+| Severity | Priority | Area | Reproducibility | Found by |
+|---|---|---|---|---|
+| Low | P2 | Checkout | Always, 3 of 3 | Checkout-TC07 |
+
+**Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
+**Impact:** The customer is not told what to enter. Nothing is blocked, because the field is still marked in red.
+
+**Steps to reproduce**
+1. Add a product, proceed to checkout and log in.
+2. On the address screen, leave every field empty and tap To Payment.
+3. Read the error message under each required field.
+
+**Expected:** Each message is a full sentence that names the field, like "Please provide your city."
+**Actual:** Zip Code shows "Please provide your zip" and Country shows "Please provide your". The other three messages are complete.
+
+<img src="screenshots/bug-10-address-messages.png" alt="Incomplete error messages under Zip Code and Country" width="240">
+
 ### Observations
 
 These are not reported as bugs, because they look intended in a demo app.
 
 - **Sample usernames and the password are shown on the Login screen.** The screen text says they are there to be used. In a real app this would be a critical security issue.
 - **visual@example.com is a third account that the assignment does not list.** It logs in, but the Products screen then shows wrong pictures and prices that change on every login, for example $12.34 instead of $29.99 for the Sauce Labs Backpack. It looks like an account made for visual testing, so it was not used in the test cases.
+
+## 4. API test cases (design only)
+
+Login and checkout do not call a backend in this app: login works in airplane mode (Login-TC18). These are the cases I would run if they did. The endpoints are assumed.
+
+| ID | Request | Test case | Expected result |
+|---|---|---|---|
+| **API-TC01** | `POST /login` | Valid username and password | 200 and a token |
+| **API-TC02** | `POST /login` | Wrong password | 401, no token |
+| **API-TC03** | `POST /login` | Locked-out account | 403 and the locked-out message |
+| **API-TC04** | `POST /login` | Empty username | 400, "Username is required" |
+| **API-TC05** | `POST /orders` | Valid address and card | 201 and an order ID |
+| **API-TC06** | `POST /orders` | Required address field missing | 400, no order is created |
