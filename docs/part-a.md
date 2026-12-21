@@ -1,4 +1,4 @@
-# Part A: Requirements, test cases and bugs
+# Part A: Requirements, Test Cases and Bugs
 
 **App:** Sauce Labs My Demo App for Android 2.2.0
 **Tested on:** Android 17 emulator (Pixel 10 Pro XL), 17 to 21 December 2026
@@ -23,7 +23,7 @@ Each feature has a user story, then the acceptance criteria that must be true fo
 | 8 | Tapping a username in the list on the Login screen fills in that username and its password. |
 | 9 | A logged-in user can log out from Menu > Log Out. A dialog asks the user to confirm first. After logging out, the Login screen is shown and the user is no longer logged in. |
 
-**Questions for the product owner**
+**Questions for the Product Owner**
 
 - Should the user stay logged in after closing the app?
 - Is there a limit on failed login attempts before an account is locked?
@@ -46,15 +46,15 @@ Each feature has a user story, then the acceptance criteria that must be true fo
 | 8 | The review screen shows the products, addresses, payment method, delivery cost and total. The total is the products plus delivery. Only the last 4 digits of the card are shown. |
 | 9 | Place Order shows Checkout Complete, and the cart is empty from that moment. |
 
-**Questions for the product owner**
+**Questions for the Product Owner**
 
 - Which countries does the shop deliver to?
 - Which card types are accepted?
 - Should the cart be kept when the user logs out or closes the app?
 
-## 2. Test cases
+## 2. Test Cases
 
-### Test environment and data
+### Test Environment and Data
 
 | Environment | Details |
 |---|---|
@@ -63,7 +63,7 @@ Each feature has a user story, then the acceptance criteria that must be true fo
 | Network | Online. Login-TC18 uses airplane mode |
 | App state | Fresh start before each case |
 
-| Test data | Value |
+| Test Data | Value |
 |---|---|
 | Normal user | bod@example.com |
 | Locked-out user | alice@example.com |
@@ -73,7 +73,7 @@ Each feature has a user story, then the acceptance criteria that must be true fo
 
 The automated tests use the same data (`config/test_data.json` and `.env`).
 
-### Priority and labels
+### Priority and Labels
 
 | Priority | Meaning |
 |---|---|
@@ -90,7 +90,7 @@ The automated tests use the same data (`config/test_data.json` and `.env`).
 
 Each case starts logged out, on Menu > Log In, unless its steps say otherwise.
 
-| Category | ID | Test case | Test data | Priority | Expected result | Result |
+| Category | ID | Test Case | Test Data | Priority | Expected Result | Result |
 |---|---|---|---|---|---|---|
 | **Positive** | **Login-TC01**<br><sub>Req: Login 1<br>Automated: [TC1](../features/login.feature)</sub> | **Valid login**<br>1. Enter the username and password.<br>2. Tap Login. | username = normal user, password = valid | P0 | • Products screen is shown. | Pass |
 |  | **Login-TC02**<br><sub>Req: Login 8</sub> | **Tap a username to fill in the fields**<br>1. Tap the username in the list.<br>2. Tap Login. | bod@example.com in the Usernames list | P2 | • Username and password are filled in.<br>• Products screen is shown. | Pass |
@@ -109,13 +109,13 @@ Each case starts logged out, on Menu > Log In, unless its steps say otherwise.
 |  | **Login-TC15**<br><sub>Req: Login 5</sub> | **Symbols and very long input**<br>1. Enter the value in both fields.<br>2. Tap Login.<br>3. Repeat for each value. | both fields = `=+<>!#$%&*()`, then `' OR '1'='1`, then 300 letters | P2 | • Login is refused with an error.<br>• The app does not crash or freeze. | **Fail**<br>BUG-02<br><sub>No crash, but all 3 were logged in.</sub> |
 |  | **Login-TC16**<br><sub>Req: Login 6</sub> | **Username that only contains the locked-out username**<br>1. Enter the username and password.<br>2. Tap Login. | username = `alice@example.com d`, password = valid | P2 | • The username is treated as unknown.<br>• The locked-out message is not shown. | **Fail**<br>BUG-07 |
 |  | **Login-TC17**<br><sub>Req: Login 2</sub> | **Old error is cleared on the next attempt**<br>1. Tap Login with both fields empty.<br>2. Enter the username and password.<br>3. Tap Login. | attempt 1: both fields = *(empty)*. Attempt 2: username = `alice@example.com d`, password = valid | P2 | • "Username is required" is no longer shown. | **Fail**<br>BUG-08 |
-| **Error scenario** | **Login-TC18**<br><sub>Req: Login 1</sub> | **Login while offline**<br>1. Turn on airplane mode.<br>2. Enter the username and password.<br>3. Tap Login. | username = normal user, password = valid, airplane mode on | P2 | • The app does not crash or freeze.<br>• If login fails, a clear message is shown. | Pass<br><sub>User was logged in.</sub> |
+| **Error Scenario** | **Login-TC18**<br><sub>Req: Login 1</sub> | **Login while offline**<br>1. Turn on airplane mode.<br>2. Enter the username and password.<br>3. Tap Login. | username = normal user, password = valid, airplane mode on | P2 | • The app does not crash or freeze.<br>• If login fails, a clear message is shown. | Pass<br><sub>User was logged in.</sub> |
 
 ### Checkout
 
 Each case starts logged in as the normal user, with one Sauce Labs Backpack in the cart, unless its test data says otherwise.
 
-| Category | ID | Test case | Test data | Priority | Expected result | Result |
+| Category | ID | Test Case | Test Data | Priority | Expected Result | Result |
 |---|---|---|---|---|---|---|
 | **Positive** | **Checkout-TC01**<br><sub>Req: Checkout 1<br>Automated: [TC4](../features/cart.feature)</sub> | **Add a product to the cart**<br>1. Open the product.<br>2. Tap Add to cart.<br>3. Open the cart. | empty cart, Sauce Labs Backpack with default colour and quantity 1 | P0 | • The cart badge shows 1.<br>• The cart shows the product name and price. | Pass |
 |  | **Checkout-TC02**<br><sub>Req: Checkout 1</sub> | **Add a product with a chosen colour and quantity**<br>1. Open the product.<br>2. Choose the colour and the quantity.<br>3. Tap Add to cart and open the cart. | empty cart, Sauce Labs Backpack, colour = blue, quantity = 3 | P1 | • The cart shows the blue colour and quantity 3.<br>• Total is $89.97 for 3 items. | Pass |
@@ -138,13 +138,13 @@ Each case starts logged in as the normal user, with one Sauce Labs Backpack in t
 |  | **Checkout-TC19**<br><sub>Req: Checkout 1</sub> | **Change the quantity in the cart**<br>1. Tap plus once.<br>2. Tap minus until the quantity is 0. | cart with 3 Sauce Labs Backpacks | P1 | • After plus: 4 items, total $119.96.<br>• At 0: "No Items" is shown. | Pass |
 |  | **Checkout-TC20**<br><sub>Req: Checkout 4</sub> | **Spaces only in required address fields**<br>1. Enter the address.<br>2. Tap To Payment. | Full Name = 3 spaces, rest valid. Then all 5 required fields = 3 spaces | P2 | • Red error on each field that holds only spaces.<br>• User stays on the address screen. | Pass |
 |  | **Checkout-TC21**<br><sub>Req: Checkout 4</sub> | **Name and address with symbols**<br>1. Enter the address.<br>2. Tap To Payment. | Full Name = `Zoe O'Brien-Smith`, Address Line 1 = `Apt #4, 1 High St.`, rest valid | P2 | • The address is accepted.<br>• Payment screen is shown. | Pass |
-| **Error scenario** | **Checkout-TC22**<br><sub>Req: Checkout 7</sub> | **App in background during payment**<br>1. Enter the card on the payment screen.<br>2. Put the app in the background for 60 seconds.<br>3. Open the app again. | valid card | P2 | • Payment screen is shown.<br>• The details are kept. | Pass |
+| **Error Scenario** | **Checkout-TC22**<br><sub>Req: Checkout 7</sub> | **App in background during payment**<br>1. Enter the card on the payment screen.<br>2. Put the app in the background for 60 seconds.<br>3. Open the app again. | valid card | P2 | • Payment screen is shown.<br>• The details are kept. | Pass |
 |  | **Checkout-TC23**<br><sub>Req: Checkout 1</sub> | **App closed and opened again during checkout**<br>1. Add a product and go to the address screen.<br>2. Fill in the address.<br>3. Close the app completely.<br>4. Open the app again. | normal user, valid address | P2 | • The app opens without a crash.<br>• The user can start checkout again. | Pass<br><sub>The cart was emptied and the user was logged out. See the product owner questions.</sub> |
 |  | **Checkout-TC24**<br><sub>Req: Checkout 9</sub> | **Place Order tapped twice quickly**<br>1. Go to the review screen.<br>2. Double-tap Place Order. | valid address, valid card | P1 | • Checkout Complete is shown once.<br>• The app does not crash or freeze. | Pass<br><sub>The app has no order history, so a second order cannot be ruled out.</sub> |
 |  | **Checkout-TC25**<br><sub>Req: Checkout 9</sub> | **Back button after the order is placed**<br>1. Place an order.<br>2. On Checkout Complete, press the phone's Back button. | valid address, valid card | P1 | • The review screen is not shown again.<br>• The same order cannot be placed again. | **Fail**<br>BUG-09 |
 |  | **Checkout-TC26**<br><sub>Req: Checkout 4</sub> | **Phone rotated on the address screen**<br>1. Fill in the address.<br>2. Rotate the phone to landscape, then back. | valid address | P2 | • The entered values are kept. | Pass<br><sub>The app stays in portrait.</sub> |
 
-### Not covered
+### Not Covered
 
 These were left out on purpose, to keep to Login and Checkout.
 
@@ -172,14 +172,14 @@ These were left out on purpose, to keep to Login and Checkout.
 
 ### BUG-01: [P0][Products] App crashes when opening products at some positions in the list
 
-| Severity | Priority | Area | Reproducibility | Found by |
+| Severity | Priority | Area | Reproducibility | Found By |
 |---|---|---|---|---|
 | Critical | P0 | Products | Always, 3 of 3 | Exploratory testing |
 
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
 **Impact:** Customers cannot view or buy most products, and the cart is lost.
 
-**Steps to reproduce**
+**Steps to Reproduce**
 1. Open the app and stay on the Products screen.
 2. Tap the picture of the 2nd product, Sauce Labs Backpack (green).
 
@@ -192,14 +192,14 @@ These were left out on purpose, to keep to Login and Checkout.
 
 ### BUG-02: [P0][Login] Login accepts a wrong password and unknown users
 
-| Severity | Priority | Area | Reproducibility | Found by |
+| Severity | Priority | Area | Reproducibility | Found By |
 |---|---|---|---|---|
 | Critical | P0 | Login | Always, 3 of 3 | Login-TC09, Login-TC10, Login-TC15 |
 
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
 **Impact:** Anyone can log in to any account without knowing the password.
 
-**Steps to reproduce**
+**Steps to Reproduce**
 1. Open Menu > Log In.
 2. Enter bod@example.com and the password `wrongpass`.
 3. Tap Login.
@@ -213,14 +213,14 @@ These were left out on purpose, to keep to Login and Checkout.
 
 ### BUG-03: [P1][Checkout] Payment accepts incomplete and expired cards
 
-| Severity | Priority | Area | Reproducibility | Found by |
+| Severity | Priority | Area | Reproducibility | Found By |
 |---|---|---|---|---|
 | High | P1 | Checkout | Always, 3 of 3 | Checkout-TC08, Checkout-TC09, Checkout-TC12 |
 
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
 **Impact:** Orders are placed with payment details that cannot be charged.
 
-**Steps to reproduce**
+**Steps to Reproduce**
 1. Add a product, log in and enter a valid address.
 2. Enter card number `4111`, expiration date `01/20` and security code `12`.
 3. Tap Review Order, then Place Order.
@@ -234,14 +234,14 @@ These were left out on purpose, to keep to Login and Checkout.
 
 ### BUG-04: [P0][Checkout] Full card number is shown on the review screen
 
-| Severity | Priority | Area | Reproducibility | Found by |
+| Severity | Priority | Area | Reproducibility | Found By |
 |---|---|---|---|---|
 | High | P0 | Checkout | Always, 3 of 3 | Checkout-TC16 |
 
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
 **Impact:** The full card number can be read by anyone who sees the screen or a screenshot of it. Nothing stops working, but card data must not be shown, so it is fixed first.
 
-**Steps to reproduce**
+**Steps to Reproduce**
 1. Check out with card number 4111 1111 1111 1111.
 2. Look at Payment Method on the review screen.
 
@@ -252,14 +252,14 @@ These were left out on purpose, to keep to Login and Checkout.
 
 ### BUG-05: [P0][Checkout] Zip Code does not accept letters
 
-| Severity | Priority | Area | Reproducibility | Found by |
+| Severity | Priority | Area | Reproducibility | Found By |
 |---|---|---|---|---|
 | High | P0 | Checkout | Always, 3 of 3 | Checkout-TC13 |
 
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
 **Impact:** Customers in countries with letters in the postcode, such as the United Kingdom, cannot enter their address.
 
-**Steps to reproduce**
+**Steps to Reproduce**
 1. Go to the address screen.
 2. Tap Zip Code and try to type the UK postcode TR1 2AB.
 
@@ -270,14 +270,14 @@ These were left out on purpose, to keep to Login and Checkout.
 
 ### BUG-06: [P1][Checkout] Cart still holds the order on the Checkout Complete screen
 
-| Severity | Priority | Area | Reproducibility | Found by |
+| Severity | Priority | Area | Reproducibility | Found By |
 |---|---|---|---|---|
 | Medium | P1 | Checkout | Always, 3 of 3 | Checkout-TC15 |
 
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
 **Impact:** A customer can place the same order twice by mistake.
 
-**Steps to reproduce**
+**Steps to Reproduce**
 1. Complete an order.
 2. On Checkout Complete, tap the cart icon instead of Continue Shopping.
 
@@ -288,14 +288,14 @@ These were left out on purpose, to keep to Login and Checkout.
 
 ### BUG-07: [P2][Login] Locked-out check matches part of the username
 
-| Severity | Priority | Area | Reproducibility | Found by |
+| Severity | Priority | Area | Reproducibility | Found By |
 |---|---|---|---|---|
 | Medium | P2 | Login | Always, 3 of 3 | Login-TC16 |
 
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
 **Impact:** Users whose username contains a locked-out username are refused. The lock can also be passed by changing a capital letter.
 
-**Steps to reproduce**
+**Steps to Reproduce**
 1. Open Menu > Log In.
 2. Enter `alice@example.com d` and the valid password.
 3. Tap Login.
@@ -309,14 +309,14 @@ These were left out on purpose, to keep to Login and Checkout.
 
 ### BUG-08: [P2][Login] "Username is required" stays after a username is entered
 
-| Severity | Priority | Area | Reproducibility | Found by |
+| Severity | Priority | Area | Reproducibility | Found By |
 |---|---|---|---|---|
 | Low | P2 | Login | Always, 3 of 3 | Login-TC17 |
 
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
 **Impact:** The screen shows an error that no longer applies, which can confuse the user.
 
-**Steps to reproduce**
+**Steps to Reproduce**
 1. Open Menu > Log In.
 2. Tap Login with both fields empty.
 3. Enter `alice@example.com d` and the valid password.
@@ -329,14 +329,14 @@ These were left out on purpose, to keep to Login and Checkout.
 
 ### BUG-09: [P1][Checkout] Back from Checkout Complete returns to the review screen, and the order can be placed again
 
-| Severity | Priority | Area | Reproducibility | Found by |
+| Severity | Priority | Area | Reproducibility | Found By |
 |---|---|---|---|---|
 | Medium | P1 | Checkout | Always, 3 of 3 | Checkout-TC25 |
 
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
 **Impact:** A customer who presses Back after ordering can place the same order a second time.
 
-**Steps to reproduce**
+**Steps to Reproduce**
 1. Add a product, go through checkout and tap Place Order.
 2. On Checkout Complete, press the phone's Back button.
 3. Tap Place Order.
@@ -348,14 +348,14 @@ These were left out on purpose, to keep to Login and Checkout.
 
 ### BUG-10: [P2][Checkout] Error messages for Zip Code and Country are incomplete
 
-| Severity | Priority | Area | Reproducibility | Found by |
+| Severity | Priority | Area | Reproducibility | Found By |
 |---|---|---|---|---|
 | Low | P2 | Checkout | Always, 3 of 3 | Checkout-TC07 |
 
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
 **Impact:** The customer is not told what to enter. Nothing is blocked, because the field is still marked in red.
 
-**Steps to reproduce**
+**Steps to Reproduce**
 1. Add a product, proceed to checkout and log in.
 2. On the address screen, leave every field empty and tap To Payment.
 3. Read the error message under each required field.
@@ -367,14 +367,14 @@ These were left out on purpose, to keep to Login and Checkout.
 
 ### BUG-11: [P2][Checkout] Card Number shows no error message when it is empty
 
-| Severity | Priority | Area | Reproducibility | Found by |
+| Severity | Priority | Area | Reproducibility | Found By |
 |---|---|---|---|---|
 | Low | P2 | Checkout | Always, 3 of 3 | Checkout-TC11 |
 
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
 **Impact:** The customer sees a red field but is not told what is wrong with it. Nothing is blocked, because the order cannot continue.
 
-**Steps to reproduce**
+**Steps to Reproduce**
 1. Add a product, proceed to checkout, log in and enter a valid address.
 2. On the payment screen, leave every field empty and tap Review Order.
 3. Read the error message under each field.
@@ -391,11 +391,11 @@ These are not reported as bugs, because they look intended in a demo app.
 - **Sample usernames and the password are shown on the Login screen.** The screen text says they are there to be used. In a real app this would be a critical security issue.
 - **visual@example.com is a third account that the assignment does not list.** It logs in, but the Products screen then shows wrong pictures and prices that change on every login, for example $12.34 instead of $29.99 for the Sauce Labs Backpack. It looks like an account made for visual testing, so it was not used in the test cases.
 
-## 4. API test cases (design)
+## 4. API Test Cases (Design)
 
 Login and checkout do not call a backend in this app: login works in airplane mode (Login-TC18). These are the cases I would run if they did. The endpoints are assumed.
 
-| ID | Request | Test case | Expected result |
+| ID | Request | Test Case | Expected Result |
 |---|---|---|---|
 | **API-TC01** | `POST /login` | Valid username and password | 200 and a token |
 | **API-TC02** | `POST /login` | Wrong password | 401, no token |
