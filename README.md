@@ -38,11 +38,12 @@ GitHub shows the two HTML reports as code. To view one, open its link, download 
 | Appium Server | 4.1.0 | Drives the app on the device |
 | Appium UiAutomator2 Driver | 10.8.6 | Android automation driver |
 | Appium Python Client | 6.7.8 | Connects the tests to the Appium server |
+| Appium Inspector Plugin | 2026.12.1 | Inspects the app's screens to find locators |
 | Selenium | 4.55.0 | Explicit waits (`WebDriverWait`) |
 | allure-behave | 2.16.2 | Allure results (detailed report with videos) |
 | python-dotenv | 1.2.4 | Reads `.env` |
 
-All versions are pinned: Python packages in `requirements.txt`, the Appium server in `package.json`, and the driver in the `setup:android` npm script.
+All versions are pinned: Python packages in `requirements.txt`, the Appium server, the driver and the Inspector plugin in `package.json`.
 
 Tested on macOS with Node.js 26, the Java runtime bundled with Android Studio, and an Android 17 emulator (Google Play ARM 64 image).
 
@@ -113,11 +114,11 @@ mobile_qa_automation/
 │   └── settings.py
 ├── scripts/
 │   ├── setup.sh               # Installs the prerequisites and the project
-│   └── start_appium.sh        # Starts the Appium server
+│   └── start_appium.sh        # Starts the Appium server (and Appium Inspector)
 ├── docs/                      # Part A, test report, sample automation report
 ├── behave.ini                 # Behave settings
 ├── requirements.txt           # Python packages
-├── package.json               # Appium server and driver versions
+├── package.json               # Appium server, driver and Inspector versions
 ├── .env.example               # Template for .env
 └── azure-pipelines.yml        # CI pipeline
 ```
@@ -130,7 +131,7 @@ mobile_qa_automation/
 | [Android Studio](https://developer.android.com/studio) with an emulator | You |
 | `Test_App.apk` from the assignment | You |
 | Node.js, Python 3.13, Allure | `scripts/setup.sh` |
-| Appium server and UiAutomator2 driver | `scripts/setup.sh` |
+| Appium server, UiAutomator2 driver and Appium Inspector | `scripts/setup.sh` |
 | Python packages | `scripts/setup.sh` |
 
 Create the emulator with a standard system image, not a "16 KB Page Size" one (see [Notes and Limits](#notes-and-limits)).
@@ -143,7 +144,7 @@ cd mobile_qa_automation
 ./scripts/setup.sh
 ```
 
-The script can be run again at any time. It does five things:
+The script can be run again at any time. It does six things:
 
 | Step | What It Does | Manual Command |
 |---|---|---|
@@ -151,9 +152,10 @@ The script can be run again at any time. It does five things:
 | 2 | Creates `.venv` and installs the Python packages | `python3.13 -m venv .venv && .venv/bin/pip install -r requirements.txt` |
 | 3 | Installs the Appium server into `node_modules` | `npm install` |
 | 4 | Installs the UiAutomator2 driver into `.appium` | `npm run setup:android` |
-| 5 | Creates `.env` from `.env.example` | `cp .env.example .env` |
+| 5 | Installs the Appium Inspector plugin into `.appium` | `npm run setup:inspector` |
+| 6 | Creates `.env` from `.env.example` | `cp .env.example .env` |
 
-It also warns if the Android SDK or Java cannot be found. Appium and its driver are installed inside the project folder, not globally.
+It also warns if the Android SDK or Java cannot be found. Appium, its driver and the Inspector are installed inside the project folder, not globally.
 
 ## Configuration
 
@@ -185,6 +187,17 @@ Open `.env` and fill in the passwords. `.env` is ignored by Git.
    ```
 
 A full run takes about 3 minutes on one emulator.
+
+**Appium Inspector**
+
+To look at the app's elements and check a locator, start Appium with the Inspector and open it in a browser:
+
+```bash
+./scripts/start_appium.sh --inspector
+open http://127.0.0.1:4723/inspector
+```
+
+The tests run against this server too, so there is no need to restart it.
 
 **Run by Tag**
 
@@ -220,6 +233,8 @@ A one-page status of the testing in Part A: whether the app is ready for release
 
 Open it here: [docs/test-report.pdf](docs/test-report.pdf) ([Markdown](docs/test-report.md))
 
+<img src="docs/screenshots/test-report.png" width="620">
+
 ### Automation Report
 
 Every run writes a one-page report of the automated run to `reports/report.html`: the overall result, then one row per scenario with its priority, the Part A test case it covers, the result and the duration. A failed scenario also shows the failed step, the error and a screenshot.
@@ -240,6 +255,8 @@ The report is written by `core/report.py` from the results the hooks collect dur
 The `reports` folder is not in Git. A sample from a full run (9 of 9 passed, 21 December 2026) is in the repo: [report.html](docs/sample-report/report.html) and [allure-report.html](docs/sample-report/allure-report.html). Download a file and open it in a browser. The sample Allure report was made with `RECORD_VIDEO=false` to keep the file small, so it has no recordings.
 
 ### Allure Report
+
+<img src="docs/screenshots/allure-report.png" width="760">
 
 Allure shows every step of every scenario, with the screen recording and the failure screenshot attached. Build it after a run:
 

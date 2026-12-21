@@ -1,11 +1,13 @@
 {
   "name": "qa-mobile-assignment",
   "private": true,
-  "description": "Pins the Appium server used by the Python tests",
+  "description": "Pins the Appium server, driver and Inspector plugin used by the Python tests",
   "scripts": {
     "appium": "APPIUM_HOME=$PWD/.appium appium --address 127.0.0.1 --port 4723",
     "setup:android": "APPIUM_HOME=$PWD/.appium appium driver install uiautomator2@10.8.6",
-    "setup:ios": "APPIUM_HOME=$PWD/.appium appium driver install xcuitest"
+    "setup:ios": "APPIUM_HOME=$PWD/.appium appium driver install xcuitest",
+    "setup:inspector": "APPIUM_HOME=$PWD/.appium appium plugin install --source=npm appium-inspector-plugin@2026.12.1",
+    "appium:inspector": "APPIUM_HOME=$PWD/.appium appium --address 127.0.0.1 --port 4723 --use-plugins=inspector --allow-insecure='*:cors'"
   },
   "devDependencies": {
     "appium": "4.1.0"
