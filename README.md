@@ -17,7 +17,7 @@ UI test automation for the Sauce Labs My Demo App (Android 2.2.0), built with Py
 5. [Installation](#installation)
 6. [Configuration](#configuration)
 7. [Running the Tests](#running-the-tests)
-8. [Test Report](#test-report)
+8. [Automation Report](#automation-report)
 9. [Test Coverage](#test-coverage)
 10. [iOS and CI](#ios-and-ci)
 11. [Notes and Limits](#notes-and-limits)
@@ -99,7 +99,7 @@ mobile_qa_automation/
 │   ├── android_page.py        # Android locator helpers and scrolling
 │   ├── ios_page.py            # iOS locator helpers and scrolling
 │   ├── driver.py              # Starts the Appium session
-│   └── report.py              # Writes the HTML test report
+│   └── report.py              # Writes the automation report
 ├── config/                    # Device settings, test data, .env reader
 │   ├── capabilities.json
 │   ├── test_data.json
@@ -107,7 +107,7 @@ mobile_qa_automation/
 ├── scripts/
 │   ├── setup.sh               # Installs the prerequisites and the project
 │   └── start_appium.sh        # Starts the Appium server
-├── docs/                      # Part A, screenshots, sample test report
+├── docs/                      # Part A, test report, sample automation report
 ├── behave.ini                 # Behave settings
 ├── requirements.txt           # Python packages
 ├── package.json               # Appium server and driver versions
@@ -197,9 +197,9 @@ A full run takes about 3 minutes on one emulator.
 | End to End | `@e2e` | B1 | After smoke passes, or before a release |
 | Regression | `@regression` | All 9 | Nightly, or before a release |
 
-## Test Report
+## Automation Report
 
-Every run writes a one-page summary to `reports/report.html`: the overall result, then one row per scenario with its priority, the Part A test case it covers, the result and the duration. A failed scenario also shows the failed step, the error and a screenshot.
+Every run writes a one-page report of the automated run to `reports/report.html`: the overall result, then one row per scenario with its priority, the Part A test case it covers, the result and the duration. A failed scenario also shows the failed step, the error and a screenshot.
 
 <img src="docs/screenshots/report-html.png" width="760">
 
@@ -207,14 +207,14 @@ The report is written by `core/report.py` from the results the hooks collect dur
 
 | Output | Location |
 |---|---|
-| Test report | `reports/report.html` |
+| Automation report | `reports/report.html` |
 | Log | `reports/test.log` |
 | JUnit files for CI | `reports/junit` |
 | Screen recording of each scenario | `reports/videos` |
 | Screenshot of each failed step | `reports/screenshots` |
 | Allure results | `reports/allure-results` |
 
-The `reports` folder is not in Git. A sample from a full run (9 of 9 passed, 21 December 2026) is in [docs/sample-report](docs/sample-report). Download `report.html` and open it in a browser.
+The `reports` folder is not in Git. A sample from a full run (9 of 9 passed, 21 December 2026) is in [docs/sample-report](docs/sample-report). Download a file and open it in a browser. The sample Allure report was made with `RECORD_VIDEO=false` to keep the file small, so it has no recordings.
 
 **Allure Report (For Debugging)**
 

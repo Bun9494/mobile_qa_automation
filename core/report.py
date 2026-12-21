@@ -1,4 +1,4 @@
-"""Writes the test report (reports/report.html) from the results of a run."""
+"""Writes the automation report (reports/report.html) from the results of a run."""
 import base64
 import html
 import re
@@ -75,9 +75,9 @@ def write_report(path, results, device, started):
         rows += scenario_row(result)
 
     page = f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Test Report</title><style>{CSS}</style></head>
+<html lang="en"><head><meta charset="utf-8"><title>Automation Report</title><style>{CSS}</style></head>
 <body><main>
-<h1>Test Report: Sauce Labs My Demo App</h1>
+<h1>Automation Report: Sauce Labs My Demo App</h1>
 <p class="info">{html.escape(device)} · {started:%d %B %Y, %H:%M} · {duration(seconds)}</p>
 {verdict}
 <div class="tiles">
