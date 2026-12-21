@@ -81,36 +81,37 @@ The framework has four layers. Each layer only talks to the one below it.
 ## Folder Structure
 
 ```
-features/                Scenarios, one file per feature
-  login.feature
-  products.feature
-  cart.feature
-  checkout.feature
-  steps/                 Step definitions
-  environment.py         Hooks: start the app, record it, screenshot a failed step
-pages/                   Page objects, three files per feature
-  login_page.py          Actions, shared by both platforms
-  login_page_adr.py      Android locators
-  login_page_ios.py      iOS locators
-  app_pages.py           Builds the Android or iOS pages for a scenario
-core/                    Shared by every page
-  base_page.py           Wait, click, type, read text
-  android_page.py        Android locator helpers and scrolling
-  ios_page.py            iOS locator helpers and scrolling
-  driver.py              Starts the Appium session
-config/
-  capabilities.json      Device settings for Android and iOS
-  test_data.json         Address and card used in checkout
-  settings.py            Reads .env and the two files above
-scripts/
-  setup.sh               Installs the prerequisites and the project
-  start_appium.sh        Starts the Appium server
-docs/                    Part A, screenshots, sample test report
-behave.ini               Behave settings and report formats
-requirements.txt         Python packages
-package.json             Appium server and driver versions
-.env.example             Template for .env
-azure-pipelines.yml      CI pipeline
+mobile_qa_automation/
+├── features/                  # Scenarios, one file per feature
+│   ├── login.feature
+│   ├── products.feature
+│   ├── cart.feature
+│   ├── checkout.feature
+│   ├── steps/                 # Step definitions
+│   └── environment.py         # Hooks: start the app, record it, screenshot a failed step
+├── pages/                     # Page objects, three files per feature
+│   ├── login_page.py          # Actions, shared by both platforms
+│   ├── login_page_adr.py      # Android locators
+│   ├── login_page_ios.py      # iOS locators
+│   └── app_pages.py           # Builds the Android or iOS pages for a scenario
+├── core/                      # Shared by every page
+│   ├── base_page.py           # Wait, click, type, read text
+│   ├── android_page.py        # Android locator helpers and scrolling
+│   ├── ios_page.py            # iOS locator helpers and scrolling
+│   └── driver.py              # Starts the Appium session
+├── config/                    # Device settings, test data, .env reader
+│   ├── capabilities.json
+│   ├── test_data.json
+│   └── settings.py
+├── scripts/
+│   ├── setup.sh               # Installs the prerequisites and the project
+│   └── start_appium.sh        # Starts the Appium server
+├── docs/                      # Part A, screenshots, sample test report
+├── behave.ini                 # Behave settings and report formats
+├── requirements.txt           # Python packages
+├── package.json               # Appium server and driver versions
+├── .env.example               # Template for .env
+└── azure-pipelines.yml        # CI pipeline
 ```
 
 ## Prerequisites
