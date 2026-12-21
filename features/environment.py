@@ -1,4 +1,4 @@
-"""Behave hooks: a fresh app for every scenario, a video of each one, and a screenshot when a step fails."""
+"""Behave hooks: start the app per scenario, record it, screenshot failed steps."""
 import base64
 import logging
 import re
@@ -12,7 +12,7 @@ from pages.app_pages import AppPages
 
 REPORTS = settings.ROOT / "reports"
 logger = logging.getLogger(__name__)
-# Small videos: the report stays light and a 6-step test is still easy to follow.
+# small videos keep the report light
 VIDEO_OPTIONS = {
     "android": {"videoSize": "540x1200", "bitRate": 600000, "timeLimit": 600},
     "ios": {"videoQuality": "low", "timeLimit": 600},
@@ -31,14 +31,14 @@ def before_all(context: AppContext):
 
 
 def before_scenario(context: AppContext, scenario):
-    # A scenario runs only on the platforms it is tagged with: @android, @ios or both.
+    # skip scenarios not tagged for this platform (@android / @ios)
     if context.platform not in scenario.effective_tags:
         scenario.skip(f"Not tagged @{context.platform}")
         return
     logger.info("Scenario: %s", scenario.name)
     context.driver = create_driver(context.platform)
     context.pages = AppPages(context.driver, context.platform)
-    context.pages.products.wait_until_app_is_ready()
+    context.pages.products.wait_for_products_screen()
     context.recording = False
     if settings.RECORD_VIDEO:
         try:

@@ -7,7 +7,12 @@ Feature: Products
   Users can sort the product list.
 
   @B2 @P2 @android @ios
-  Scenario: [B2] Sort products by price, lowest first
+  Scenario Outline: [B2] Sort products by price, <order>
     Given I am on the Products screen
-    When I sort the products by price ascending
-    Then the products are listed from lowest to highest price
+    When I sort the products by price "<order>"
+    Then the products are listed by price "<order>"
+
+    Examples:
+      | order      |
+      | ascending  |
+      | descending |

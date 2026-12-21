@@ -1,7 +1,4 @@
-"""What every iOS page needs: ways to find elements, and scrolling.
-
-NOT YET RUN: needs a Mac with Xcode, an iOS simulator and an iOS build of the app.
-"""
+"""iOS base page: locator helpers and scrolling. Not run yet (no iOS build)."""
 from appium.webdriver.common.appiumby import AppiumBy
 
 from core.base_page import BasePage
@@ -16,7 +13,7 @@ def by_text(label):
 
 
 def by_accessibility_id_and_text(name, text):
-    """Some screens reuse the same id, so the screen title is found by id and text together."""
+    # some screens reuse the same id, so match id + text
     return AppiumBy.IOS_PREDICATE, f"name == '{name}' AND label == '{text}'"
 
 

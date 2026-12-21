@@ -1,4 +1,4 @@
-"""Starts an Appium session for the chosen platform."""
+"""Starts the Appium session."""
 from appium import webdriver
 from appium.options.android import UiAutomator2Options
 from appium.options.ios import XCUITestOptions

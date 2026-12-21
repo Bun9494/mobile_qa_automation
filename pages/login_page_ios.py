@@ -1,8 +1,6 @@
 """Login pages on iOS: the locators.
 
-NOT YET RUN. The locators mirror the Android page and assume the iOS build
-uses the same identifiers as accessibility IDs. Check them in Appium Inspector
-before the first iOS run.
+Not run yet. Locators mirror the Android page and assume the same ids on iOS.
 """
 from core.ios_page import IOSPage, by_accessibility_id, by_text
 from pages.login_page import LoginPage, MenuPage

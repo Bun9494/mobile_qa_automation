@@ -1,4 +1,4 @@
-"""What every Android page needs: ways to find elements, and scrolling."""
+"""Android base page: locator helpers and scrolling."""
 from appium.webdriver.common.appiumby import AppiumBy
 from selenium.common.exceptions import NoSuchElementException
 
@@ -17,7 +17,7 @@ def by_text(text):
 
 
 def by_resource_id_and_text(name, text):
-    """Some screens reuse the same id, so the screen title is found by id and text together."""
+    # some screens reuse the same id, so match id + text
     return (
         AppiumBy.ANDROID_UIAUTOMATOR,
         f'new UiSelector().resourceId("{PACKAGE}:id/{name}").text("{text}")',
@@ -41,7 +41,7 @@ class AndroidPage(BasePage):
                 f"new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView({target})",
             )
         except NoSuchElementException:
-            pass  # the next wait_until_visible() reports the missing element clearly
+            pass  # the next wait reports the missing element
 
     def scroll_to_top(self):
         self.driver.find_elements(

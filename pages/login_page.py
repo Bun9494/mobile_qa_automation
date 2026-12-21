@@ -1,4 +1,4 @@
-"""Menu and Login screens: behaviour shared by Android and iOS."""
+"""Menu and Login screens: shared actions."""
 from core.base_page import BasePage
 
 
@@ -23,7 +23,7 @@ class LoginPage(BasePage):
 
     # ---------- Actions ----------
     def log_in(self, username, password):
-        """An empty value leaves that field untouched."""
+        # empty value = leave the field as it is
         if username:
             self.type_into(self.USERNAME, username)
         if password:
@@ -31,7 +31,7 @@ class LoginPage(BasePage):
         self.click(self.SUBMIT)
 
     def error_message(self):
-        """The message appears under the username or under the password."""
+        # the error shows under the username or the password field
 
         def message(driver):
             for locator in (self.USERNAME_ERROR, self.PASSWORD_ERROR):

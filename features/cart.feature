@@ -12,4 +12,4 @@ Feature: Cart
     When I add the product to the cart
     Then the cart badge shows "1"
     When I open the cart
-    Then the cart shows the product name and price
+    Then the cart shows the product "Sauce Labs Backpack" with the price "$ 29.99"

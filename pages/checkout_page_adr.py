@@ -1,4 +1,4 @@
-"""Checkout pages on Android: the locators."""
+"""Checkout screens: Android locators."""
 from core.android_page import AndroidPage, by_resource_id, by_resource_id_and_text
 from pages.checkout_page import AddressPage, CompletePage, PaymentPage, ReviewPage
 

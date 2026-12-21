@@ -1,4 +1,4 @@
-"""Address, payment, review and complete screens: behaviour shared by Android and iOS."""
+"""Checkout screens (address, payment, review, complete): shared actions."""
 from core.base_page import BasePage
 
 

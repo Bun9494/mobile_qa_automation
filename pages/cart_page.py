@@ -1,4 +1,4 @@
-"""Cart screen: behaviour shared by Android and iOS."""
+"""Cart screen: shared actions."""
 from core.base_page import BasePage
 
 

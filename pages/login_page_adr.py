@@ -1,4 +1,4 @@
-"""Login pages on Android: the locators."""
+"""Menu and Login screens: Android locators."""
 from core.android_page import AndroidPage, by_resource_id, by_text
 from pages.login_page import LoginPage, MenuPage
 

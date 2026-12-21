@@ -1,9 +1,22 @@
 {
-  "cucumber.features": ["features/**/*.feature"],
-  "cucumber.glue": ["features/steps/**/*.py"],
+  "cucumber.features": [
+    "features/**/*.feature"
+  ],
+  "cucumber.glue": [
+    "features/steps/**/*.py"
+  ],
   "cucumber.parameterTypes": [
     { "name": "name", "regexp": "[^\"]*" },
     { "name": "count", "regexp": "[^\"]*" },
-    { "name": "expected", "regexp": "[^\"]*" }
-  ]
+    { "name": "expected", "regexp": "[^\"]*" },
+    { "name": "price", "regexp": "[^\"]*" },
+    { "name": "user", "regexp": "[a-z-]+" },
+    { "name": "order", "regexp": "[^\"]*" }
+  ],
+  "files.exclude": {
+    "node_modules": true,
+    ".venv": true,
+    ".appium": true,
+    "**/__pycache__": true
+  }
 }

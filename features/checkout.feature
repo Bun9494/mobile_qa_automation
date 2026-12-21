@@ -9,9 +9,7 @@ Feature: Checkout
   Background:
     Given I have the product "Sauce Labs Backpack" in the cart
     And I proceed to checkout
-    And I log in with the below account:
-      | username   | password   |
-      | normal     | normal     |
+    And I log in as the normal user
     And I am on the address screen
 
   @TC5 @Checkout-TC07 @P1 @android @ios
@@ -26,7 +24,7 @@ Feature: Checkout
       | Country        |
     And I am still on the address screen
 
-  @B1 @Checkout-TC03 @P0 @smoke @e2e @android @ios
+  @B1 @Checkout-TC03 @P0 @e2e @android @ios
   Scenario: [B1] Complete an order
     When I enter a valid address
     And I enter valid payment details

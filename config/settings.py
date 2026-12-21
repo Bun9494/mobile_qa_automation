@@ -1,4 +1,4 @@
-"""Reads device settings, test users and test data. Nothing secret is stored here."""
+"""Reads .env, capabilities and test data."""
 import json
 import os
 from dataclasses import dataclass, field
@@ -28,7 +28,7 @@ def _required(name):
 
 
 def get_user(kind):
-    """kind is 'normal' or 'locked-out'."""
+    # kind: "normal" or "locked-out"
     prefix = {"normal": "NORMAL", "locked-out": "LOCKED"}[kind]
     return User(_required(f"{prefix}_USERNAME"), _required(f"{prefix}_PASSWORD"))
 

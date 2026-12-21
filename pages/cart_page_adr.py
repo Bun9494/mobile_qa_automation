@@ -1,4 +1,4 @@
-"""Cart pages on Android: the locators, and what only Android does."""
+"""Cart screen: Android locators."""
 from core.android_page import AndroidPage, by_resource_id, by_resource_id_and_text
 from pages.cart_page import CartPage
 

@@ -1,4 +1,4 @@
-"""Products pages on Android: the locators, and what only Android does."""
+"""Products and product details screens: Android locators and scrolling."""
 from appium.webdriver.common.appiumby import AppiumBy
 
 from core.android_page import PACKAGE, AndroidPage, by_resource_id, by_resource_id_and_text, by_text
@@ -11,37 +11,21 @@ class ProductsPageAdr(AndroidPage, ProductsPage):
     PRICE = by_resource_id("priceTV")
     SORT = by_resource_id("sortIV")
     SORT_PRICE_ASCENDING = by_text("Price - Ascending")
-
-    # Android's own pop-up about 16 KB pages, shown on new Android versions
-    SYSTEM_POPUP_DISMISS = by_text("Don't Show Again")
+    SORT_PRICE_DESCENDING = by_text("Price - Descending")
 
     # ---------- Android-only behaviour ----------
-    def product_named(self, name):
-        """The picture of the product with this name. Only the picture can be tapped.
-
-        Every product has the same ids, so: find the name by its text, then take
-        the picture next to it.
-        """
-        product_name = f'new UiSelector().resourceId("{PACKAGE}:id/titleTV").text("{name}")'
-        product_picture = f'new UiSelector().resourceId("{PACKAGE}:id/productIV")'
-        picture_next_to_name = product_name + ".fromParent(" + product_picture + ")"
+    def product_locator(self, name):
+        # all products share the same ids: find the name by text, then take the
+        # picture next to it (only the picture is tappable)
+        name_selector = f'new UiSelector().resourceId("{PACKAGE}:id/titleTV").text("{name}")'
+        picture_selector = f'new UiSelector().resourceId("{PACKAGE}:id/productIV")'
+        picture_next_to_name = name_selector + ".fromParent(" + picture_selector + ")"
         return AppiumBy.ANDROID_UIAUTOMATOR, picture_next_to_name
 
-    def wait_until_app_is_ready(self):
-        """Closes Android's compatibility pop-up if it shows, then waits for the Products screen."""
-        self.close_system_popup()
+    def wait_for_products_screen(self):
         self.wait_until_visible(self.TITLE, timeout=40)
 
-    def close_system_popup(self):
-        """New Android versions show a pop-up about 16 KB pages when the app starts.
-
-        It covers the app, so it is closed first. On a device that does not show it,
-        this waits 5 seconds and carries on.
-        """
-        if self.is_visible(self.SYSTEM_POPUP_DISMISS, timeout=5):
-            self.click(self.SYSTEM_POPUP_DISMISS)
-
-    def scroll_down(self):
+    def scroll_down_once(self):
         size = self.driver.get_window_size()
         return self.driver.execute_script(
             "mobile: scrollGesture",
@@ -61,7 +45,6 @@ class ProductDetailsPageAdr(AndroidPage, ProductDetailsPage):
     # ---------- Locators ----------
     TITLE = by_resource_id("productHeightLightsTV")
     NAME = by_resource_id("productTV")
-    PRICE = by_resource_id("priceTV")
     ADD_TO_CART = by_resource_id("cartBt")
     CART = by_resource_id("cartRL")
     CART_BADGE = by_resource_id("cartTV")

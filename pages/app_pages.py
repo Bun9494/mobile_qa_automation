@@ -1,4 +1,4 @@
-"""Gives the steps one object with every page, using the right classes for the platform."""
+"""Builds the page objects for the platform being tested."""
 from pages import (
     cart_page_adr,
     cart_page_ios,
@@ -41,10 +41,7 @@ PAGES = {
 
 
 class AppPages:
-    """Example: context.pages.login is LoginPageAdr on Android and LoginPageIOS on iOS.
-
-    Each page is written out with its type, so the editor can jump to its methods.
-    """
+    # e.g. context.pages.login is LoginPageAdr on Android, LoginPageIOS on iOS
 
     def __init__(self, driver, platform):
         pages = PAGES[platform]
