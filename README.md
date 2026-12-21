@@ -1,54 +1,84 @@
-# Senior QA Mobile take-home assignment
+# Mobile QA Automation: Sauce Labs My Demo App
 
-Manual test design and UI automation for the **Sauce Labs My Demo App** (Android, version 2.2.0).
+UI test automation for the Sauce Labs My Demo App (Android 2.2.0), built with Python, Behave and Appium. This is my Senior QA Mobile take-home assignment.
 
-| Part | What | Where |
+| Part | Content | Location |
 |---|---|---|
-| A | Requirements, 44 test cases and 11 bug reports for Login and Checkout | [docs/part-a.pdf](docs/part-a.pdf) ([Markdown](docs/part-a.md)) |
-| B | Automated tests: TC1 to TC5, both bonus scenarios and 2 extras | This repository |
+| Part A | Requirements, 44 test cases and 11 bug reports | [docs/part-a.pdf](docs/part-a.pdf) ([Markdown](docs/part-a.md)) |
+| Part B | Automation framework and 9 automated scenarios | This repository |
 
 ## Contents
 
-1. [The app](#the-app)
-2. [Framework](#framework)
-3. [Folder structure](#folder-structure)
-4. [Test cases covered](#test-cases-covered)
-5. [Setup](#setup)
-6. [Run the tests](#run-the-tests)
-7. [Test report](#test-report)
-8. [How it is built](#how-it-is-built)
-9. [iOS and CI](#ios-and-ci)
-10. [Notes and limits](#notes-and-limits)
+1. [Tech Stack](#tech-stack)
+2. [Framework Design](#framework-design)
+3. [Folder Structure](#folder-structure)
+4. [Prerequisites](#prerequisites)
+5. [Installation](#installation)
+6. [Configuration](#configuration)
+7. [Running the Tests](#running-the-tests)
+8. [Test Report](#test-report)
+9. [Test Coverage](#test-coverage)
+10. [iOS and CI](#ios-and-ci)
+11. [Notes and Limits](#notes-and-limits)
 
-## The app
+## Tech Stack
 
-A demo shop. The tests cover logging in, adding a product to the cart, and checking out.
-
-<table>
-  <tr>
-    <td align="center" valign="top"><img src="docs/screenshots/app-products.png" width="170"><br><sub>Products</sub></td>
-    <td align="center" valign="top"><img src="docs/screenshots/app-login.png" width="170"><br><sub>Login</sub></td>
-    <td align="center" valign="top"><img src="docs/screenshots/app-cart.png" width="170"><br><sub>Cart</sub></td>
-    <td align="center" valign="top"><img src="docs/screenshots/app-address-errors.png" width="170"><br><sub>Checkout: address errors (TC5)</sub></td>
-    <td align="center" valign="top"><img src="docs/screenshots/app-complete.png" width="170"><br><sub>Checkout Complete (B1)</sub></td>
-  </tr>
-</table>
-
-## Framework
-
-| Tool | Version | Used for |
+| Tool | Version | Purpose |
 |---|---|---|
 | Python | 3.13 | Language |
-| Behave | 1.3.3 | Scenarios written in Gherkin (Given / When / Then) |
-| Appium | 4.1.0 | Controls the app on the device |
-| UiAutomator2 driver | 10.8.6 | Appium's Android driver |
-| Appium Python Client | 6.7.8 | Connects the tests to Appium |
-| behave-html-pretty-formatter | 1.17 | The simple HTML test report |
-| Allure | 2.16.2 (allure-behave) | Optional report with a video of each scenario |
+| Behave | 1.3.3 | BDD test runner (Gherkin scenarios) |
+| Appium Server | 4.1.0 | Drives the app on the device |
+| Appium UiAutomator2 Driver | 10.8.6 | Android automation driver |
+| Appium Python Client | 6.7.8 | Connects the tests to the Appium server |
+| Selenium | 4.55.0 | Explicit waits (`WebDriverWait`) |
+| behave-html-pretty-formatter | 1.17 | HTML test report |
+| allure-behave | 2.16.2 | Allure results (optional report) |
+| python-dotenv | 1.2.4 | Reads `.env` |
 
-The design is the page object model: scenarios call steps, steps call pages, and only the pages know the locators.
+All versions are pinned: Python packages in `requirements.txt`, the Appium server in `package.json`, and the driver in the `setup:android` npm script.
 
-## Folder structure
+Tested on macOS with Node.js 26, the Java runtime bundled with Android Studio, and an Android 17 emulator (Google Play ARM 64 image).
+
+## Framework Design
+
+The framework has four layers. Each layer only talks to the one below it.
+
+| Layer | Location | Responsibility |
+|---|---|---|
+| Scenarios | `features/*.feature` | The tests, in Gherkin, with tags |
+| Steps | `features/steps/` | Turn each sentence into a call on a page |
+| Pages | `pages/` | What each screen can do, and its locators |
+| Core | `core/` | Driver, waits, shared actions, locator helpers |
+
+**Page Objects.** Each feature has three page files. `login_page.py` holds the actions, written once. `login_page_adr.py` and `login_page_ios.py` hold the locators for each platform. Steps never contain locators, so when a locator changes, only one page file changes.
+
+**Platform Switch.** `PLATFORM` in `.env` is `android` or `ios`. `pages/app_pages.py` builds the matching page classes once per scenario, so steps never check the platform.
+
+**Waits.** Every action in `core/base_page.py` waits for its element first, up to 15 seconds. There are no fixed sleeps and no implicit waits.
+
+**Test Isolation.** Each scenario starts a new Appium session with the app's data cleared, so scenarios can run in any order.
+
+**Configuration.** Device settings are in `config/capabilities.json`, the checkout address and card in `config/test_data.json`, and users in `.env`. No password is stored in the code.
+
+**Locators.** The Android pages use resource IDs. No locator needs XPath. Three helpers in `core/android_page.py` keep the page files short:
+
+| Helper | Finds an Element By |
+|---|---|
+| `by_resource_id("nameET")` | Resource ID |
+| `by_text("Log In")` | Exact visible text |
+| `by_resource_id_and_text("productTV", "Products")` | ID and text together, where two screens reuse one ID |
+
+**Example: One Step, From Scenario to Screen**
+
+`When I log in as the normal user`
+
+1. `features/environment.py` has started the app and built the pages.
+2. Behave finds the step in `features/steps/login_steps.py`.
+3. The step reads the user from `.env` and calls `context.pages.login.log_in(...)`.
+4. `log_in` is in `pages/login_page.py`. Its locators are in `pages/login_page_adr.py`.
+5. `core/base_page.py` waits for each element, then types or taps.
+
+## Folder Structure
 
 ```
 features/                Scenarios, one file per feature
@@ -56,7 +86,7 @@ features/                Scenarios, one file per feature
   products.feature
   cart.feature
   checkout.feature
-  steps/                 Step definitions: connect each sentence to a page
+  steps/                 Step definitions
   environment.py         Hooks: start the app, record it, screenshot a failed step
 pages/                   Page objects, three files per feature
   login_page.py          Actions, shared by both platforms
@@ -72,64 +102,71 @@ config/
   capabilities.json      Device settings for Android and iOS
   test_data.json         Address and card used in checkout
   settings.py            Reads .env and the two files above
+scripts/
+  setup.sh               Installs the prerequisites and the project
+  start_appium.sh        Starts the Appium server
 docs/                    Part A, screenshots, sample test report
-.env.example             Copy to .env and add the passwords (not in Git)
-azure-pipelines.yml      CI file
+behave.ini               Behave settings and report formats
+requirements.txt         Python packages
+package.json             Appium server and driver versions
+.env.example             Template for .env
+azure-pipelines.yml      CI pipeline
 ```
 
-## Test cases covered
+## Prerequisites
 
-9 scenarios, all passing on Android.
+| Requirement | Installed By |
+|---|---|
+| macOS with [Homebrew](https://brew.sh) | You |
+| [Android Studio](https://developer.android.com/studio) with an emulator | You |
+| `Test_App.apk` from the assignment | You |
+| Node.js, Python 3.13, Allure | `scripts/setup.sh` |
+| Appium server and UiAutomator2 driver | `scripts/setup.sh` |
+| Python packages | `scripts/setup.sh` |
 
-| ID | Scenario | Feature file | Part A case | Priority |
-|---|---|---|---|---|
-| TC1 | Valid user can log in | `login.feature` | Login-TC01 | P0 |
-| TC2 | Username is required | `login.feature` | Login-TC06 | P1 |
-| TC3 | Locked-out user cannot log in | `login.feature` | Login-TC07 | P0 |
-| Extra | Password is required | `login.feature` | Login-TC08 | P1 |
-| TC4 | Add a product to the cart | `cart.feature` | Checkout-TC01 | P0 |
-| TC5 | Required address fields cannot be empty | `checkout.feature` | Checkout-TC07 | P1 |
-| B1 (bonus) | Complete an order, up to Checkout Complete | `checkout.feature` | Checkout-TC03 | P0 |
-| B2 (bonus) | Sort products by price, ascending | `products.feature` | | P2 |
-| Extra | Sort products by price, descending | `products.feature` | | P2 |
+Create the emulator with a standard system image, not a "16 KB Page Size" one (see [Notes and Limits](#notes-and-limits)).
 
-The priorities are explained in Part A, section 2.
-
-## Setup
-
-For macOS. You need Android Studio with an emulator, Node.js and Python 3.13.
+## Installation
 
 ```bash
-brew install node python@3.13
-
-python3.13 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-
-npm install
-npm run setup:android
-
-cp .env.example .env
+git clone https://github.com/Bun9494/mobile_qa_automation.git
+cd mobile_qa_automation
+./scripts/setup.sh
 ```
 
-Then fill in `.env`:
+The script can be run again at any time. It does five things:
 
-| Variable | Value |
-|---|---|
-| `NORMAL_PASSWORD`, `LOCKED_PASSWORD` | The passwords given in the assignment |
-| `APP_PATH` | Full path to `Test_App.apk`. Leave empty if the app is already installed |
-| `DEVICE_UDID` | Only when more than one device is connected. `adb devices` lists them |
+| Step | What It Does | Manual Command |
+|---|---|---|
+| 1 | Installs Node.js, Python 3.13 and Allure if missing | `brew install node python@3.13 allure` |
+| 2 | Creates `.venv` and installs the Python packages | `python3.13 -m venv .venv && .venv/bin/pip install -r requirements.txt` |
+| 3 | Installs the Appium server into `node_modules` | `npm install` |
+| 4 | Installs the UiAutomator2 driver into `.appium` | `npm run setup:android` |
+| 5 | Creates `.env` from `.env.example` | `cp .env.example .env` |
 
-No password is stored in the code. `.env` is ignored by Git.
+It also warns if the Android SDK or Java cannot be found. Appium and its driver are installed inside the project folder, not globally.
 
-## Run the tests
+## Configuration
 
-1. Start the emulator. Use a standard system image, not a "16 KB Page Size" one.
-2. Start Appium in one terminal:
+Open `.env` and fill in the passwords. `.env` is ignored by Git.
+
+| Variable | Required | Value |
+|---|---|---|
+| `NORMAL_PASSWORD` | Yes | Password of the normal user, from the assignment |
+| `LOCKED_PASSWORD` | Yes | Password of the locked-out user, from the assignment |
+| `APP_PATH` | No | Full path to `Test_App.apk`. Leave empty if the app is already installed |
+| `DEVICE_UDID` | No | Only when more than one device is connected. `adb devices` lists them |
+| `PLATFORM` | No | `android` (default) or `ios` |
+| `APPIUM_URL` | No | Default `http://127.0.0.1:4723` |
+| `RECORD_VIDEO` | No | `true` (default) or `false` |
+
+## Running the Tests
+
+1. Start the emulator.
+2. Start Appium in one terminal and leave it running:
 
    ```bash
-   export ANDROID_HOME="$HOME/Library/Android/sdk"
-   export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
-   npm run appium
+   ./scripts/start_appium.sh
    ```
 
 3. Run the tests in a second terminal:
@@ -138,27 +175,29 @@ No password is stored in the code. `.env` is ignored by Git.
    .venv/bin/behave
    ```
 
-To run part of the suite, use a tag:
+A full run takes about 2 and a half minutes on one emulator.
+
+**Run by Tag**
 
 | Command | Runs |
 |---|---|
-| `.venv/bin/behave --tags=@TC1` | One scenario, by its ID in the assignment (`@TC1` to `@TC5`, `@B1`, `@B2`) |
-| `.venv/bin/behave --tags=@Login-TC06` | One scenario, by its test case ID in Part A |
+| `.venv/bin/behave --tags=@TC1` | One scenario, by its assignment ID (`@TC1` to `@TC5`, `@B1`, `@B2`) |
+| `.venv/bin/behave --tags=@Login-TC06` | One scenario, by its Part A test case ID |
 | `.venv/bin/behave --tags=@login` | One feature: `@login`, `@products`, `@cart`, `@checkout` |
 | `.venv/bin/behave --tags=@P0` | One priority: `@P0`, `@P1`, `@P2` |
-| `.venv/bin/behave --tags=@smoke` | One suite, see below |
+| `.venv/bin/behave --tags=@smoke` | One suite (see below) |
 
-| Suite | Tag | Scenarios | Run when |
+**Suites**
+
+| Suite | Tag | Scenarios | When to Run |
 |---|---|---|---|
 | Smoke | `@smoke` | TC1 | Every build |
-| End to end | `@e2e` | B1 | After smoke passes, or before a release |
+| End to End | `@e2e` | B1 | After smoke passes, or before a release |
 | Regression | `@regression` | All 9 | Nightly, or before a release |
 
-Each scenario starts with the app's data cleared, so the scenarios can run in any order.
+## Test Report
 
-## Test report
-
-Every run writes `reports/report.html`.
+Every run writes an HTML report to `reports/report.html`.
 
 <img src="docs/screenshots/report-html.png" width="760">
 
@@ -169,50 +208,42 @@ Every run writes `reports/report.html`.
 | JUnit files for CI | `reports/junit` |
 | Screen recording of each scenario | `reports/videos` |
 | Screenshot of each failed step | `reports/screenshots` |
+| Allure results | `reports/allure-results` |
 
 The `reports` folder is not in Git. A sample from a full run (9 of 9 passed, 21 December 2026) is in [docs/sample-report](docs/sample-report). Download `report.html` and open it in a browser.
 
-**Allure (optional).** It shows the same results with the recording and the failure screenshot attached to each scenario.
+**Allure Report (Optional)**
+
+Allure shows the same results with the recording and the failure screenshot attached to each scenario.
 
 ```bash
-brew install allure
 allure generate reports/allure-results --clean --single-file -o reports/allure-report
 open reports/allure-report/index.html
 ```
 
-Set `RECORD_VIDEO=false` in `.env` to run without recordings.
+## Test Coverage
 
-## How it is built
+9 scenarios, all passing on Android.
 
-**One step, from scenario to screen.** Example: `When I log in as the normal user`.
-
-1. `environment.py` has started the app and built the pages for the platform.
-2. Behave finds the step in `features/steps/login_steps.py`.
-3. The step reads the user from `.env` and calls `context.pages.login.log_in(...)`.
-4. `log_in` is in `pages/login_page.py`. Its locators are in `pages/login_page_adr.py`.
-5. `core/base_page.py` waits for each element, then types or taps.
-
-When a locator changes, only the `_adr.py` or `_ios.py` file changes.
-
-**Waits.** Every action waits for its element first (up to 15 seconds). There are no fixed sleeps.
-
-**Locators.** The Android pages use resource IDs. The app's accessibility labels are long sentences and some repeat, so they are not used. No locator needed XPath. Three small helpers in `core/android_page.py` keep the page files short:
-
-| Helper | Finds an element by |
-|---|---|
-| `by_resource_id("nameET")` | Resource ID |
-| `by_text("Log In")` | Exact visible text |
-| `by_resource_id_and_text("productTV", "Products")` | ID and text together, where two screens reuse one ID |
-
-**Test data.** Users come from `.env`. The address and card come from `config/test_data.json`.
+| ID | Scenario | Feature File | Part A Case | Priority |
+|---|---|---|---|---|
+| TC1 | Valid user can log in | `login.feature` | Login-TC01 | P0 |
+| TC2 | Username is required | `login.feature` | Login-TC06 | P1 |
+| TC3 | Locked-out user cannot log in | `login.feature` | Login-TC07 | P0 |
+| Extra | Password is required | `login.feature` | Login-TC08 | P1 |
+| TC4 | Add a product to the cart | `cart.feature` | Checkout-TC01 | P0 |
+| TC5 | Required address fields cannot be empty | `checkout.feature` | Checkout-TC07 | P1 |
+| B1 (Bonus) | Complete an order | `checkout.feature` | Checkout-TC03 | P0 |
+| B2 (Bonus) | Sort products by price, ascending | `products.feature` | | P2 |
+| Extra | Sort products by price, descending | `products.feature` | | P2 |
 
 ## iOS and CI
 
-**iOS.** The assignment provides the Android app only, so the tests were run on Android only. The project is ready for iOS: `PLATFORM=ios` in `.env` switches the device settings and the page files, with no change to scenarios or steps. The iOS page files (`pages/*_ios.py`) assume the iOS build uses the same identifiers as Android. They have not been run and need checking against a real iOS build.
+**iOS.** The assignment provides the Android app only, so the tests were run on Android only. Setting `PLATFORM=ios` switches the device settings and the page files, with no change to scenarios or steps. The iOS page files (`pages/*_ios.py`) assume the iOS build uses the same identifiers as Android. They have not been run and need checking against a real iOS build. The iOS driver is installed with `npm run setup:ios`.
 
 **CI.** `azure-pipelines.yml` installs the project, starts an emulator, runs the tests and publishes the results. It has not been run: it needs an Azure DevOps project and the variables listed at the top of the file.
 
-## Notes and limits
+## Notes and Limits
 
 - **TC5** checks that each required field shows an error message and an error icon. It does not check the wording or the colour. Part A marks the same case (Checkout-TC07) as failed, because two of the messages are incomplete (BUG-10).
 - **Emulator image.** On a "16 KB Page Size" system image, Android shows a compatibility pop-up over the app at every start, and the tests do not close it.
