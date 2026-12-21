@@ -16,7 +16,8 @@ Tests for Sauce Labs My Demo App for Android 2.2.0, written in Python with Behav
 | TC4 Add to cart | `features/cart.feature` | Yes | Written, not run |
 | TC5 Missing address | `features/checkout.feature` | Yes | Written, not run |
 | B1 Full checkout (bonus) | `features/checkout.feature` | Yes | Written, not run |
-| B2 Sort by price (bonus) | `features/products.feature` | Yes | Written, not run |
+| B2 Sort by price, ascending (bonus) | `features/products.feature` | Yes | Written, not run |
+| B2 Sort by price, descending (extra) | `features/products.feature` | Yes | Written, not run |
 
 ## Setup (macOS)
 
@@ -42,7 +43,7 @@ Open `.env` and fill in:
 
 ## Run the tests
 
-1. Start the emulator.
+1. Start the emulator. Use a standard system image, not a "16 KB Page Size" one (see Notes and limits).
 2. In one terminal, start Appium:
 
    ```bash
@@ -60,7 +61,7 @@ Open `.env` and fill in:
    .venv/bin/behave --tags=@login      # one feature: @login, @cart, @checkout, @products
    .venv/bin/behave --tags=@P0         # by priority: @P0, @P1, @P2
    .venv/bin/behave --tags=@ios        # scenarios that support a platform: @android, @ios
-   .venv/bin/behave --tags=@smoke      # one suite: @smoke (login and a full order), @regression (everything), @e2e (full order)
+   .venv/bin/behave --tags=@smoke      # one suite: @smoke (login), @e2e (full order), @regression (everything)
    ```
 
 Each scenario starts with the app's data cleared, so they can run in any order.
@@ -69,11 +70,11 @@ Each scenario starts with the app's data cleared, so they can run in any order.
 
 | Suite | Tag | Scenarios | Run when |
 |---|---|---|---|
-| Smoke | `@smoke` | TC1 (valid login) and B1 (complete an order) | Every build. It answers one question: is the app usable at all? |
-| Regression | `@regression` | All 8 | Nightly, or before a release |
-| End to end | `@e2e` | B1 | When only the full journey is needed |
+| Smoke | `@smoke` | TC1 (valid login) | Every build. A quick check that the app starts and a user can log in |
+| End to end | `@e2e` | B1 (complete an order) | After smoke passes, or before a release. The full journey from login to order placed |
+| Regression | `@regression` | All 9 | Nightly, or before a release |
 
-Smoke holds only the critical happy paths. Negative cases (TC2, TC3, TC5, Login-TC08) and detailed checks (TC4, B2) are in regression. TC4 is not in smoke because B1 already adds a product to the cart on its way to checkout.
+Smoke is kept short on purpose, so the full order journey (B1) is in its own end-to-end suite and not in smoke. Negative cases (TC2, TC3, TC5, Login-TC08) and detailed checks (TC4, B2) are in regression.
 
 ## Test report
 
@@ -88,7 +89,7 @@ open reports/allure-report/index.html
 
 In Allure, each scenario has its screen recording attached, a failed step has its screenshot attached, and the tags can be used as filters. Delete `reports/allure-results` before a run to keep older runs out of the report.
 
-The `reports` folder is not in Git. A sample of both reports from a full run (8 of 8 passed, 21 December 2026) is in `docs/sample-report`.
+The `reports` folder is not in Git. A sample of both reports from a full run (9 of 9 passed, 21 December 2026) is in `docs/sample-report`.
 
 ## Project layout
 
@@ -163,7 +164,7 @@ The assignment provides the Android app only, so the tests were run on Android. 
 | Platform switch: `PLATFORM=ios` in `.env` | In place |
 | iOS device settings in `config/capabilities.json` | In place |
 | iOS page files, `pages/*_ios.py` | In place. They mirror the Android pages and assume the iOS build uses the same identifiers as accessibility IDs |
-| Scenarios marked `@android @ios` (all 8) | In place |
+| Scenarios marked `@android @ios` (all 9) | In place |
 | A run on an iOS simulator | Not done |
 
 The iOS locators are an assumption until there is an iOS build to check them against in Appium Inspector. Where the iOS app differs, only the `_ios.py` file changes, and a scenario that does not apply on one platform is marked `@android` or `@ios` only. The hook skips a scenario that is not marked for the platform being run.
@@ -173,6 +174,7 @@ To try it: install Xcode and a simulator, run `npm run setup:ios`, and set `PLAT
 ## Notes and limits
 
 - **TC5 colour:** the test checks the message and the error icon on each field. It does not measure the red colour, which is visible in the screenshots.
-- **Compatibility pop-up:** new Android versions show a system pop-up about 16 KB pages. The tests close it.
-- **No automated API test.** Login and checkout do not call a backend in this app (login works in airplane mode), so there is nothing to call. The API cases I would run are designed in [Part A, section 4](docs/part-a.md#4-api-test-cases-design-only).
+- **TC5 and BUG-10:** TC5 checks that each required field shows an error, not the wording of the message. Part A marks the same case (Checkout-TC07) as failed, because two of the messages are incomplete (BUG-10).
+- **Use a standard emulator image.** On a "16 KB Page Size" system image, Android shows a compatibility pop-up over the app every time it starts, and the tests do not close it.
+- **No automated API test.** Login and checkout do not call a backend in this app (login works in airplane mode), so there is nothing to call. The API cases I would run are designed in [Part A, section 4](docs/part-a.md#4-api-test-cases-design).
 - **CI has not been run.** `azure-pipelines.yml` needs an Azure DevOps project and the variables listed at the top of the file.
