@@ -21,7 +21,10 @@ GitHub shows the two HTML reports as code. To view one, open its link, download 
 5. [Installation](#installation)
 6. [Configuration](#configuration)
 7. [Running the Tests](#running-the-tests)
-8. [Automation Report](#automation-report)
+8. [Reports](#reports)
+   - [Test Report](#test-report)
+   - [Automation Report](#automation-report)
+   - [Allure Report](#allure-report)
 9. [Test Coverage](#test-coverage)
 10. [iOS and CI](#ios-and-ci)
 11. [Notes and Limits](#notes-and-limits)
@@ -201,7 +204,23 @@ A full run takes about 3 minutes on one emulator.
 | End to End | `@e2e` | B1 | After smoke passes, or before a release |
 | Regression | `@regression` | All 9 | Nightly, or before a release |
 
-## Automation Report
+## Reports
+
+There are three reports, each for a different reader.
+
+| Report | For | Shows |
+|---|---|---|
+| Test Report | Product manager | Release status and open issues |
+| Automation Report | Anyone | Result of the automated run |
+| Allure Report | Engineers | Every step of the run, for debugging |
+
+### Test Report
+
+A one-page status of the testing in Part A: whether the app is ready for release, the open issues split into blockers and non-blockers, and a summary of the manual and automated results. It is written by hand from Part A.
+
+Open it here: [docs/test-report.pdf](docs/test-report.pdf) ([Markdown](docs/test-report.md))
+
+### Automation Report
 
 Every run writes a one-page report of the automated run to `reports/report.html`: the overall result, then one row per scenario with its priority, the Part A test case it covers, the result and the duration. A failed scenario also shows the failed step, the error and a screenshot.
 
@@ -220,9 +239,9 @@ The report is written by `core/report.py` from the results the hooks collect dur
 
 The `reports` folder is not in Git. A sample from a full run (9 of 9 passed, 21 December 2026) is in the repo: [report.html](docs/sample-report/report.html) and [allure-report.html](docs/sample-report/allure-report.html). Download a file and open it in a browser. The sample Allure report was made with `RECORD_VIDEO=false` to keep the file small, so it has no recordings.
 
-**Allure Report (For Debugging)**
+### Allure Report
 
-Allure shows every step of every scenario, with the screen recording and the failure screenshot attached.
+Allure shows every step of every scenario, with the screen recording and the failure screenshot attached. Build it after a run:
 
 ```bash
 allure generate reports/allure-results --clean --single-file -o reports/allure-report
