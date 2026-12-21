@@ -2,11 +2,15 @@
 
 UI test automation for the Sauce Labs My Demo App (Android 2.2.0), built with Python, Behave and Appium. This is my Senior QA Mobile take-home assignment.
 
-| Part | Content | Location |
+| Document | Content | Location |
 |---|---|---|
 | Part A | Requirements, 44 test cases and 11 bug reports | [docs/part-a.pdf](docs/part-a.pdf) ([Markdown](docs/part-a.md)) |
 | Part B | Automation framework and 9 automated scenarios | This repository |
-| Test report | Release status, and which bugs are blocking and which are not | [docs/test-report.pdf](docs/test-report.pdf) ([Markdown](docs/test-report.md)) |
+| Test Report | Release status, and which bugs are blocking and which are not | [docs/test-report.pdf](docs/test-report.pdf) ([Markdown](docs/test-report.md)) |
+| Automation Report | Result of the automated run, one row per scenario | [docs/sample-report/report.html](docs/sample-report/report.html) |
+| Allure Report | The same run with every step | [docs/sample-report/allure-report.html](docs/sample-report/allure-report.html) |
+
+GitHub shows the two HTML reports as code. To view one, open its link, download the file and open it in a browser.
 
 ## Contents
 
@@ -214,7 +218,7 @@ The report is written by `core/report.py` from the results the hooks collect dur
 | Screenshot of each failed step | `reports/screenshots` |
 | Allure results | `reports/allure-results` |
 
-The `reports` folder is not in Git. A sample from a full run (9 of 9 passed, 21 December 2026) is in [docs/sample-report](docs/sample-report). Download a file and open it in a browser. The sample Allure report was made with `RECORD_VIDEO=false` to keep the file small, so it has no recordings.
+The `reports` folder is not in Git. A sample from a full run (9 of 9 passed, 21 December 2026) is in the repo: [report.html](docs/sample-report/report.html) and [allure-report.html](docs/sample-report/allure-report.html). Download a file and open it in a browser. The sample Allure report was made with `RECORD_VIDEO=false` to keep the file small, so it has no recordings.
 
 **Allure Report (For Debugging)**
 
