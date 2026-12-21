@@ -11,3 +11,5 @@ class AppContext(Context):
     driver: Remote
     pages: AppPages
     recording: bool
+    report: dict
+    failure: dict

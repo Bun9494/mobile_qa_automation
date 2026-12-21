@@ -31,8 +31,7 @@ UI test automation for the Sauce Labs My Demo App (Android 2.2.0), built with Py
 | Appium UiAutomator2 Driver | 10.8.6 | Android automation driver |
 | Appium Python Client | 6.7.8 | Connects the tests to the Appium server |
 | Selenium | 4.55.0 | Explicit waits (`WebDriverWait`) |
-| behave-html-pretty-formatter | 1.17 | HTML test report |
-| allure-behave | 2.16.2 | Allure results (optional report) |
+| allure-behave | 2.16.2 | Allure results (detailed report with videos) |
 | python-dotenv | 1.2.4 | Reads `.env` |
 
 All versions are pinned: Python packages in `requirements.txt`, the Appium server in `package.json`, and the driver in the `setup:android` npm script.
@@ -88,7 +87,7 @@ mobile_qa_automation/
 │   ├── cart.feature
 │   ├── checkout.feature
 │   ├── steps/                 # Step definitions
-│   └── environment.py         # Hooks: start the app, record it, screenshot a failed step
+│   └── environment.py         # Hooks: start the app, record it, write the report
 ├── pages/                     # Page objects, three files per feature
 │   ├── login_page.py          # Actions, shared by both platforms
 │   ├── login_page_adr.py      # Android locators
@@ -98,7 +97,8 @@ mobile_qa_automation/
 │   ├── base_page.py           # Wait, click, type, read text
 │   ├── android_page.py        # Android locator helpers and scrolling
 │   ├── ios_page.py            # iOS locator helpers and scrolling
-│   └── driver.py              # Starts the Appium session
+│   ├── driver.py              # Starts the Appium session
+│   └── report.py              # Writes the HTML test report
 ├── config/                    # Device settings, test data, .env reader
 │   ├── capabilities.json
 │   ├── test_data.json
@@ -107,7 +107,7 @@ mobile_qa_automation/
 │   ├── setup.sh               # Installs the prerequisites and the project
 │   └── start_appium.sh        # Starts the Appium server
 ├── docs/                      # Part A, screenshots, sample test report
-├── behave.ini                 # Behave settings and report formats
+├── behave.ini                 # Behave settings
 ├── requirements.txt           # Python packages
 ├── package.json               # Appium server and driver versions
 ├── .env.example               # Template for .env
@@ -176,7 +176,7 @@ Open `.env` and fill in the passwords. `.env` is ignored by Git.
    .venv/bin/behave
    ```
 
-A full run takes about 2 and a half minutes on one emulator.
+A full run takes about 3 minutes on one emulator.
 
 **Run by Tag**
 
@@ -198,13 +198,15 @@ A full run takes about 2 and a half minutes on one emulator.
 
 ## Test Report
 
-Every run writes an HTML report to `reports/report.html`.
+Every run writes a one-page summary to `reports/report.html`: the overall result, then one row per scenario with its priority, the Part A test case it covers, the result and the duration. A failed scenario also shows the failed step, the error and a screenshot.
 
 <img src="docs/screenshots/report-html.png" width="760">
 
+The report is written by `core/report.py` from the results the hooks collect during the run. It needs no extra tool.
+
 | Output | Location |
 |---|---|
-| HTML report | `reports/report.html` |
+| Test report | `reports/report.html` |
 | Log | `reports/test.log` |
 | JUnit files for CI | `reports/junit` |
 | Screen recording of each scenario | `reports/videos` |
@@ -213,9 +215,9 @@ Every run writes an HTML report to `reports/report.html`.
 
 The `reports` folder is not in Git. A sample from a full run (9 of 9 passed, 21 December 2026) is in [docs/sample-report](docs/sample-report). Download `report.html` and open it in a browser.
 
-**Allure Report (Optional)**
+**Allure Report (For Debugging)**
 
-Allure shows the same results with the recording and the failure screenshot attached to each scenario.
+Allure shows every step of every scenario, with the screen recording and the failure screenshot attached.
 
 ```bash
 allure generate reports/allure-results --clean --single-file -o reports/allure-report
