@@ -6,6 +6,7 @@ UI test automation for the Sauce Labs My Demo App (Android 2.2.0), built with Py
 |---|---|---|
 | Part A | Requirements, 44 test cases and 11 bug reports | [docs/part-a.pdf](docs/part-a.pdf) ([Markdown](docs/part-a.md)) |
 | Part B | Automation framework and 9 automated scenarios | This repository |
+| Test report | Release status, and which bugs are blocking and which are not | [docs/test-report.pdf](docs/test-report.pdf) ([Markdown](docs/test-report.md)) |
 
 ## Contents
 
