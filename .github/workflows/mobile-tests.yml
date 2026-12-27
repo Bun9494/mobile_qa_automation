@@ -1,0 +1,62 @@
+name: Mobile tests
+
+on:
+  pull_request:              # a change is proposed
+  push:
+    branches: [main]         # a change is merged
+  schedule:
+    - cron: "0 18 * * *"     # every night, 02:00 in Singapore
+  workflow_dispatch:         # the "Run workflow" button
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      # which suites run, and in which order
+      SUITES: ${{ github.event_name == 'pull_request' && 'smoke' || github.event_name == 'push' && 'smoke e2e' || 'smoke regression' }}
+      APK_URL: https://github.com/saucelabs/my-demo-app-android/releases/download/2.2.0/mda-2.2.0-25.apk
+      APP_PATH: Test_App.apk
+      RECORD_VIDEO: "false"
+      NORMAL_USERNAME: bod@example.com
+      NORMAL_PASSWORD: ${{ secrets.NORMAL_PASSWORD }}
+      LOCKED_USERNAME: alice@example.com
+      LOCKED_PASSWORD: ${{ secrets.LOCKED_PASSWORD }}
+
+    steps:
+      # 1. Get the code and the tools
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - run: pip install -r requirements.txt
+      - run: npm ci
+      - run: npm run setup:android
+
+      # 2. Quick check without a device: does every step exist?
+      - run: behave --dry-run --no-junit -f progress
+
+      # 3. Get the app
+      - run: curl -fsSL "$APK_URL" -o Test_App.apk
+
+      # 4. Let the emulator use the machine's hardware, or it is too slow
+      - run: sudo chmod 666 /dev/kvm
+
+      # 5. Start the emulator and run the suites
+      - uses: ReactiveCircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          script: ./scripts/ci_tests.sh $SUITES
+
+      # 6. Keep the reports, also when a test fails
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: test-results
+          path: results      # not appium.log: it contains the typed passwords
