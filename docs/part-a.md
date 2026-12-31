@@ -105,7 +105,7 @@ Each case starts logged out, on Menu > Log In, unless its steps say otherwise.
 |  | **Login-TC14**<br><sub>Req: Login 9</sub> | **Cancel the logout**<br>1. Log in.<br>2. Open Menu > Log Out.<br>3. Tap CANCEL in the dialog. | normal user | P2 | • User stays logged in.<br>• The menu still shows Log Out. | Pass |
 |  | **Login-TC15**<br><sub>Req: Login 5</sub> | **Symbols and very long input**<br>1. Enter the value in both fields.<br>2. Tap Login.<br>3. Repeat for each value. | both fields = `=+<>!#$%&*()`, then `' OR '1'='1`, then 300 letters | P2 | • Login is refused with an error.<br>• The app does not crash or freeze. | **Fail**<br>[BUG-02](#bug-02-p0login-login-accepts-a-wrong-password-and-unknown-users)<br><sub>No crash, but all 3 were logged in.</sub> |
 |  | **Login-TC16**<br><sub>Req: Login 6</sub> | **Username that only contains the locked-out username**<br>1. Enter the username and password.<br>2. Tap Login. | username = `xalice@example.com`<br>password = valid | P2 | • The username is treated as unknown.<br>• The locked-out message is not shown. | **Fail**<br>[BUG-07](#bug-07-p2login-locked-out-check-blocks-similar-usernames-and-can-be-passed-with-capital-letters) |
-|  | **Login-TC17**<br><sub>Req: Login 2</sub> | **Old error is cleared on the next attempt**<br>1. Tap Login with both fields empty.<br>2. Enter the username and password.<br>3. Tap Login. | attempt 1: both fields = *(empty)*<br>attempt 2: username = `alice@example.com d`, password = valid | P2 | • "Username is required" is no longer shown. | **Fail**<br>[BUG-08](#bug-08-p2login-username-is-required-stays-after-a-username-is-entered) |
+|  | **Login-TC17**<br><sub>Req: Login 2</sub> | **Old error is cleared on the next attempt**<br>1. Tap Login with both fields empty.<br>2. Enter the username and password.<br>3. Tap Login. | attempt 1: both fields = *(empty)*<br>attempt 2: username = locked-out user, password = valid | P2 | • "Username is required" is no longer shown. | **Fail**<br>[BUG-08](#bug-08-p2login-username-is-required-stays-after-a-username-is-entered) |
 |  | **Login-TC19**<br><sub>Req: Login 4, Login 6</sub> | **Locked-out username in capital letters**<br>1. Enter the username and password.<br>2. Tap Login. | username = `ALICE@example.com`<br>password = valid | P2 | • "Sorry this user has been locked out." is shown.<br>• User stays on Login. | **Fail**<br>[BUG-07](#bug-07-p2login-locked-out-check-blocks-similar-usernames-and-can-be-passed-with-capital-letters)<br><sub>User was logged in.</sub> |
 | **Error Scenario** | **Login-TC18**<br><sub>Req: Login 1</sub> | **Login while offline**<br>1. Turn on airplane mode.<br>2. Enter the username and password.<br>3. Tap Login. | username = normal user<br>password = valid<br>airplane mode on | P2 | • The app does not crash or freeze.<br>• If login fails, a clear message is shown. | Pass<br><sub>User was logged in.</sub> |
 
@@ -319,7 +319,7 @@ These were left out on purpose, to keep to Login and Checkout.
 **Steps to Reproduce**
 1. Open Menu > Log In.
 2. Tap Login with both fields empty.
-3. Enter `alice@example.com d` and the valid password.
+3. Enter `alice@example.com` (the locked-out user) and the valid password.
 4. Tap Login.
 
 **Expected:** "Username is required" disappears once a username is entered.
