@@ -25,7 +25,7 @@
 - **[BUG-03](part-a.md#bug-03-p1checkout-payment-accepts-incomplete-and-expired-cards):** Expired and incomplete cards are accepted.
 - **[BUG-06](part-a.md#bug-06-p1checkout-cart-still-holds-the-order-on-the-checkout-complete-screen):** The cart is still full after an order is placed.
 - **[BUG-09](part-a.md#bug-09-p1checkout-back-from-checkout-complete-returns-to-the-review-screen-and-the-order-can-be-placed-again):** Pressing Back after an order lets the customer place the same order again.
-- **[BUG-07](part-a.md#bug-07-p2login-locked-out-check-matches-part-of-the-username):** Some usernames are wrongly treated as locked out.
+- **[BUG-07](part-a.md#bug-07-p2login-locked-out-check-blocks-similar-usernames-and-can-be-passed-with-capital-letters):** Some usernames are wrongly treated as locked out, and a locked-out user can log in with capital letters.
 - **[BUG-08](part-a.md#bug-08-p2login-username-is-required-stays-after-a-username-is-entered):** An old "Username is required" error stays on the screen.
 - **[BUG-10](part-a.md#bug-10-p2checkout-error-messages-for-zip-code-and-country-are-incomplete):** The Zip Code and Country error messages are cut off.
 - **[BUG-11](part-a.md#bug-11-p2checkout-card-number-shows-no-error-message-when-it-is-empty):** An empty Card Number field shows no error message.
