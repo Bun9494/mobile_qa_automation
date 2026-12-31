@@ -1,7 +1,7 @@
 # Part A: Requirements, Test Cases and Bugs
 
 **App:** Sauce Labs My Demo App for Android 2.2.0
-**Tested on:** Android 17 emulator (Pixel 10 Pro XL), 17 to 21 December 2026
+**Tested on:** Android 17 emulator (Pixel 10 Pro XL), 17 to 31 December 2026
 
 ## 1. Requirements
 
@@ -92,18 +92,19 @@ Each case starts logged out, on Menu > Log In, unless its steps say otherwise.
 |  | **Login-TC03**<br><sub>Req: Login 9</sub> | **Log out**<br>1. Log in.<br>2. Open Menu > Log Out.<br>3. Tap LOGOUT in the dialog. | normal user | P0 | • A dialog asks to confirm.<br>• Login screen is shown, with empty fields. | Pass |
 |  | **Login-TC04**<br><sub>Req: Login 9, Checkout 3</sub> | **Login is required again after logging out**<br>1. Log in and add the product to the cart.<br>2. Log out.<br>3. Open the cart and tap Proceed To Checkout.<br>4. Log in again. | normal user<br>product = Sauce Labs Backpack<br>quantity = 1 | P1 | • Login is shown first.<br>• After login, the address screen is shown. | Pass<br><sub>The cart was kept after logging out.</sub> |
 |  | **Login-TC05**<br><sub>Req: Login 7</sub> | **Password is hidden while typing**<br>1. Type the password. | password = any value | P1 | • The field shows dots, not the characters. | Pass |
-| **Negative** | **Login-TC06**<br><sub>Req: Login 2<br>Automated: [TC2](../features/login.feature)</sub> | **Empty username**<br>1. Enter the username and password.<br>2. Tap Login. | username = *(empty)*<br>password = valid | P1 | • "Username is required" is shown.<br>• User stays on Login. | Pass |
+| **Negative** | **Login-TC06**<br><sub>Req: Login 2<br>Automated: [TC2](../features/login.feature)</sub> | **Empty username**<br>1. Enter only the password.<br>2. Tap Login. | username = *(empty)*<br>password = valid | P1 | • "Username is required" is shown.<br>• User stays on Login. | Pass |
 |  | **Login-TC07**<br><sub>Req: Login 4<br>Automated: [TC3](../features/login.feature)</sub> | **Locked-out user**<br>1. Enter the username and password.<br>2. Tap Login. | username = locked-out user<br>password = valid | P0 | • "Sorry this user has been locked out." is shown.<br>• User stays on Login. | Pass |
-|  | **Login-TC08**<br><sub>Req: Login 3<br>Automated: [Login-TC08](../features/login.feature)</sub> | **Empty password**<br>1. Enter the username and password.<br>2. Tap Login. | username = normal user<br>password = *(empty)* | P1 | • "Enter Password" is shown.<br>• User stays on Login. | Pass |
+|  | **Login-TC08**<br><sub>Req: Login 3<br>Automated: [Login-TC08](../features/login.feature)</sub> | **Empty password**<br>1. Enter only the username.<br>2. Tap Login. | username = normal user<br>password = *(empty)* | P1 | • "Enter Password" is shown.<br>• User stays on Login. | Pass |
 |  | **Login-TC09**<br><sub>Req: Login 5</sub> | **Wrong password**<br>1. Enter the username and password.<br>2. Tap Login. | username = normal user<br>password = `wrongpass` | P0 | • Login is refused with an error. | **Fail**<br>[BUG-02](#bug-02-p0login-login-accepts-a-wrong-password-and-unknown-users) |
 |  | **Login-TC10**<br><sub>Req: Login 5</sub> | **Unknown username**<br>1. Enter the username and password.<br>2. Tap Login. | username = nobody@example.com<br>password = any value | P1 | • Login is refused with an error. | **Fail**<br>[BUG-02](#bug-02-p0login-login-accepts-a-wrong-password-and-unknown-users) |
-|  | **Login-TC11**<br><sub>Req: Login 2</sub> | **Both fields empty**<br>1. Enter the username and password.<br>2. Tap Login. | username = *(empty)*<br>password = *(empty)* | P2 | • "Username is required" is shown.<br>• User stays on Login. | Pass<br><sub>Only the username error is shown.</sub> |
+|  | **Login-TC11**<br><sub>Req: Login 2</sub> | **Both fields empty**<br>1. Leave both fields empty.<br>2. Tap Login. | username = *(empty)*<br>password = *(empty)* | P2 | • "Username is required" is shown.<br>• User stays on Login. | Pass<br><sub>Only the username error is shown.</sub> |
 | **Edge** | **Login-TC12**<br><sub>Req: Login 2</sub> | **Username with only spaces**<br>1. Enter the username and password.<br>2. Tap Login. | username = 3 spaces<br>password = valid | P2 | • "Username is required" is shown. | Pass |
-|  | **Login-TC13**<br><sub>Req: Login 8, Login 4</sub> | **Tap the locked-out username**<br>1. Tap the username in the list.<br>2. Tap Login. | alice@example.com in the Usernames list | P2 | • Username and password are filled in.<br>• "Sorry this user has been locked out." is shown. | Pass<br><sub>The username is filled in with its label: "alice@example.com (locked out)". It is still refused because of BUG-07.</sub> |
+|  | **Login-TC13**<br><sub>Req: Login 8, Login 4</sub> | **Tap the locked-out username**<br>1. Tap the username in the list.<br>2. Tap Login. | alice@example.com in the Usernames list | P2 | • `alice@example.com` and the password are filled in.<br>• "Sorry this user has been locked out." is shown. | **Fail**<br>[BUG-12](#bug-12-p2login-tapping-the-locked-out-user-fills-in-the-wrong-username)<br><sub>The message is shown only because of BUG-07.</sub> |
 |  | **Login-TC14**<br><sub>Req: Login 9</sub> | **Cancel the logout**<br>1. Log in.<br>2. Open Menu > Log Out.<br>3. Tap CANCEL in the dialog. | normal user | P2 | • User stays logged in.<br>• The menu still shows Log Out. | Pass |
 |  | **Login-TC15**<br><sub>Req: Login 5</sub> | **Symbols and very long input**<br>1. Enter the value in both fields.<br>2. Tap Login.<br>3. Repeat for each value. | both fields = `=+<>!#$%&*()`, then `' OR '1'='1`, then 300 letters | P2 | • Login is refused with an error.<br>• The app does not crash or freeze. | **Fail**<br>[BUG-02](#bug-02-p0login-login-accepts-a-wrong-password-and-unknown-users)<br><sub>No crash, but all 3 were logged in.</sub> |
 |  | **Login-TC16**<br><sub>Req: Login 6</sub> | **Username that only contains the locked-out username**<br>1. Enter the username and password.<br>2. Tap Login. | username = `alice@example.com d`<br>password = valid | P2 | • The username is treated as unknown.<br>• The locked-out message is not shown. | **Fail**<br>[BUG-07](#bug-07-p2login-locked-out-check-matches-part-of-the-username) |
 |  | **Login-TC17**<br><sub>Req: Login 2</sub> | **Old error is cleared on the next attempt**<br>1. Tap Login with both fields empty.<br>2. Enter the username and password.<br>3. Tap Login. | attempt 1: both fields = *(empty)*<br>attempt 2: username = `alice@example.com d`, password = valid | P2 | • "Username is required" is no longer shown. | **Fail**<br>[BUG-08](#bug-08-p2login-username-is-required-stays-after-a-username-is-entered) |
+|  | **Login-TC19**<br><sub>Req: Login 4, Login 6</sub> | **Locked-out username in capital letters**<br>1. Enter the username and password.<br>2. Tap Login. | username = `ALICE@example.com`<br>password = valid | P2 | • "Sorry this user has been locked out." is shown.<br>• User stays on Login. | **Fail**<br>[BUG-07](#bug-07-p2login-locked-out-check-matches-part-of-the-username)<br><sub>User was logged in.</sub> |
 | **Error Scenario** | **Login-TC18**<br><sub>Req: Login 1</sub> | **Login while offline**<br>1. Turn on airplane mode.<br>2. Enter the username and password.<br>3. Tap Login. | username = normal user<br>password = valid<br>airplane mode on | P2 | • The app does not crash or freeze.<br>• If login fails, a clear message is shown. | Pass<br><sub>User was logged in.</sub> |
 
 ### Checkout
@@ -118,19 +119,20 @@ Each case starts logged in as the normal user, with one product in the cart (Sau
 |  | **Checkout-TC04**<br><sub>Req: Checkout 3</sub> | **Login required before checkout**<br>1. Start logged out.<br>2. Tap Proceed To Checkout.<br>3. Log in. | normal user | P0 | • Login is shown first.<br>• After login, the address screen is shown. | Pass |
 |  | **Checkout-TC05**<br><sub>Req: Checkout 5</sub> | **Required address fields only**<br>1. Enter the address.<br>2. Tap To Payment. | valid address, with Address Line 2 and State/Region = *(empty)* | P0 | • Payment screen is shown. | Pass |
 |  | **Checkout-TC06**<br><sub>Req: Checkout 8</sub> | **Chosen colour and quantity on the review screen**<br>1. Add the product and start checkout.<br>2. Enter the address and the card.<br>3. Look at the review screen. | product = Sauce Labs Backpack<br>colour = blue<br>quantity = 3<br>valid address<br>valid card | P1 | • The product is shown in blue.<br>• 3 items are shown.<br>• Total is $95.96, including $5.99 delivery. | Pass |
+|  | **Checkout-TC13**<br><sub>Req: Checkout 6</sub> | **Postcode with letters**<br>1. Tap Zip Code.<br>2. Type the zip code. | zip code = TR1 2AB, a UK postcode | P0 | • The postcode is accepted. | **Fail**<br>[BUG-05](#bug-05-p0checkout-zip-code-does-not-accept-letters) |
+|  | **Checkout-TC15**<br><sub>Req: Checkout 9</sub> | **Cart is empty after the order**<br>1. Place an order.<br>2. On Checkout Complete, open the cart. | valid address<br>valid card | P1 | • The cart is empty. | **Fail**<br>[BUG-06](#bug-06-p1checkout-cart-still-holds-the-order-on-the-checkout-complete-screen) |
+|  | **Checkout-TC16**<br><sub>Req: Checkout 8</sub> | **Card number is hidden on review**<br>1. Go to the review screen.<br>2. Look at the card number. | valid card | P0 | • Only the last 4 digits are shown. | **Fail**<br>[BUG-04](#bug-04-p0checkout-full-card-number-is-shown-on-the-review-screen) |
+|  | **Checkout-TC17**<br><sub>Req: Checkout 8</sub> | **Total with 2 products**<br>1. Add both products to the cart.<br>2. Go to the review screen. | 2 different products at $29.99 each | P1 | • 2 items are shown.<br>• Total is $65.97, including $5.99 delivery. | Pass |
+|  | **Checkout-TC19**<br><sub>Req: Checkout 1</sub> | **Change the quantity in the cart**<br>1. Tap plus once.<br>2. Tap minus until the quantity is 0. | product = Sauce Labs Backpack<br>quantity in cart = 3 | P1 | • After plus: 4 items, total $119.96.<br>• At 0: "No Items" is shown. | Pass |
+|  | **Checkout-TC27**<br><sub>Req: Checkout 8</sub> | **Address is correct on the review screen**<br>1. Enter the address and the card.<br>2. Look at the address on the review screen. | valid address<br>valid card | P1 | • The name, street, city, zip code and country are the same as entered. | Pass |
 | **Negative** | **Checkout-TC07**<br><sub>Req: Checkout 4<br>Automated: [TC5](../features/checkout.feature)</sub> | **Empty address**<br>1. Leave the address fields empty.<br>2. Tap To Payment. | all address fields = *(empty)* | P1 | • Red error that names the field, on each of the 5 required fields.<br>• User stays on the address screen. | **Fail**<br>[BUG-10](#bug-10-p2checkout-error-messages-for-zip-code-and-country-are-incomplete)<br><sub>The Zip Code and Country messages are incomplete. TC5 checks that each error is shown, not its wording.</sub> |
 |  | **Checkout-TC08**<br><sub>Req: Checkout 7</sub> | **Incomplete card number**<br>1. Enter the card.<br>2. Tap Review Order. | valid card, except<br>card number = 4111 | P1 | • Card number error is shown. | **Fail**<br>[BUG-03](#bug-03-p1checkout-payment-accepts-incomplete-and-expired-cards) |
 |  | **Checkout-TC09**<br><sub>Req: Checkout 7</sub> | **Expired card**<br>1. Enter the card.<br>2. Tap Review Order. | valid card, except<br>expiration date = 01/20 | P1 | • Expiration date error is shown. | **Fail**<br>[BUG-03](#bug-03-p1checkout-payment-accepts-incomplete-and-expired-cards) |
 |  | **Checkout-TC10**<br><sub>Req: Checkout 4</sub> | **Each required address field empty on its own**<br>1. Enter the address.<br>2. Tap To Payment.<br>3. Repeat for each of the 5 required fields. | valid address, except<br>one required field = *(empty)* | P1 | • Red error on the empty field only.<br>• User stays on the address screen. | Pass |
 |  | **Checkout-TC11**<br><sub>Req: Checkout 7</sub> | **Empty payment fields**<br>1. Enter a valid address and tap To Payment.<br>2. Leave the card fields empty.<br>3. Tap Review Order. | all card fields = *(empty)* | P1 | • "Value looks invalid." is shown on each of the 4 fields.<br>• User stays on the payment screen. | **Fail**<br>[BUG-11](#bug-11-p2checkout-card-number-shows-no-error-message-when-it-is-empty)<br><sub>Card Number turns red but shows no message.</sub> |
-| **Edge** | **Checkout-TC12**<br><sub>Req: Checkout 7</sub> | **2-digit security code**<br>1. Enter the card.<br>2. Tap Review Order. | valid card, except<br>security code = 12 | P1 | • Security code error is shown. | **Fail**<br>[BUG-03](#bug-03-p1checkout-payment-accepts-incomplete-and-expired-cards) |
-|  | **Checkout-TC13**<br><sub>Req: Checkout 6</sub> | **Postcode with letters**<br>1. Tap Zip Code.<br>2. Type the zip code. | zip code = TR1 2AB, a UK postcode | P0 | • The postcode is accepted. | **Fail**<br>[BUG-05](#bug-05-p0checkout-zip-code-does-not-accept-letters) |
-|  | **Checkout-TC14**<br><sub>Req: Checkout 2</sub> | **Empty cart**<br>1. Remove the product from the cart. | cart with 1 product | P1 | • "No Items" is shown.<br>• There is no Proceed To Checkout button. | Pass |
-|  | **Checkout-TC15**<br><sub>Req: Checkout 9</sub> | **Cart is empty after the order**<br>1. Place an order.<br>2. On Checkout Complete, open the cart. | valid address<br>valid card | P1 | • The cart is empty. | **Fail**<br>[BUG-06](#bug-06-p1checkout-cart-still-holds-the-order-on-the-checkout-complete-screen) |
-|  | **Checkout-TC16**<br><sub>Req: Checkout 8</sub> | **Card number is hidden on review**<br>1. Go to the review screen.<br>2. Look at the card number. | valid card | P0 | • Only the last 4 digits are shown. | **Fail**<br>[BUG-04](#bug-04-p0checkout-full-card-number-is-shown-on-the-review-screen) |
-|  | **Checkout-TC17**<br><sub>Req: Checkout 8</sub> | **Total with 2 products**<br>1. Add both products to the cart.<br>2. Go to the review screen. | 2 different products at $29.99 each | P1 | • 2 items are shown.<br>• Total is $65.97, including $5.99 delivery. | Pass |
+|  | **Checkout-TC12**<br><sub>Req: Checkout 7</sub> | **2-digit security code**<br>1. Enter the card.<br>2. Tap Review Order. | valid card, except<br>security code = 12 | P1 | • Security code error is shown. | **Fail**<br>[BUG-03](#bug-03-p1checkout-payment-accepts-incomplete-and-expired-cards) |
+| **Edge** | **Checkout-TC14**<br><sub>Req: Checkout 2</sub> | **Empty cart**<br>1. Remove the product from the cart. | cart with 1 product | P1 | • "No Items" is shown.<br>• There is no Proceed To Checkout button. | Pass |
 |  | **Checkout-TC18**<br><sub>Req: Checkout 1</sub> | **Quantity 0 cannot be added**<br>1. Open a product.<br>2. Tap minus once. | empty cart<br>quantity = 0 | P2 | • Quantity shows 0.<br>• Add to cart is disabled. | Pass |
-|  | **Checkout-TC19**<br><sub>Req: Checkout 1</sub> | **Change the quantity in the cart**<br>1. Tap plus once.<br>2. Tap minus until the quantity is 0. | product = Sauce Labs Backpack<br>quantity in cart = 3 | P1 | • After plus: 4 items, total $119.96.<br>• At 0: "No Items" is shown. | Pass |
 |  | **Checkout-TC20**<br><sub>Req: Checkout 4</sub> | **Spaces only in required address fields**<br>1. Enter the address.<br>2. Tap To Payment. | Full Name = 3 spaces, rest valid. Then all 5 required fields = 3 spaces | P2 | • Red error on each field that holds only spaces.<br>• User stays on the address screen. | Pass |
 |  | **Checkout-TC21**<br><sub>Req: Checkout 4</sub> | **Name and address with symbols**<br>1. Enter the address.<br>2. Tap To Payment. | Full Name = `Zoe O'Brien-Smith`<br>Address Line 1 = `Apt #4, 1 High St.`<br>rest valid | P2 | • The address is accepted.<br>• Payment screen is shown. | Pass |
 | **Error Scenario** | **Checkout-TC22**<br><sub>Req: Checkout 7</sub> | **App in background during payment**<br>1. Enter the card on the payment screen.<br>2. Put the app in the background for 60 seconds.<br>3. Open the app again. | valid card | P2 | • Payment screen is shown.<br>• The details are kept. | Pass |
@@ -146,7 +148,7 @@ These were left out on purpose, to keep to Login and Checkout.
 - **Products catalogue.** It was explored but no test cases were designed for it. BUG-01 was found there, and sorting by price is automated as B2.
 - **Cart navigation.** Go Shopping, and the cart icon on each screen.
 - **Billing address option** on the payment screen.
-- **Less common checkout paths.** Placing an order while offline, the Back button on the address and payment screens, the same product in two colours, and very large quantities.
+- **Less common checkout paths.** The Back button on the address and payment screens, the same product in two colours, and very large quantities.
 - **Other devices.** Only one Android emulator was used. iOS and tablets were not tested.
 
 ## 3. Bugs
@@ -164,6 +166,7 @@ These were left out on purpose, to keep to Login and Checkout.
 | [BUG-09](#bug-09-p1checkout-back-from-checkout-complete-returns-to-the-review-screen-and-the-order-can-be-placed-again) | Back from Checkout Complete returns to the review screen, and the order can be placed again | Checkout | Medium | P1 |
 | [BUG-10](#bug-10-p2checkout-error-messages-for-zip-code-and-country-are-incomplete) | Error messages for Zip Code and Country are incomplete | Checkout | Low | P2 |
 | [BUG-11](#bug-11-p2checkout-card-number-shows-no-error-message-when-it-is-empty) | Card Number shows no error message when it is empty | Checkout | Low | P2 |
+| [BUG-12](#bug-12-p2login-tapping-the-locked-out-user-fills-in-the-wrong-username) | Tapping the locked-out user fills in the wrong username | Login | Low | P2 |
 
 ### BUG-01: [P0][Products] App crashes when opening products at some positions in the list
 
@@ -285,7 +288,7 @@ These were left out on purpose, to keep to Login and Checkout.
 
 | Severity | Priority | Area | Reproducibility | Found By |
 |---|---|---|---|---|
-| Medium | P2 | Login | Always, 3 of 3 | Login-TC16 |
+| Medium | P2 | Login | Always, 3 of 3 | Login-TC16, Login-TC19 |
 
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
 **Impact:** Users whose username contains a locked-out username are refused. The lock can also be passed by changing a capital letter.
@@ -379,6 +382,25 @@ These were left out on purpose, to keep to Login and Checkout.
 
 <img src="screenshots/bug-11-card-number-no-message.png" alt="No error message under Card Number" width="240">
 
+### BUG-12: [P2][Login] Tapping the locked-out user fills in the wrong username
+
+| Severity | Priority | Area | Reproducibility | Found By |
+|---|---|---|---|---|
+| Low | P2 | Login | Always, 3 of 3 | Login-TC13 |
+
+**Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
+**Impact:** The username that is filled in is not a real account. The user is still refused, but only because of BUG-07.
+
+**Steps to Reproduce**
+1. Open Menu > Log In.
+2. Tap alice@example.com (locked out) in the Usernames list.
+3. Read the Username field.
+
+**Expected:** The Username field shows `alice@example.com`.
+**Actual:** It shows `alice@example.com (locked out)`. The note from the list is filled in as part of the username.
+
+<img src="screenshots/bug-12-username-with-label.png" alt="Username field filled in with the locked out note" width="240">
+
 ### Observations
 
 These are not reported as bugs, because they look intended in a demo app.
@@ -388,7 +410,7 @@ These are not reported as bugs, because they look intended in a demo app.
 
 ## 4. API Test Cases (Design)
 
-Login and checkout do not call a backend in this app: login works in airplane mode (Login-TC18). These are the cases I would run if they did. The endpoints are assumed.
+Login and checkout do not seem to call a backend in this app: logging in and placing an order both work in airplane mode. These are the cases I would run if they did. The endpoints are assumed.
 
 | ID | Request | Test Case | Expected Result |
 |---|---|---|---|

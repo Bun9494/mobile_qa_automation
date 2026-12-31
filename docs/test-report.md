@@ -9,7 +9,7 @@
 | App | Sauce Labs My Demo App 2.2.0 |
 | Device | Pixel 10 Pro XL emulator, Android 17 (API 37) |
 | Test Scope | Login and Checkout. iOS was not tested |
-| Report Date | 21 December 2026 |
+| Report Date | 31 December 2026 |
 
 ## Open Issues
 
@@ -20,7 +20,7 @@
 - **[BUG-04](part-a.md#bug-04-p0checkout-full-card-number-is-shown-on-the-review-screen):** The full card number is shown on the order review screen.
 - **[BUG-05](part-a.md#bug-05-p0checkout-zip-code-does-not-accept-letters):** Customers in the UK cannot enter their postcode.
 
-**Non-Blockers (7)**
+**Non-Blockers (8)**
 
 - **[BUG-03](part-a.md#bug-03-p1checkout-payment-accepts-incomplete-and-expired-cards):** Expired and incomplete cards are accepted.
 - **[BUG-06](part-a.md#bug-06-p1checkout-cart-still-holds-the-order-on-the-checkout-complete-screen):** The cart is still full after an order is placed.
@@ -29,6 +29,7 @@
 - **[BUG-08](part-a.md#bug-08-p2login-username-is-required-stays-after-a-username-is-entered):** An old "Username is required" error stays on the screen.
 - **[BUG-10](part-a.md#bug-10-p2checkout-error-messages-for-zip-code-and-country-are-incomplete):** The Zip Code and Country error messages are cut off.
 - **[BUG-11](part-a.md#bug-11-p2checkout-card-number-shows-no-error-message-when-it-is-empty):** An empty Card Number field shows no error message.
+- **[BUG-12](part-a.md#bug-12-p2login-tapping-the-locked-out-user-fills-in-the-wrong-username):** Tapping the locked-out user in the list fills in the wrong username.
 
 **Open Question (1)**
 
@@ -38,5 +39,5 @@
 
 | Testing | Run | Passed | Failed | Details |
 |---|---|---|---|---|
-| Manual test cases | 44 | 30 | 14 | [Test Document](part-a.pdf) |
+| Manual test cases | 46 | 30 | 16 | [Test Document](part-a.pdf) |
 | Automated scenarios | 9 | 9 | 0 | [Allure Report](sample-report/allure-report.html) |
