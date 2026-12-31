@@ -73,18 +73,13 @@ Each feature has a user story, then the acceptance criteria that must be true fo
 
 The automated tests use the same data (`config/test_data.json` and `.env`).
 
-### Priority and Labels
+### Priority
 
 | Priority | Meaning |
 |---|---|
 | P0 | Release blocker: customers cannot log in or buy, or account or payment data is at risk |
 | P1 | Important rule. Customers can still log in and buy |
 | P2 | Edge case or a variant of another case |
-
-| Label | Meaning |
-|---|---|
-| Req | Shown under the ID: the requirement in section 1 that the case checks |
-| Automated | Shown under the ID: the Part B scenario that automates the case |
 
 ### Login
 
