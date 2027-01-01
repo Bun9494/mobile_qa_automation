@@ -43,7 +43,7 @@ Each feature has a user story, then the acceptance criteria that must be true fo
 | 5 | Address Line 2 and State/Region are optional. |
 | 6 | Zip Code accepts the postal codes of the countries the shop delivers to. |
 | 7 | Name, card number, expiration date and security code are required and must be valid. If Review Order is tapped while one of them is empty or not valid, "Value looks invalid." is shown at that field and the user stays on the payment screen. |
-| 8 | The review screen shows the products, addresses, payment method, delivery cost and total. The total is the products plus delivery. Only the last 4 digits of the card are shown. |
+| 8 | The order review screen shows the products, addresses, payment method, delivery cost and total. The total is the products plus delivery. Only the last 4 digits of the card are shown. |
 | 9 | Place Order shows Checkout Complete, and the cart is empty from that moment. |
 
 **Questions for the Product Owner**
@@ -121,13 +121,13 @@ Each case starts logged in as the normal user (bod@example.com), with one produc
 |  | **Checkout-TC04**<br><sub>Req: Checkout 3</sub> | **Login required before checkout**<br>1. Start logged out.<br>2. Tap Proceed To Checkout.<br>3. Log in. | username = bod@example.com | P0 | • Login screen is shown first.<br>• After login, the address screen is shown. | Pass |
 |  | **Checkout-TC05**<br><sub>Req: Checkout 5</sub> | **Required address fields only**<br>1. Enter the address.<br>2. Tap To Payment. | valid address, with Address Line 2 and State/Region = *(empty)* | P0 | • Payment screen is shown. | Pass |
 |  | **Checkout-TC13**<br><sub>Req: Checkout 6</sub> | **Postcode with letters**<br>1. Tap Zip Code.<br>2. Type the zip code. | zip code = TR1 2AB, a UK postcode | P0 | • The postcode is accepted. | **Fail**<br>[BUG-05](#bug-05-p0checkout-zip-code-does-not-accept-letters) |
-|  | **Checkout-TC16**<br><sub>Req: Checkout 8</sub> | **Card number is hidden on review**<br>1. Go to the review screen.<br>2. Look at the card number. | valid card | P0 | • Only the last 4 digits are shown. | **Fail**<br>[BUG-04](#bug-04-p0checkout-full-card-number-is-shown-on-the-review-screen) |
+|  | **Checkout-TC16**<br><sub>Req: Checkout 8</sub> | **Card number is masked on the order review screen**<br>1. Go to the order review screen.<br>2. Look at the card number. | valid card | P0 | • Only the last 4 digits are shown. | **Fail**<br>[BUG-04](#bug-04-p0checkout-full-card-number-is-shown-on-the-order-review-screen) |
 |  | **Checkout-TC02**<br><sub>Req: Checkout 1</sub> | **Add a product with a chosen colour and quantity**<br>1. Open the product.<br>2. Choose the colour and the quantity.<br>3. Tap Add to cart and open the cart. | empty cart<br>product = Sauce Labs Backpack<br>colour = blue<br>quantity = 3 | P1 | • The cart shows the blue colour and quantity 3.<br>• Total is $89.97 for 3 items. | Pass |
-|  | **Checkout-TC06**<br><sub>Req: Checkout 8</sub> | **Chosen colour and quantity on the review screen**<br>1. Add the product and start checkout.<br>2. Enter the address and the card.<br>3. Look at the review screen. | product = Sauce Labs Backpack<br>colour = blue<br>quantity = 3<br>valid address<br>valid card | P1 | • The product is shown in blue.<br>• 3 items are shown.<br>• Total is $95.96, including $5.99 delivery. | Pass |
+|  | **Checkout-TC06**<br><sub>Req: Checkout 8</sub> | **Chosen colour and quantity on the order review screen**<br>1. Add the product and start checkout.<br>2. Enter the address and the card.<br>3. Look at the order review screen. | product = Sauce Labs Backpack<br>colour = blue<br>quantity = 3<br>valid address<br>valid card | P1 | • The product is shown in blue.<br>• 3 items are shown.<br>• Total is $95.96, including $5.99 delivery. | Pass |
 |  | **Checkout-TC15**<br><sub>Req: Checkout 9</sub> | **Cart is empty after the order**<br>1. Place an order.<br>2. On Checkout Complete, open the cart. | valid address<br>valid card | P1 | • The cart is empty. | **Fail**<br>[BUG-06](#bug-06-p1checkout-cart-still-holds-the-order-on-the-checkout-complete-screen) |
-|  | **Checkout-TC17**<br><sub>Req: Checkout 8</sub> | **Total with 2 products**<br>1. Add both products to the cart.<br>2. Go to the review screen. | 2 different products at $29.99 each | P1 | • 2 items are shown.<br>• Total is $65.97, including $5.99 delivery. | Pass |
+|  | **Checkout-TC17**<br><sub>Req: Checkout 8</sub> | **Total with 2 products**<br>1. Add both products to the cart.<br>2. Go to the order review screen. | 2 different products at $29.99 each | P1 | • 2 items are shown.<br>• Total is $65.97, including $5.99 delivery. | Pass |
 |  | **Checkout-TC19**<br><sub>Req: Checkout 1</sub> | **Change the quantity in the cart**<br>1. Tap plus once.<br>2. Tap minus until the quantity is 0. | product = Sauce Labs Backpack<br>quantity in cart = 3 | P1 | • After plus: 4 items, total $119.96.<br>• At 0: "No Items" is shown. | Pass |
-|  | **Checkout-TC27**<br><sub>Req: Checkout 8</sub> | **Address is correct on the review screen**<br>1. Enter the address and the card.<br>2. Look at the address on the review screen. | valid address<br>valid card | P1 | • The name, street, city, zip code and country are the same as entered. | Pass |
+|  | **Checkout-TC27**<br><sub>Req: Checkout 8</sub> | **Address is correct on the order review screen**<br>1. Enter the address and the card.<br>2. Look at the address on the order review screen. | valid address<br>valid card | P1 | • The name, street, city, zip code and country are the same as entered. | Pass |
 | **Negative** | **Checkout-TC07**<br><sub>Req: Checkout 4<br>Assignment: TC5<br>[Automated](../features/checkout.feature)</sub> | **Empty address**<br>1. Leave the address fields empty.<br>2. Tap To Payment. | all address fields = *(empty)* | P1 | • Red error that names the field, on each of the 5 required fields.<br>• User stays on the address screen. | **Fail**<br>[BUG-10](#bug-10-p2checkout-error-messages-for-zip-code-and-country-are-incomplete)<br><sub>The Zip Code and Country messages are incomplete. TC5 checks that each error is shown, not its wording.</sub> |
 |  | **Checkout-TC08**<br><sub>Req: Checkout 7</sub> | **Incomplete card number**<br>1. Enter the card.<br>2. Tap Review Order. | valid card, except<br>card number = 4111 | P1 | • Card number error is shown. | **Fail**<br>[BUG-03](#bug-03-p1checkout-payment-accepts-incomplete-and-expired-cards) |
 |  | **Checkout-TC09**<br><sub>Req: Checkout 7</sub> | **Expired card**<br>1. Enter the card.<br>2. Tap Review Order. | valid card, except<br>expiration date = 01/20 | P1 | • Expiration date error is shown. | **Fail**<br>[BUG-03](#bug-03-p1checkout-payment-accepts-incomplete-and-expired-cards) |
@@ -138,8 +138,8 @@ Each case starts logged in as the normal user (bod@example.com), with one produc
 |  | **Checkout-TC18**<br><sub>Req: Checkout 1</sub> | **Quantity 0 cannot be added**<br>1. Open a product.<br>2. Tap minus once. | empty cart<br>quantity = 0 | P2 | • Quantity shows 0.<br>• Add to cart is disabled. | Pass |
 |  | **Checkout-TC20**<br><sub>Req: Checkout 4</sub> | **Spaces only in required address fields**<br>1. Enter the address.<br>2. Tap To Payment. | Full Name = 3 spaces, rest valid. Then all 5 required fields = 3 spaces | P2 | • Red error on each field that holds only spaces.<br>• User stays on the address screen. | Pass |
 |  | **Checkout-TC21**<br><sub>Req: Checkout 4</sub> | **Name and address with symbols**<br>1. Enter the address.<br>2. Tap To Payment. | Full Name = `Zoe O'Brien-Smith`<br>Address Line 1 = `Apt #4, 1 High St.`<br>rest valid | P2 | • The address is accepted.<br>• Payment screen is shown. | Pass |
-| **Error Scenario** | **Checkout-TC24**<br><sub>Req: Checkout 9</sub> | **Place Order tapped twice quickly**<br>1. Go to the review screen.<br>2. Double-tap Place Order. | valid address<br>valid card | P1 | • Checkout Complete is shown once.<br>• The app does not crash or freeze. | Pass<br><sub>The app has no order history, so a second order cannot be ruled out.</sub> |
-|  | **Checkout-TC25**<br><sub>Req: Checkout 9</sub> | **Back button after the order is placed**<br>1. Place an order.<br>2. On Checkout Complete, press the phone's Back button. | valid address<br>valid card | P1 | • The review screen is not shown again.<br>• The same order cannot be placed again. | **Fail**<br>[BUG-09](#bug-09-p1checkout-back-from-checkout-complete-returns-to-the-review-screen-and-the-order-can-be-placed-again) |
+| **Error Scenario** | **Checkout-TC24**<br><sub>Req: Checkout 9</sub> | **Place Order tapped twice quickly**<br>1. Go to the order review screen.<br>2. Double-tap Place Order. | valid address<br>valid card | P1 | • Checkout Complete is shown once.<br>• The app does not crash or freeze. | Pass<br><sub>The app has no order history, so a second order cannot be ruled out.</sub> |
+|  | **Checkout-TC25**<br><sub>Req: Checkout 9</sub> | **Back button after the order is placed**<br>1. Place an order.<br>2. On Checkout Complete, press the phone's Back button. | valid address<br>valid card | P1 | • The order review screen is not shown again.<br>• The same order cannot be placed again. | **Fail**<br>[BUG-09](#bug-09-p1checkout-back-from-checkout-complete-returns-to-the-order-review-screen-and-the-order-can-be-placed-again) |
 |  | **Checkout-TC22**<br><sub>Req: Checkout 7</sub> | **App in background during payment**<br>1. Enter the card on the payment screen.<br>2. Put the app in the background for 60 seconds.<br>3. Open the app again. | valid card | P2 | • Payment screen is shown.<br>• The details are kept. | Pass |
 |  | **Checkout-TC23**<br><sub>Req: Checkout 1</sub> | **App closed and opened again during checkout**<br>1. Add a product and go to the address screen.<br>2. Fill in the address.<br>3. Close the app completely.<br>4. Open the app again. | username = bod@example.com<br>valid address | P2 | • The app opens without a crash.<br>• The user can start checkout again. | Pass<br><sub>The cart was emptied and the user was logged out. See the product owner questions.</sub> |
 |  | **Checkout-TC26**<br><sub>Req: Checkout 4</sub> | **Phone rotated on the address screen**<br>1. Fill in the address.<br>2. Rotate the phone to landscape, then back. | valid address | P2 | • The entered values are kept. | Pass<br><sub>The app stays in portrait.</sub> |
@@ -161,12 +161,12 @@ These were left out on purpose, to keep to Login and Checkout.
 | [BUG-01](#bug-01-p0products-app-crashes-when-opening-products-at-some-positions-in-the-list) | App crashes when opening products at some positions in the list | Products | Critical | P0 |
 | [BUG-02](#bug-02-p0login-login-accepts-an-invalid-username-or-password) | Login accepts an invalid username or password | Login | Critical | P0 |
 | [BUG-03](#bug-03-p1checkout-payment-accepts-incomplete-and-expired-cards) | Payment accepts incomplete and expired cards | Checkout | High | P1 |
-| [BUG-04](#bug-04-p0checkout-full-card-number-is-shown-on-the-review-screen) | Full card number is shown on the review screen | Checkout | High | P0 |
+| [BUG-04](#bug-04-p0checkout-full-card-number-is-shown-on-the-order-review-screen) | Full card number is shown on the order review screen | Checkout | High | P0 |
 | [BUG-05](#bug-05-p0checkout-zip-code-does-not-accept-letters) | Zip Code does not accept letters | Checkout | High | P0 |
 | [BUG-06](#bug-06-p1checkout-cart-still-holds-the-order-on-the-checkout-complete-screen) | Cart still holds the order on the Checkout Complete screen | Checkout | Medium | P1 |
 | [BUG-07](#bug-07-p2login-locked-out-check-blocks-similar-usernames-and-can-be-passed-with-capital-letters) | Locked-out check blocks similar usernames and can be passed with capital letters | Login | Medium | P2 |
 | [BUG-08](#bug-08-p2login-username-is-required-stays-after-a-username-is-entered) | "Username is required" stays after a username is entered | Login | Low | P2 |
-| [BUG-09](#bug-09-p1checkout-back-from-checkout-complete-returns-to-the-review-screen-and-the-order-can-be-placed-again) | Back from Checkout Complete returns to the review screen, and the order can be placed again | Checkout | Medium | P1 |
+| [BUG-09](#bug-09-p1checkout-back-from-checkout-complete-returns-to-the-order-review-screen-and-the-order-can-be-placed-again) | Back from Checkout Complete returns to the order review screen, and the order can be placed again | Checkout | Medium | P1 |
 | [BUG-10](#bug-10-p2checkout-error-messages-for-zip-code-and-country-are-incomplete) | Error messages for Zip Code and Country are incomplete | Checkout | Low | P2 |
 | [BUG-11](#bug-11-p2checkout-card-number-shows-no-error-message-when-it-is-empty) | Card Number shows no error message when it is empty | Checkout | Low | P2 |
 | [BUG-12](#bug-12-p2login-tapping-the-locked-out-user-fills-in-the-wrong-username) | Tapping the locked-out user fills in the wrong username | Login | Low | P2 |
@@ -229,11 +229,11 @@ These were left out on purpose, to keep to Login and Checkout.
 **Expected:** "Value looks invalid." is shown on the 3 fields.
 **Actual:** The order is completed.
 
-| Invalid card entered | Accepted on the review screen |
+| Invalid card entered | Accepted on the order review screen |
 |---|---|
 | <img src="screenshots/bug-03-invalid-card-entered.png" alt="Payment" width="240"> | <img src="screenshots/bug-03-invalid-card-accepted.png" alt="Review" width="240"> |
 
-### BUG-04: [P0][Checkout] Full card number is shown on the review screen
+### BUG-04: [P0][Checkout] Full card number is shown on the order review screen
 
 | Severity | Priority | Area | Reproducibility | Found By |
 |---|---|---|---|---|
@@ -244,12 +244,12 @@ These were left out on purpose, to keep to Login and Checkout.
 
 **Steps to Reproduce**
 1. Check out with card number 4111 1111 1111 1111.
-2. Look at Payment Method on the review screen.
+2. Look at Payment Method on the order review screen.
 
 **Expected:** Only the last 4 digits are shown.
 **Actual:** All 16 digits are shown.
 
-<img src="screenshots/bug-04-full-card-number.png" alt="Review screen" width="240">
+<img src="screenshots/bug-04-full-card-number.png" alt="Order review screen" width="240">
 
 ### BUG-05: [P0][Checkout] Zip Code does not accept letters
 
@@ -332,7 +332,7 @@ These were left out on purpose, to keep to Login and Checkout.
 
 <img src="screenshots/bug-08-old-error-stays.png" alt="Old error next to a filled-in username" width="240">
 
-### BUG-09: [P1][Checkout] Back from Checkout Complete returns to the review screen, and the order can be placed again
+### BUG-09: [P1][Checkout] Back from Checkout Complete returns to the order review screen, and the order can be placed again
 
 | Severity | Priority | Area | Reproducibility | Found By |
 |---|---|---|---|---|
@@ -347,9 +347,9 @@ These were left out on purpose, to keep to Login and Checkout.
 3. Tap Place Order.
 
 **Expected:** The same order cannot be placed again.
-**Actual:** The review screen is shown again, and the order can be placed a second time.
+**Actual:** The order review screen is shown again, and the order can be placed a second time.
 
-<img src="screenshots/bug-09-checkout-complete.png" alt="Checkout Complete" width="240"> <img src="screenshots/bug-09-back-on-review.png" alt="Review screen after Back" width="240">
+<img src="screenshots/bug-09-checkout-complete.png" alt="Checkout Complete" width="240"> <img src="screenshots/bug-09-back-on-review.png" alt="Order review screen after Back" width="240">
 
 ### BUG-10: [P2][Checkout] Error messages for Zip Code and Country are incomplete
 
