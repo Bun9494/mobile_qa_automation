@@ -17,7 +17,7 @@ Each feature has a user story, then the acceptance criteria that must be true fo
 | 2 | If Login is tapped while the username is empty, "Username is required" is shown and the user stays on the Login screen. |
 | 3 | If Login is tapped while the password is empty, "Enter Password" is shown and the user stays on the Login screen. |
 | 4 | A locked-out user is refused and sees "Sorry this user has been locked out." |
-| 5 | A wrong password or unknown username is refused, with an error that does not say which one was wrong. |
+| 5 | An invalid username or password is refused, with an error that does not say which one was wrong. |
 | 6 | A username must match an account exactly. Capital letters do not matter. |
 | 7 | The password is hidden while it is typed. |
 | 8 | Tapping a username in the list on the Login screen fills in that username and its password. |
@@ -97,15 +97,15 @@ Each case starts logged out, on Menu > Log In, unless its steps say otherwise.
 |  | **Login-TC05**<br><sub>Req: Login 7</sub> | **Password is hidden while typing**<br>1. Type the password. | password = any value | P1 | • The password is masked, for example ••••• | Pass |
 |  | **Login-TC02**<br><sub>Req: Login 8</sub> | **Tap a username to fill in the fields**<br>1. Tap the username in the list.<br>2. Tap Login. | bod@example.com in the Usernames list | P2 | • Username and password are filled in.<br>• Products screen is shown. | Pass |
 | **Negative** | **Login-TC07**<br><sub>Req: Login 4<br>Assignment: TC3<br>[Automated](../features/login.feature)</sub> | **Locked-out user**<br>1. Enter the username and password.<br>2. Tap Login. | username = alice@example.com<br>password = correct password | P0 | • "Sorry this user has been locked out." is shown.<br>• User stays on the Login screen. | Pass |
-|  | **Login-TC09**<br><sub>Req: Login 5</sub> | **Wrong password**<br>1. Enter the username and password.<br>2. Tap Login. | username = bod@example.com<br>password = `wrongpass` | P0 | • Login is refused with an error. | **Fail**<br>[BUG-02](#bug-02-p0login-login-accepts-a-wrong-password-and-unknown-users) |
+|  | **Login-TC09**<br><sub>Req: Login 5</sub> | **Wrong password**<br>1. Enter the username and password.<br>2. Tap Login. | username = bod@example.com<br>password = `wrongpass` | P0 | • Login is refused with an error. | **Fail**<br>[BUG-02](#bug-02-p0login-login-accepts-an-invalid-username-or-password) |
 |  | **Login-TC06**<br><sub>Req: Login 2<br>Assignment: TC2<br>[Automated](../features/login.feature)</sub> | **Empty username**<br>1. Enter only the password.<br>2. Tap Login. | username = *(empty)*<br>password = correct password | P1 | • "Username is required" is shown.<br>• User stays on the Login screen. | Pass |
 |  | **Login-TC08**<br><sub>Req: Login 3<br>[Automated](../features/login.feature)</sub> | **Empty password**<br>1. Enter only the username.<br>2. Tap Login. | username = bod@example.com<br>password = *(empty)* | P1 | • "Enter Password" is shown.<br>• User stays on the Login screen. | Pass |
-|  | **Login-TC10**<br><sub>Req: Login 5</sub> | **Unknown username**<br>1. Enter the username and password.<br>2. Tap Login. | username = nobody@example.com<br>password = any value | P1 | • Login is refused with an error. | **Fail**<br>[BUG-02](#bug-02-p0login-login-accepts-a-wrong-password-and-unknown-users) |
+|  | **Login-TC10**<br><sub>Req: Login 5</sub> | **Invalid username**<br>1. Enter the username and password.<br>2. Tap Login. | username = nobody@example.com (no such account)<br>password = any value | P1 | • Login is refused with an error. | **Fail**<br>[BUG-02](#bug-02-p0login-login-accepts-an-invalid-username-or-password) |
 |  | **Login-TC11**<br><sub>Req: Login 2</sub> | **Both fields empty**<br>1. Leave both fields empty.<br>2. Tap Login. | username = *(empty)*<br>password = *(empty)* | P2 | • "Username is required" is shown.<br>• User stays on the Login screen. | Pass<br><sub>Only the username error is shown.</sub> |
 | **Edge** | **Login-TC12**<br><sub>Req: Login 2</sub> | **Username with only spaces**<br>1. Enter the username and password.<br>2. Tap Login. | username = 3 spaces<br>password = correct password | P2 | • "Username is required" is shown. | Pass |
 |  | **Login-TC13**<br><sub>Req: Login 8, Login 4</sub> | **Tap the locked-out username**<br>1. Tap the username in the list.<br>2. Tap Login. | alice@example.com in the Usernames list | P2 | • `alice@example.com` and the password are filled in.<br>• "Sorry this user has been locked out." is shown. | **Fail**<br>[BUG-12](#bug-12-p2login-tapping-the-locked-out-user-fills-in-the-wrong-username)<br><sub>The message is shown only because of BUG-07.</sub> |
 |  | **Login-TC14**<br><sub>Req: Login 9</sub> | **Cancel the logout**<br>1. Log in.<br>2. Open Menu > Log Out.<br>3. Tap CANCEL in the dialog. | username = bod@example.com | P2 | • User stays logged in.<br>• The menu still shows Log Out. | Pass |
-|  | **Login-TC16**<br><sub>Req: Login 6</sub> | **Username that only contains the locked-out username**<br>1. Enter the username and password.<br>2. Tap Login. | username = `xalice@example.com`<br>password = correct password | P2 | • The username is treated as unknown.<br>• The locked-out message is not shown. | **Fail**<br>[BUG-07](#bug-07-p2login-locked-out-check-blocks-similar-usernames-and-can-be-passed-with-capital-letters) |
+|  | **Login-TC16**<br><sub>Req: Login 6</sub> | **Username that only contains the locked-out username**<br>1. Enter the username and password.<br>2. Tap Login. | username = `xalice@example.com`<br>password = correct password | P2 | • The locked-out message is not shown. | **Fail**<br>[BUG-07](#bug-07-p2login-locked-out-check-blocks-similar-usernames-and-can-be-passed-with-capital-letters) |
 |  | **Login-TC17**<br><sub>Req: Login 2</sub> | **Old error is cleared on the next attempt**<br>1. Tap Login with both fields empty.<br>2. Enter the username and password.<br>3. Tap Login. | attempt 1: both fields = *(empty)*<br>attempt 2: username = alice@example.com, password = correct password | P2 | • "Username is required" is no longer shown. | **Fail**<br>[BUG-08](#bug-08-p2login-username-is-required-stays-after-a-username-is-entered) |
 |  | **Login-TC19**<br><sub>Req: Login 4, Login 6</sub> | **Locked-out username in capital letters**<br>1. Enter the username and password.<br>2. Tap Login. | username = `ALICE@example.com`<br>password = correct password | P2 | • "Sorry this user has been locked out." is shown.<br>• User stays on the Login screen. | **Fail**<br>[BUG-07](#bug-07-p2login-locked-out-check-blocks-similar-usernames-and-can-be-passed-with-capital-letters)<br><sub>User was logged in.</sub> |
 | **Error Scenario** | **Login-TC18**<br><sub>Req: Login 1</sub> | **Login while offline**<br>1. Turn on airplane mode.<br>2. Enter the username and password.<br>3. Tap Login. | username = bod@example.com<br>password = correct password<br>airplane mode on | P2 | • The app does not crash or freeze.<br>• If login fails, a clear message is shown. | Pass<br><sub>User was logged in.</sub> |
@@ -159,7 +159,7 @@ These were left out on purpose, to keep to Login and Checkout.
 | ID | Title | Area | Severity | Priority |
 |---|---|---|---|---|
 | [BUG-01](#bug-01-p0products-app-crashes-when-opening-products-at-some-positions-in-the-list) | App crashes when opening products at some positions in the list | Products | Critical | P0 |
-| [BUG-02](#bug-02-p0login-login-accepts-a-wrong-password-and-unknown-users) | Login accepts a wrong password and unknown users | Login | Critical | P0 |
+| [BUG-02](#bug-02-p0login-login-accepts-an-invalid-username-or-password) | Login accepts an invalid username or password | Login | Critical | P0 |
 | [BUG-03](#bug-03-p1checkout-payment-accepts-incomplete-and-expired-cards) | Payment accepts incomplete and expired cards | Checkout | High | P1 |
 | [BUG-04](#bug-04-p0checkout-full-card-number-is-shown-on-the-review-screen) | Full card number is shown on the review screen | Checkout | High | P0 |
 | [BUG-05](#bug-05-p0checkout-zip-code-does-not-accept-letters) | Zip Code does not accept letters | Checkout | High | P0 |
@@ -191,7 +191,7 @@ These were left out on purpose, to keep to Login and Checkout.
 
 <img src="screenshots/bug-01-crash.png" alt="App keeps stopping" width="240">
 
-### BUG-02: [P0][Login] Login accepts a wrong password and unknown users
+### BUG-02: [P0][Login] Login accepts an invalid username or password
 
 | Severity | Priority | Area | Reproducibility | Found By |
 |---|---|---|---|---|

@@ -16,7 +16,7 @@
 **Blockers (4)**
 
 - **[BUG-01](part-a.md#bug-01-p0products-app-crashes-when-opening-products-at-some-positions-in-the-list):** The app crashes when a customer opens most products.
-- **[BUG-02](part-a.md#bug-02-p0login-login-accepts-a-wrong-password-and-unknown-users):** Anyone can log in to any account with a wrong password.
+- **[BUG-02](part-a.md#bug-02-p0login-login-accepts-an-invalid-username-or-password):** Anyone can log in to any account with a wrong password.
 - **[BUG-04](part-a.md#bug-04-p0checkout-full-card-number-is-shown-on-the-review-screen):** The full card number is shown on the order review screen.
 - **[BUG-05](part-a.md#bug-05-p0checkout-zip-code-does-not-accept-letters):** Customers in the UK cannot enter their postcode.
 
