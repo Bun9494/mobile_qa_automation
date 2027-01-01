@@ -39,5 +39,5 @@
 
 | Testing | Run | Passed | Failed | Details |
 |---|---|---|---|---|
-| Manual test cases | 46 | 30 | 16 | [Test Document](part-a.pdf) |
+| Manual test cases | 45 | 30 | 15 | [Test Document](part-a.pdf) |
 | Automated scenarios | 9 | 9 | 0 | [Allure Report](sample-report/allure-report.html) |

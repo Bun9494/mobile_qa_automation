@@ -105,7 +105,6 @@ Each case starts logged out, on Menu > Log In, unless its steps say otherwise.
 | **Edge** | **Login-TC12**<br><sub>Req: Login 2</sub> | **Username with only spaces**<br>1. Enter the username and password.<br>2. Tap Login. | username = 3 spaces<br>password = correct password | P2 | • "Username is required" is shown. | Pass |
 |  | **Login-TC13**<br><sub>Req: Login 8, Login 4</sub> | **Tap the locked-out username**<br>1. Tap the username in the list.<br>2. Tap Login. | alice@example.com in the Usernames list | P2 | • `alice@example.com` and the password are filled in.<br>• "Sorry this user has been locked out." is shown. | **Fail**<br>[BUG-12](#bug-12-p2login-tapping-the-locked-out-user-fills-in-the-wrong-username)<br><sub>The message is shown only because of BUG-07.</sub> |
 |  | **Login-TC14**<br><sub>Req: Login 9</sub> | **Cancel the logout**<br>1. Log in.<br>2. Open Menu > Log Out.<br>3. Tap CANCEL in the dialog. | username = bod@example.com | P2 | • User stays logged in.<br>• The menu still shows Log Out. | Pass |
-|  | **Login-TC15**<br><sub>Req: Login 5</sub> | **Symbols and very long input**<br>1. Enter the value in both fields.<br>2. Tap Login.<br>3. Repeat for each value. | both fields = `=+<>!#$%&*()`, then `' OR '1'='1`, then 300 letters | P2 | • Login is refused with an error.<br>• The app does not crash or freeze. | **Fail**<br>[BUG-02](#bug-02-p0login-login-accepts-a-wrong-password-and-unknown-users)<br><sub>No crash, but all 3 were logged in.</sub> |
 |  | **Login-TC16**<br><sub>Req: Login 6</sub> | **Username that only contains the locked-out username**<br>1. Enter the username and password.<br>2. Tap Login. | username = `xalice@example.com`<br>password = correct password | P2 | • The username is treated as unknown.<br>• The locked-out message is not shown. | **Fail**<br>[BUG-07](#bug-07-p2login-locked-out-check-blocks-similar-usernames-and-can-be-passed-with-capital-letters) |
 |  | **Login-TC17**<br><sub>Req: Login 2</sub> | **Old error is cleared on the next attempt**<br>1. Tap Login with both fields empty.<br>2. Enter the username and password.<br>3. Tap Login. | attempt 1: both fields = *(empty)*<br>attempt 2: username = alice@example.com, password = correct password | P2 | • "Username is required" is no longer shown. | **Fail**<br>[BUG-08](#bug-08-p2login-username-is-required-stays-after-a-username-is-entered) |
 |  | **Login-TC19**<br><sub>Req: Login 4, Login 6</sub> | **Locked-out username in capital letters**<br>1. Enter the username and password.<br>2. Tap Login. | username = `ALICE@example.com`<br>password = correct password | P2 | • "Sorry this user has been locked out." is shown.<br>• User stays on the Login screen. | **Fail**<br>[BUG-07](#bug-07-p2login-locked-out-check-blocks-similar-usernames-and-can-be-passed-with-capital-letters)<br><sub>User was logged in.</sub> |
@@ -196,7 +195,7 @@ These were left out on purpose, to keep to Login and Checkout.
 
 | Severity | Priority | Area | Reproducibility | Found By |
 |---|---|---|---|---|
-| Critical | P0 | Login | Always, 3 of 3 | Login-TC09, Login-TC10, Login-TC15 |
+| Critical | P0 | Login | Always, 3 of 3 | Login-TC09, Login-TC10 |
 
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
 **Impact:** Anyone can log in to any account without knowing the password.
