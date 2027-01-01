@@ -186,9 +186,9 @@ These were left out on purpose, to keep to Login and Checkout.
 2. Tap the picture of the 2nd product, Sauce Labs Backpack (green).
 
 **Expected:** The product screen opens.
-**Actual:** The app closes. The cart is lost when the app is opened again.
+**Actual:** The app crashes.
 
-**Notes:** The cause is the position, not the product. Products 1, 3, 4, 5 and 6 open. Every product tested from the 7th onwards crashes, for example Sauce Labs Bike Light. Sauce Labs Onesie crashes at position 19, but opens when the list is sorted by price and it is first. The log shows a `NullPointerException` at position 2 and, for later positions, `ArrayIndexOutOfBoundsException: length=6`, both in `ProductCatalogFragment`.
+**Notes:** It depends on the position in the list, not the product. Position 2 crashes, and so does every product tested from position 7 onwards. The log shows a `NullPointerException` at position 2 and, for later positions, `ArrayIndexOutOfBoundsException: length=6`, both in `ProductCatalogFragment`.
 
 <img src="screenshots/bug-01-crash.png" alt="App keeps stopping" width="240">
 
@@ -228,7 +228,7 @@ These were left out on purpose, to keep to Login and Checkout.
 3. Tap Review Order, then Place Order.
 
 **Expected:** "Value looks invalid." is shown on the 3 fields.
-**Actual:** The order is completed. Each wrong value is also accepted on its own.
+**Actual:** The order is completed.
 
 | Invalid card entered | Accepted on the review screen |
 |---|---|
@@ -265,8 +265,10 @@ These were left out on purpose, to keep to Login and Checkout.
 1. Go to the address screen.
 2. Tap Zip Code and try to type the UK postcode TR1 2AB.
 
-**Expected:** The postcode can be typed. The app's own example country is United Kingdom.
-**Actual:** Only a number keyboard is shown, and letters are ignored. UK customers cannot enter their postcode.
+**Expected:** The postcode can be typed.
+**Actual:** Only a number keyboard is shown, and letters are ignored.
+
+**Notes:** The app's own example country is United Kingdom.
 
 <img src="screenshots/bug-05-zip-keyboard.png" alt="Number keyboard" width="240">
 
@@ -284,7 +286,9 @@ These were left out on purpose, to keep to Login and Checkout.
 2. On Checkout Complete, tap the cart icon instead of Continue Shopping.
 
 **Expected:** The cart is empty.
-**Actual:** The ordered product is still in the cart, and checkout can be started again, so a customer could order twice. The cart is emptied only after tapping Continue Shopping.
+**Actual:** The ordered product is still in the cart.
+
+**Notes:** The cart is emptied only after tapping Continue Shopping.
 
 <img src="screenshots/bug-06-cart-after-order.png" alt="Cart after the order" width="240">
 
@@ -295,14 +299,14 @@ These were left out on purpose, to keep to Login and Checkout.
 | Medium | P2 | Login | Always, 3 of 3 | Login-TC16, Login-TC19 |
 
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
-**Impact:** A customer whose username contains a locked-out username cannot log in. A locked-out user can log in by typing a capital letter.
+**Impact:** A customer whose username contains a locked-out username cannot log in. A locked-out user can log in by typing the username as `ALICE@example.com`.
 
 **Steps to Reproduce**
 1. Open Menu > Log In.
-2. Enter `xalice@example.com` and the valid password.
+2. Enter `xalice@example.com` and the correct password.
 3. Tap Login.
 
-**Expected:** The username is treated as unknown, because it is not alice@example.com.
+**Expected:** The locked-out message is not shown, because this is a different username.
 **Actual:** "Sorry this user has been locked out." is shown.
 
 **Notes:** The same happens with `alice@example.comx`. The check also depends on capital letters: `ALICE@example.com` is logged in, although it is the locked-out account (Login-TC19).
@@ -321,7 +325,7 @@ These were left out on purpose, to keep to Login and Checkout.
 **Steps to Reproduce**
 1. Open Menu > Log In.
 2. Tap Login with both fields empty.
-3. Enter `alice@example.com` (the locked-out user) and the valid password.
+3. Enter `alice@example.com` (the locked-out user) and the correct password.
 4. Tap Login.
 
 **Expected:** "Username is required" disappears once a username is entered.
@@ -343,8 +347,8 @@ These were left out on purpose, to keep to Login and Checkout.
 2. On Checkout Complete, press the phone's Back button.
 3. Tap Place Order.
 
-**Expected:** Back leaves checkout, for example to the Products screen. The order that was just placed cannot be placed again.
-**Actual:** The review screen is shown again with the same order and the Place Order button. Tapping it shows Checkout Complete a second time.
+**Expected:** The same order cannot be placed again.
+**Actual:** The review screen is shown again, and the order can be placed a second time.
 
 <img src="screenshots/bug-09-checkout-complete.png" alt="Checkout Complete" width="240"> <img src="screenshots/bug-09-back-on-review.png" alt="Review screen after Back" width="240">
 
@@ -382,7 +386,7 @@ These were left out on purpose, to keep to Login and Checkout.
 3. Read the error message under each field.
 
 **Expected:** "Value looks invalid." is shown under each of the 4 fields.
-**Actual:** Full Name, Expiration Date and Security Code show the message. Card Number turns red and shows the error icon, but no message.
+**Actual:** Card Number turns red but shows no message.
 
 <img src="screenshots/bug-11-card-number-no-message.png" alt="No error message under Card Number" width="240">
 
@@ -401,7 +405,7 @@ These were left out on purpose, to keep to Login and Checkout.
 3. Read the Username field.
 
 **Expected:** The Username field shows `alice@example.com`.
-**Actual:** It shows `alice@example.com (locked out)`. The note from the list is filled in as part of the username.
+**Actual:** It shows `alice@example.com (locked out)`.
 
 <img src="screenshots/bug-12-username-with-label.png" alt="Username field filled in with the locked out note" width="240">
 
