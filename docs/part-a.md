@@ -103,7 +103,7 @@ Each case starts logged out, on Menu > Log In, unless its steps say otherwise.
 |  | **Login-TC10**<br><sub>Req: Login 5</sub> | **Invalid username**<br>1. Enter the username and password.<br>2. Tap Login. | username = nobody@example.com (no such account)<br>password = any value | P1 | • Login is refused with an error. | **Fail**<br>[BUG-02](#bug-02-p0login-login-accepts-an-invalid-username-or-password) |
 |  | **Login-TC11**<br><sub>Req: Login 2</sub> | **Both fields empty**<br>1. Leave both fields empty.<br>2. Tap Login. | username = *(empty)*<br>password = *(empty)* | P2 | • "Username is required" is shown.<br>• User stays on the Login screen. | Pass<br><sub>Only the username error is shown.</sub> |
 | **Edge** | **Login-TC12**<br><sub>Req: Login 2</sub> | **Username with only spaces**<br>1. Enter the username and password.<br>2. Tap Login. | username = 3 spaces<br>password = correct password | P2 | • "Username is required" is shown. | Pass |
-|  | **Login-TC13**<br><sub>Req: Login 8, Login 4</sub> | **Tap the locked-out username**<br>1. Tap the username in the list.<br>2. Tap Login. | alice@example.com in the Usernames list | P2 | • `alice@example.com` and the password are filled in.<br>• "Sorry this user has been locked out." is shown. | **Fail**<br>[BUG-12](#bug-12-p2login-tapping-the-locked-out-user-fills-in-the-wrong-username)<br><sub>The message is shown only because of BUG-07.</sub> |
+|  | **Login-TC13**<br><sub>Req: Login 8</sub> | **Tap the locked-out username**<br>1. Tap the username in the list. | alice@example.com in the Usernames list | P2 | • The Username field shows `alice@example.com`. | **Fail**<br>[BUG-12](#bug-12-p2login-tapping-the-locked-out-user-fills-in-the-wrong-username) |
 |  | **Login-TC14**<br><sub>Req: Login 9</sub> | **Cancel the logout**<br>1. Log in.<br>2. Open Menu > Log Out.<br>3. Tap CANCEL in the dialog. | username = bod@example.com | P2 | • User stays logged in.<br>• The menu still shows Log Out. | Pass |
 |  | **Login-TC16**<br><sub>Req: Login 6</sub> | **Username that only contains the locked-out username**<br>1. Enter the username and password.<br>2. Tap Login. | username = `xalice@example.com`<br>password = correct password | P2 | • The locked-out message is not shown. | **Fail**<br>[BUG-07](#bug-07-p2login-locked-out-check-blocks-similar-usernames-and-can-be-passed-with-capital-letters) |
 |  | **Login-TC17**<br><sub>Req: Login 2</sub> | **Old error is cleared on the next attempt**<br>1. Tap Login with both fields empty.<br>2. Enter the username and password.<br>3. Tap Login. | attempt 1: both fields = *(empty)*<br>attempt 2: username = alice@example.com, password = correct password | P2 | • "Username is required" is no longer shown. | **Fail**<br>[BUG-08](#bug-08-p2login-username-is-required-stays-after-a-username-is-entered) |
@@ -396,7 +396,7 @@ These were left out on purpose, to keep to Login and Checkout.
 | Low | P2 | Login | Always, 3 of 3 | Login-TC13 |
 
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
-**Impact:** The username that is filled in is not a real account. The user is still refused, but only because of BUG-07.
+**Impact:** The app fills in an invalid username.
 
 **Steps to Reproduce**
 1. Open Menu > Log In.
