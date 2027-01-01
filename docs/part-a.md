@@ -207,7 +207,7 @@ These were left out on purpose, to keep to Login and Checkout.
 3. Tap Login.
 
 **Expected:** Login is refused with an error.
-**Actual:** The user is logged in. The same happens with nobody@example.com and any password, and with symbols such as `=+<>!#$%&*()`, `' OR '1'='1` or 300 letters as the username and password.
+**Actual:** The user is logged in with an invalid password.
 
 | Wrong password entered | Logged in |
 |---|---|
