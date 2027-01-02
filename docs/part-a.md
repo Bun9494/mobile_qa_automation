@@ -58,7 +58,7 @@ Each feature has a user story, then the acceptance criteria that must be true fo
 
 | Environment | Details |
 |---|---|
-| App | Sauce Labs My Demo App for Android 2.2.0 (`Test_App.apk`) |
+| App | Sauce Labs My Demo App for Android 2.2.0 (Test\_App.apk) |
 | Device | Pixel 10 Pro XL emulator, Android 17 (API 37) |
 | Network | Online. Login-TC18 uses airplane mode |
 | App state | Fresh start before each case |
@@ -93,17 +93,17 @@ Each case starts logged out, on Menu > Log In, unless its steps say otherwise.
 |  | **Login-TC05**<br><sub>Req: Login 7</sub> | **Password is masked while typing**<br>1. Type the password. | password = any value | P1 | • The password is masked, for example ••••• | Pass |
 |  | **Login-TC02**<br><sub>Req: Login 8</sub> | **Tap a username to fill in the fields**<br>1. Tap the username in the list.<br>2. Tap Login. | bod@example.com in the Usernames list | P2 | • Username and password are filled in.<br>• Products screen is shown. | Pass |
 | **Negative** | **Login-TC07**<br><sub>Req: Login 4<br>Assignment: TC3<br>[Automated](../features/login.feature)</sub> | **Locked-out user**<br>1. Enter the username and password.<br>2. Tap Login. | username = alice@example.com<br>password = correct password | P0 | • "Sorry this user has been locked out." is shown.<br>• User stays on the Login screen. | Pass |
-|  | <a id="login-tc09"></a>**Login-TC09**<br><sub>Req: Login 5</sub> | **Wrong password**<br>1. Enter the username and password.<br>2. Tap Login. | username = bod@example.com<br>password = `wrongpass` | P0 | • Login is refused with an error. | **Fail**<br>[BUG-02](#bug-02-p0login-login-accepts-an-invalid-username-or-password) |
+|  | <a id="login-tc09"></a>**Login-TC09**<br><sub>Req: Login 5</sub> | **Wrong password**<br>1. Enter the username and password.<br>2. Tap Login. | username = bod@example.com<br>password = wrongpass | P0 | • Login is refused with an error. | **Fail**<br>[BUG-02](#bug-02-p0login-login-accepts-an-invalid-username-or-password) |
 |  | **Login-TC06**<br><sub>Req: Login 2<br>Assignment: TC2<br>[Automated](../features/login.feature)</sub> | **Empty username**<br>1. Enter only the password.<br>2. Tap Login. | username = *(empty)*<br>password = correct password | P1 | • "Username is required" is shown.<br>• User stays on the Login screen. | Pass |
 |  | **Login-TC08**<br><sub>Req: Login 3<br>[Automated](../features/login.feature)</sub> | **Empty password**<br>1. Enter only the username.<br>2. Tap Login. | username = bod@example.com<br>password = *(empty)* | P1 | • "Enter Password" is shown.<br>• User stays on the Login screen. | Pass |
 |  | <a id="login-tc10"></a>**Login-TC10**<br><sub>Req: Login 5</sub> | **Invalid username**<br>1. Enter the username and password.<br>2. Tap Login. | username = nobody@example.com (no such account)<br>password = any value | P1 | • Login is refused with an error. | **Fail**<br>[BUG-02](#bug-02-p0login-login-accepts-an-invalid-username-or-password) |
 |  | **Login-TC11**<br><sub>Req: Login 2</sub> | **Both fields empty**<br>1. Leave both fields empty.<br>2. Tap Login. | username = *(empty)*<br>password = *(empty)* | P2 | • "Username is required" is shown.<br>• User stays on the Login screen. | Pass<br><sub>Only the username error is shown.</sub> |
 | **Edge** | **Login-TC12**<br><sub>Req: Login 2</sub> | **Username with only spaces**<br>1. Enter the username and password.<br>2. Tap Login. | username = 3 spaces<br>password = correct password | P2 | • "Username is required" is shown.<br>• User stays on the Login screen. | Pass |
-|  | <a id="login-tc13"></a>**Login-TC13**<br><sub>Req: Login 8</sub> | **Tap the locked-out username**<br>1. Tap the username in the list. | alice@example.com in the Usernames list | P2 | • The Username field shows `alice@example.com`. | **Fail**<br>[BUG-12](#bug-12-p2login-tapping-the-locked-out-user-fills-in-the-wrong-username) |
+|  | <a id="login-tc13"></a>**Login-TC13**<br><sub>Req: Login 8</sub> | **Tap the locked-out username**<br>1. Tap the username in the list. | alice@example.com in the Usernames list | P2 | • The Username field shows alice@example.com. | **Fail**<br>[BUG-12](#bug-12-p2login-tapping-the-locked-out-user-fills-in-the-wrong-username) |
 |  | **Login-TC14**<br><sub>Req: Login 9</sub> | **Cancel the logout**<br>1. Log in.<br>2. Open Menu > Log Out.<br>3. Tap CANCEL in the dialog. | username = bod@example.com | P2 | • User stays logged in.<br>• The menu still shows Log Out. | Pass |
-|  | <a id="login-tc16"></a>**Login-TC16**<br><sub>Req: Login 6</sub> | **Username similar to the locked-out one**<br>1. Enter the username and password.<br>2. Tap Login. | username = `xalice@example.com`<br>password = correct password | P2 | • The locked-out message is not shown. | **Fail**<br>[BUG-07](#bug-07-p2login-locked-out-check-blocks-similar-usernames-and-can-be-passed-with-capital-letters) |
+|  | <a id="login-tc16"></a>**Login-TC16**<br><sub>Req: Login 6</sub> | **Username similar to the locked-out one**<br>1. Enter the username and password.<br>2. Tap Login. | username = xalice@example.com<br>password = correct password | P2 | • The locked-out message is not shown. | **Fail**<br>[BUG-07](#bug-07-p2login-locked-out-check-blocks-similar-usernames-and-can-be-passed-with-capital-letters) |
 |  | <a id="login-tc17"></a>**Login-TC17**<br><sub>Req: Login 2</sub> | **Old error is cleared on the next attempt**<br>1. Tap Login with both fields empty.<br>2. Enter the username and password.<br>3. Tap Login. | attempt 1: both fields = *(empty)*<br>attempt 2: username = alice@example.com, password = correct password | P2 | • "Username is required" is no longer shown. | **Fail**<br>[BUG-08](#bug-08-p2login-username-is-required-stays-after-a-username-is-entered) |
-|  | <a id="login-tc19"></a>**Login-TC19**<br><sub>Req: Login 4, Login 6</sub> | **Locked-out username in capital letters**<br>1. Enter the username and password.<br>2. Tap Login. | username = `ALICE@example.com`<br>password = correct password | P2 | • "Sorry this user has been locked out." is shown.<br>• User stays on the Login screen. | **Fail**<br>[BUG-07](#bug-07-p2login-locked-out-check-blocks-similar-usernames-and-can-be-passed-with-capital-letters)<br><sub>User was logged in.</sub> |
+|  | <a id="login-tc19"></a>**Login-TC19**<br><sub>Req: Login 4, Login 6</sub> | **Locked-out username in capital letters**<br>1. Enter the username and password.<br>2. Tap Login. | username = ALICE@example.com<br>password = correct password | P2 | • "Sorry this user has been locked out." is shown.<br>• User stays on the Login screen. | **Fail**<br>[BUG-07](#bug-07-p2login-locked-out-check-blocks-similar-usernames-and-can-be-passed-with-capital-letters)<br><sub>User was logged in.</sub> |
 | **Error Scenario** | **Login-TC18**<br><sub>Req: Login 1</sub> | **Login while offline**<br>1. Turn on airplane mode.<br>2. Enter the username and password.<br>3. Tap Login. | username = bod@example.com<br>password = correct password<br>airplane mode on | P2 | • The app does not crash or freeze.<br>• If login fails, a clear message is shown. | Pass<br><sub>User was logged in.</sub> |
 
 ### Checkout
@@ -194,7 +194,7 @@ Each case starts logged in as the normal user (bod@example.com), with one produc
 
 **Steps to Reproduce**
 1. Open Menu > Log In.
-2. Enter bod@example.com and the password `wrongpass`.
+2. Enter bod@example.com and the password wrongpass.
 3. Tap Login.
 
 **Expected:** Login is refused with an error.
@@ -221,7 +221,7 @@ Each case starts logged in as the normal user (bod@example.com), with one produc
 
 **Steps to Reproduce**
 1. Add a product, log in and enter a valid address.
-2. Enter card number `4111`, expiration date `01/20` and security code `12`.
+2. Enter card number 4111, expiration date 01/20 and security code 12.
 3. Tap Review Order, then Place Order.
 
 **Expected:** "Value looks invalid." is shown on the 3 fields.
@@ -299,7 +299,7 @@ Each case starts logged in as the normal user (bod@example.com), with one produc
 | Medium | P2 | Login | Always, 3 of 3 |
 
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
-**Impact:** A customer whose username contains a locked-out username cannot log in. A locked-out user can log in by typing the username as `ALICE@example.com`.
+**Impact:** A customer whose username contains a locked-out username cannot log in. A locked-out user can log in by typing the username as ALICE@example.com.
 
 **Test Cases:**
 
@@ -308,7 +308,7 @@ Each case starts logged in as the normal user (bod@example.com), with one produc
 
 **Steps to Reproduce**
 1. Open Menu > Log In.
-2. Enter `xalice@example.com` and the correct password.
+2. Enter xalice@example.com and the correct password.
 3. Tap Login.
 
 **Expected:** The locked-out message is not shown, because this is a different username.
@@ -331,7 +331,7 @@ Each case starts logged in as the normal user (bod@example.com), with one produc
 **Steps to Reproduce**
 1. Open Menu > Log In.
 2. Tap Login with both fields empty.
-3. Enter `alice@example.com` (the locked-out user) and the correct password.
+3. Enter alice@example.com (the locked-out user) and the correct password.
 4. Tap Login.
 
 **Expected:** "Username is required" disappears once a username is entered.
@@ -414,8 +414,8 @@ Each case starts logged in as the normal user (bod@example.com), with one produc
 2. Tap alice@example.com (locked out) in the Usernames list.
 3. Read the Username field.
 
-**Expected:** The Username field shows `alice@example.com`.
-**Actual:** It shows `alice@example.com (locked out)`.
+**Expected:** The Username field shows alice@example.com.
+**Actual:** It shows "alice@example.com (locked out)".
 
 <img src="screenshots/bug-12-username-with-label.png" alt="Username field filled in with the locked out note" width="240">
 
@@ -432,9 +432,9 @@ Login and checkout do not seem to call a backend in this app: logging in and pla
 
 | ID | Request | Test Case | Expected Result |
 |---|---|---|---|
-| **API-TC01** | `POST /login` | Valid username and password | 200 and a token |
-| **API-TC02** | `POST /login` | Wrong password | 401, no token |
-| **API-TC03** | `POST /login` | Locked-out account | 403 and the locked-out message |
-| **API-TC04** | `POST /login` | Empty username | 400, "Username is required" |
-| **API-TC05** | `POST /orders` | Valid address and card | 201 and an order ID |
-| **API-TC06** | `POST /orders` | Required address field missing | 400, no order is created |
+| **API-TC01** | POST /login | Valid username and password | 200 and a token |
+| **API-TC02** | POST /login | Wrong password | 401, no token |
+| **API-TC03** | POST /login | Locked-out account | 403 and the locked-out message |
+| **API-TC04** | POST /login | Empty username | 400, "Username is required" |
+| **API-TC05** | POST /orders | Valid address and card | 201 and an order ID |
+| **API-TC06** | POST /orders | Required address field missing | 400, no order is created |
