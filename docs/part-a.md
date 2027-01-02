@@ -67,13 +67,9 @@ Each feature has a user story, then the acceptance criteria that must be true fo
 |---|---|
 | Normal user | bod@example.com |
 | Locked-out user | alice@example.com |
-| Password | As given in the assignment (kept in `.env`, not here) |
+| Correct password | The one given in the assignment |
 | Address | Zoe Tester, 1 High Street, Truro, 12345, United Kingdom |
 | Card | Zoe Tester, 4111 1111 1111 1111, 12/30, 123 |
-
-In the test cases, the correct password is the one given in the assignment. *(empty)* means the field is left blank.
-
-The automated tests use the same data (`config/test_data.json` and `.env`).
 
 ### Priority
 
