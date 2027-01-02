@@ -146,13 +146,12 @@ Each case starts logged in as the normal user (bod@example.com), with one produc
 
 ### Not Covered
 
-These were left out on purpose, to keep to Login and Checkout.
-
-- **Products catalogue.** It was explored but no test cases were designed for it. BUG-01 was found there, and sorting by price is automated as B2.
-- **Cart navigation.** Go Shopping, and the cart icon on each screen.
-- **Billing address option** on the payment screen.
-- **Less common checkout paths.** The Back button on the address and payment screens, the same product in two colours, and very large quantities.
-- **Other devices.** Only one Android emulator was used. iOS and tablets were not tested.
+- Products screen (only explored, which is how BUG-01 was found)
+- Billing address on the payment screen
+- Back button on the address and payment screens
+- Same product in two colours
+- Very large quantities
+- iOS, tablets and other Android devices
 
 ## 3. Bugs
 
