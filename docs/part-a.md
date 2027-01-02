@@ -1,7 +1,7 @@
 # Part A: Requirements, Test Cases and Bugs
 
 **App:** Sauce Labs My Demo App for Android 2.2.0
-**Tested on:** Android 17 emulator (Pixel 10 Pro XL), 17 to 31 December 2026
+**Tested on:** Android 17 emulator (Pixel 10 Pro XL), 17 December 2026 to 2 January 2027
 
 ## 1. Requirements
 
@@ -163,9 +163,9 @@ Each case starts logged in as the normal user (bod@example.com), with one produc
 |---|---|---|---|
 | Critical | P0 | Products | Always, 3 of 3 |
 
+**Test Case:** Exploratory testing  
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
-**Impact:** Customers cannot view or buy most products, and the cart is lost.  
-**Test Case:** Exploratory testing
+**Impact:** Customers cannot view or buy most products, and the cart is lost.
 
 **Steps to Reproduce**
 1. Open the app and stay on the Products screen.
@@ -184,13 +184,13 @@ Each case starts logged in as the normal user (bod@example.com), with one produc
 |---|---|---|---|
 | Critical | P0 | Login | Always, 3 of 3 |
 
-**Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
-**Impact:** Anyone can log in to any account without knowing the password.
-
 **Test Cases:**
 
 - [Login-TC09](#login-tc09) - Wrong password
 - [Login-TC10](#login-tc10) - Invalid username
+
+**Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
+**Impact:** Anyone can log in to any account without knowing the password.
 
 **Steps to Reproduce**
 1. Open Menu > Log In.
@@ -210,14 +210,14 @@ Each case starts logged in as the normal user (bod@example.com), with one produc
 |---|---|---|---|
 | High | P1 | Checkout | Always, 3 of 3 |
 
-**Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
-**Impact:** Orders are placed with payment details that cannot be charged.
-
 **Test Cases:**
 
 - [Checkout-TC08](#checkout-tc08) - Incomplete card number
 - [Checkout-TC09](#checkout-tc09) - Expired card
 - [Checkout-TC12](#checkout-tc12) - 2-digit security code
+
+**Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
+**Impact:** Orders are placed with payment details that cannot be charged.
 
 **Steps to Reproduce**
 1. Add a product, log in and enter a valid address.
@@ -237,12 +237,12 @@ Each case starts logged in as the normal user (bod@example.com), with one produc
 |---|---|---|---|
 | High | P0 | Checkout | Always, 3 of 3 |
 
+**Test Case:** [Checkout-TC16](#checkout-tc16) - Card number is masked on the order review screen  
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
-**Impact:** The full card number can be read by anyone who sees the screen or a screenshot of it. Nothing stops working, but card data must not be shown, so it is fixed first.  
-**Test Case:** [Checkout-TC16](#checkout-tc16) - Card number is masked on the order review screen
+**Impact:** Anyone who sees the screen can read the full card number.
 
 **Steps to Reproduce**
-1. Check out with card number 4111 1111 1111 1111.
+1. Go through checkout with card number 4111 1111 1111 1111.
 2. Check Payment Method on the order review screen.
 
 **Expected:** Only the last 4 digits are shown.
@@ -256,9 +256,9 @@ Each case starts logged in as the normal user (bod@example.com), with one produc
 |---|---|---|---|
 | High | P0 | Checkout | Always, 3 of 3 |
 
+**Test Case:** [Checkout-TC13](#checkout-tc13) - Zip code with letters  
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
-**Impact:** Customers in countries with letters in the postcode, such as the United Kingdom, cannot enter their address.  
-**Test Case:** [Checkout-TC13](#checkout-tc13) - Zip code with letters
+**Impact:** Customers in countries with letters in the postcode, such as the United Kingdom, cannot enter their address.
 
 **Steps to Reproduce**
 1. Go to the address screen.
@@ -277,9 +277,9 @@ Each case starts logged in as the normal user (bod@example.com), with one produc
 |---|---|---|---|
 | Medium | P1 | Checkout | Always, 3 of 3 |
 
+**Test Case:** [Checkout-TC15](#checkout-tc15) - Cart is empty after the order  
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
-**Impact:** A customer can place the same order twice by mistake.  
-**Test Case:** [Checkout-TC15](#checkout-tc15) - Cart is empty after the order
+**Impact:** A customer can place the same order twice by mistake.
 
 **Steps to Reproduce**
 1. Complete an order.
@@ -298,13 +298,13 @@ Each case starts logged in as the normal user (bod@example.com), with one produc
 |---|---|---|---|
 | Medium | P2 | Login | Always, 3 of 3 |
 
-**Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
-**Impact:** A customer whose username contains a locked-out username cannot log in. A locked-out user can log in by typing the username as ALICE@example.com.
-
 **Test Cases:**
 
 - [Login-TC16](#login-tc16) - Username similar to the locked-out one
 - [Login-TC19](#login-tc19) - Locked-out username in capital letters
+
+**Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
+**Impact:** A customer whose username contains a locked-out username cannot log in. A locked-out user can log in by typing the username as ALICE@example.com.
 
 **Steps to Reproduce**
 1. Open Menu > Log In.
@@ -324,9 +324,9 @@ Each case starts logged in as the normal user (bod@example.com), with one produc
 |---|---|---|---|
 | Low | P2 | Login | Always, 3 of 3 |
 
+**Test Case:** [Login-TC17](#login-tc17) - Old error is cleared on the next attempt  
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
-**Impact:** The screen shows an error that no longer applies, which can confuse the user.  
-**Test Case:** [Login-TC17](#login-tc17) - Old error is cleared on the next attempt
+**Impact:** The screen shows an error that no longer applies, which can confuse the user.
 
 **Steps to Reproduce**
 1. Open Menu > Log In.
@@ -345,9 +345,9 @@ Each case starts logged in as the normal user (bod@example.com), with one produc
 |---|---|---|---|
 | Medium | P1 | Checkout | Always, 3 of 3 |
 
+**Test Case:** [Checkout-TC25](#checkout-tc25) - Back button after the order is placed  
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
-**Impact:** A customer who presses Back after ordering can place the same order a second time.  
-**Test Case:** [Checkout-TC25](#checkout-tc25) - Back button after the order is placed
+**Impact:** A customer who presses Back after ordering can place the same order a second time.
 
 **Steps to Reproduce**
 1. Add a product, go through checkout and tap Place Order.
@@ -365,9 +365,9 @@ Each case starts logged in as the normal user (bod@example.com), with one produc
 |---|---|---|---|
 | Low | P2 | Checkout | Always, 3 of 3 |
 
+**Test Case:** [Checkout-TC07](#checkout-tc07) - Empty address  
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
-**Impact:** The customer is not told what to enter. Nothing is blocked, because the field is still marked in red.  
-**Test Case:** [Checkout-TC07](#checkout-tc07) - Empty address
+**Impact:** The customer is not told clearly what to enter.
 
 **Steps to Reproduce**
 1. Add a product, proceed to checkout and log in.
@@ -385,9 +385,9 @@ Each case starts logged in as the normal user (bod@example.com), with one produc
 |---|---|---|---|
 | Low | P2 | Checkout | Always, 3 of 3 |
 
+**Test Case:** [Checkout-TC11](#checkout-tc11) - Empty payment fields  
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
-**Impact:** The customer sees a red field but is not told what is wrong with it. Nothing is blocked, because the order cannot continue.  
-**Test Case:** [Checkout-TC11](#checkout-tc11) - Empty payment fields
+**Impact:** The customer sees a red field but is not told what is wrong.
 
 **Steps to Reproduce**
 1. Add a product, proceed to checkout, log in and enter a valid address.
@@ -405,9 +405,9 @@ Each case starts logged in as the normal user (bod@example.com), with one produc
 |---|---|---|---|
 | Low | P2 | Login | Always, 3 of 3 |
 
+**Test Case:** [Login-TC13](#login-tc13) - Tap the locked-out username  
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
-**Impact:** The app fills in an invalid username.  
-**Test Case:** [Login-TC13](#login-tc13) - Tap the locked-out username
+**Impact:** The app fills in an invalid username.
 
 **Steps to Reproduce**
 1. Open Menu > Log In.
@@ -424,7 +424,7 @@ Each case starts logged in as the normal user (bod@example.com), with one produc
 These are not reported as bugs, because they look intended in a demo app.
 
 - **Sample usernames and the password are shown on the Login screen.** The screen text says they are there to be used. In a real app this would be a critical security issue.
-- **visual@example.com is a third account that the assignment does not list.** It logs in, but the Products screen then shows wrong pictures and prices that change on every login, for example $12.34 instead of $29.99 for the Sauce Labs Backpack. It looks like an account made for visual testing, so it was not used in the test cases.
+- **visual@example.com is a third account that is not in the assignment.** After logging in, the Products screen shows wrong pictures and prices. It looks like it was made for visual testing, so I did not use it.
 
 ## 4. API Test Cases (Design)
 
