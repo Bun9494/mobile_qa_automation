@@ -142,29 +142,30 @@ Each case starts logged in as the normal user (bod@example.com), with one produc
 
 ## 3. Bugs
 
-| ID | Title | Found By | Area | Severity | Priority |
-|---|---|---|---|---|---|
-| [BUG-01](#bug-01-p0products-app-crashes-when-opening-products-at-some-positions-in-the-list) | App crashes when opening products at some positions in the list | Exploratory testing | Products | Critical | P0 |
-| [BUG-02](#bug-02-p0login-login-accepts-an-invalid-username-or-password) | Login accepts an invalid username or password | [Login-TC09](#login-tc09), [Login-TC10](#login-tc10) | Login | Critical | P0 |
-| [BUG-03](#bug-03-p1checkout-payment-accepts-incomplete-and-expired-cards) | Payment accepts incomplete and expired cards | [Checkout-TC08](#checkout-tc08), [Checkout-TC09](#checkout-tc09), [Checkout-TC12](#checkout-tc12) | Checkout | High | P1 |
-| [BUG-04](#bug-04-p0checkout-full-card-number-is-shown-on-the-order-review-screen) | Full card number is shown on the order review screen | [Checkout-TC16](#checkout-tc16) | Checkout | High | P0 |
-| [BUG-05](#bug-05-p0checkout-zip-code-does-not-accept-letters) | Zip Code does not accept letters | [Checkout-TC13](#checkout-tc13) | Checkout | High | P0 |
-| [BUG-06](#bug-06-p1checkout-cart-still-holds-the-order-on-the-checkout-complete-screen) | Cart still holds the order on the Checkout Complete screen | [Checkout-TC15](#checkout-tc15) | Checkout | Medium | P1 |
-| [BUG-07](#bug-07-p2login-locked-out-check-blocks-similar-usernames-and-can-be-passed-with-capital-letters) | Locked-out check blocks similar usernames and can be passed with capital letters | [Login-TC16](#login-tc16), [Login-TC19](#login-tc19) | Login | Medium | P2 |
-| [BUG-08](#bug-08-p2login-username-is-required-stays-after-a-username-is-entered) | "Username is required" stays after a username is entered | [Login-TC17](#login-tc17) | Login | Low | P2 |
-| [BUG-09](#bug-09-p1checkout-back-from-checkout-complete-returns-to-the-order-review-screen-and-the-order-can-be-placed-again) | Back from Checkout Complete returns to the order review screen, and the order can be placed again | [Checkout-TC25](#checkout-tc25) | Checkout | Medium | P1 |
-| [BUG-10](#bug-10-p2checkout-error-messages-for-zip-code-and-country-are-incomplete) | Error messages for Zip Code and Country are incomplete | [Checkout-TC07](#checkout-tc07) | Checkout | Low | P2 |
-| [BUG-11](#bug-11-p2checkout-card-number-shows-no-error-message-when-it-is-empty) | Card Number shows no error message when it is empty | [Checkout-TC11](#checkout-tc11) | Checkout | Low | P2 |
-| [BUG-12](#bug-12-p2login-tapping-the-locked-out-user-fills-in-the-wrong-username) | Tapping the locked-out user fills in the wrong username | [Login-TC13](#login-tc13) | Login | Low | P2 |
+| ID | Title | Area | Severity | Priority |
+|---|---|---|---|---|
+| [BUG-01](#bug-01-p0products-app-crashes-when-opening-products-at-some-positions-in-the-list) | App crashes when opening products at some positions in the list | Products | Critical | P0 |
+| [BUG-02](#bug-02-p0login-login-accepts-an-invalid-username-or-password) | Login accepts an invalid username or password | Login | Critical | P0 |
+| [BUG-03](#bug-03-p1checkout-payment-accepts-incomplete-and-expired-cards) | Payment accepts incomplete and expired cards | Checkout | High | P1 |
+| [BUG-04](#bug-04-p0checkout-full-card-number-is-shown-on-the-order-review-screen) | Full card number is shown on the order review screen | Checkout | High | P0 |
+| [BUG-05](#bug-05-p0checkout-zip-code-does-not-accept-letters) | Zip Code does not accept letters | Checkout | High | P0 |
+| [BUG-06](#bug-06-p1checkout-cart-still-holds-the-order-on-the-checkout-complete-screen) | Cart still holds the order on the Checkout Complete screen | Checkout | Medium | P1 |
+| [BUG-07](#bug-07-p2login-locked-out-check-blocks-similar-usernames-and-can-be-passed-with-capital-letters) | Locked-out check blocks similar usernames and can be passed with capital letters | Login | Medium | P2 |
+| [BUG-08](#bug-08-p2login-username-is-required-stays-after-a-username-is-entered) | "Username is required" stays after a username is entered | Login | Low | P2 |
+| [BUG-09](#bug-09-p1checkout-back-from-checkout-complete-returns-to-the-order-review-screen-and-the-order-can-be-placed-again) | Back from Checkout Complete returns to the order review screen, and the order can be placed again | Checkout | Medium | P1 |
+| [BUG-10](#bug-10-p2checkout-error-messages-for-zip-code-and-country-are-incomplete) | Error messages for Zip Code and Country are incomplete | Checkout | Low | P2 |
+| [BUG-11](#bug-11-p2checkout-card-number-shows-no-error-message-when-it-is-empty) | Card Number shows no error message when it is empty | Checkout | Low | P2 |
+| [BUG-12](#bug-12-p2login-tapping-the-locked-out-user-fills-in-the-wrong-username) | Tapping the locked-out user fills in the wrong username | Login | Low | P2 |
 
 ### BUG-01: [P0][Products] App crashes when opening products at some positions in the list
 
-| Severity | Priority | Area | Reproducibility | Found By |
-|---|---|---|---|---|
-| Critical | P0 | Products | Always, 3 of 3 | Exploratory testing |
+| Severity | Priority | Area | Reproducibility |
+|---|---|---|---|
+| Critical | P0 | Products | Always, 3 of 3 |
 
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
-**Impact:** Customers cannot view or buy most products, and the cart is lost.
+**Impact:** Customers cannot view or buy most products, and the cart is lost.  
+**Test Case:** Exploratory testing
 
 **Steps to Reproduce**
 1. Open the app and stay on the Products screen.
@@ -173,18 +174,23 @@ Each case starts logged in as the normal user (bod@example.com), with one produc
 **Expected:** The product screen opens.
 **Actual:** The app crashes.
 
-**Notes:** It depends on the position in the list, not the product. Position 2 crashes, and so does every product tested from position 7 onwards. The log shows a `NullPointerException` at position 2 and, for later positions, `ArrayIndexOutOfBoundsException: length=6`, both in `ProductCatalogFragment`.
+**Notes:** The 2nd product crashes, and so does every product I tested from the 7th onwards. One product crashed in 19th place, but opened fine when I sorted it to the top.
 
 <img src="screenshots/bug-01-crash.png" alt="App keeps stopping" width="240">
 
 ### BUG-02: [P0][Login] Login accepts an invalid username or password
 
-| Severity | Priority | Area | Reproducibility | Found By |
-|---|---|---|---|---|
-| Critical | P0 | Login | Always, 3 of 3 | [Login-TC09](#login-tc09), [Login-TC10](#login-tc10) |
+| Severity | Priority | Area | Reproducibility |
+|---|---|---|---|
+| Critical | P0 | Login | Always, 3 of 3 |
 
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
 **Impact:** Anyone can log in to any account without knowing the password.
+
+**Test Cases:**
+
+- [Login-TC09](#login-tc09) - Wrong password
+- [Login-TC10](#login-tc10) - Invalid username
 
 **Steps to Reproduce**
 1. Open Menu > Log In.
@@ -200,12 +206,18 @@ Each case starts logged in as the normal user (bod@example.com), with one produc
 
 ### BUG-03: [P1][Checkout] Payment accepts incomplete and expired cards
 
-| Severity | Priority | Area | Reproducibility | Found By |
-|---|---|---|---|---|
-| High | P1 | Checkout | Always, 3 of 3 | [Checkout-TC08](#checkout-tc08), [Checkout-TC09](#checkout-tc09), [Checkout-TC12](#checkout-tc12) |
+| Severity | Priority | Area | Reproducibility |
+|---|---|---|---|
+| High | P1 | Checkout | Always, 3 of 3 |
 
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
 **Impact:** Orders are placed with payment details that cannot be charged.
+
+**Test Cases:**
+
+- [Checkout-TC08](#checkout-tc08) - Incomplete card number
+- [Checkout-TC09](#checkout-tc09) - Expired card
+- [Checkout-TC12](#checkout-tc12) - 2-digit security code
 
 **Steps to Reproduce**
 1. Add a product, log in and enter a valid address.
@@ -221,12 +233,13 @@ Each case starts logged in as the normal user (bod@example.com), with one produc
 
 ### BUG-04: [P0][Checkout] Full card number is shown on the order review screen
 
-| Severity | Priority | Area | Reproducibility | Found By |
-|---|---|---|---|---|
-| High | P0 | Checkout | Always, 3 of 3 | [Checkout-TC16](#checkout-tc16) |
+| Severity | Priority | Area | Reproducibility |
+|---|---|---|---|
+| High | P0 | Checkout | Always, 3 of 3 |
 
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
-**Impact:** The full card number can be read by anyone who sees the screen or a screenshot of it. Nothing stops working, but card data must not be shown, so it is fixed first.
+**Impact:** The full card number can be read by anyone who sees the screen or a screenshot of it. Nothing stops working, but card data must not be shown, so it is fixed first.  
+**Test Case:** [Checkout-TC16](#checkout-tc16) - Card number is masked on the order review screen
 
 **Steps to Reproduce**
 1. Check out with card number 4111 1111 1111 1111.
@@ -239,12 +252,13 @@ Each case starts logged in as the normal user (bod@example.com), with one produc
 
 ### BUG-05: [P0][Checkout] Zip Code does not accept letters
 
-| Severity | Priority | Area | Reproducibility | Found By |
-|---|---|---|---|---|
-| High | P0 | Checkout | Always, 3 of 3 | [Checkout-TC13](#checkout-tc13) |
+| Severity | Priority | Area | Reproducibility |
+|---|---|---|---|
+| High | P0 | Checkout | Always, 3 of 3 |
 
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
-**Impact:** Customers in countries with letters in the postcode, such as the United Kingdom, cannot enter their address.
+**Impact:** Customers in countries with letters in the postcode, such as the United Kingdom, cannot enter their address.  
+**Test Case:** [Checkout-TC13](#checkout-tc13) - Zip code with letters
 
 **Steps to Reproduce**
 1. Go to the address screen.
@@ -259,12 +273,13 @@ Each case starts logged in as the normal user (bod@example.com), with one produc
 
 ### BUG-06: [P1][Checkout] Cart still holds the order on the Checkout Complete screen
 
-| Severity | Priority | Area | Reproducibility | Found By |
-|---|---|---|---|---|
-| Medium | P1 | Checkout | Always, 3 of 3 | [Checkout-TC15](#checkout-tc15) |
+| Severity | Priority | Area | Reproducibility |
+|---|---|---|---|
+| Medium | P1 | Checkout | Always, 3 of 3 |
 
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
-**Impact:** A customer can place the same order twice by mistake.
+**Impact:** A customer can place the same order twice by mistake.  
+**Test Case:** [Checkout-TC15](#checkout-tc15) - Cart is empty after the order
 
 **Steps to Reproduce**
 1. Complete an order.
@@ -279,12 +294,17 @@ Each case starts logged in as the normal user (bod@example.com), with one produc
 
 ### BUG-07: [P2][Login] Locked-out check blocks similar usernames and can be passed with capital letters
 
-| Severity | Priority | Area | Reproducibility | Found By |
-|---|---|---|---|---|
-| Medium | P2 | Login | Always, 3 of 3 | [Login-TC16](#login-tc16), [Login-TC19](#login-tc19) |
+| Severity | Priority | Area | Reproducibility |
+|---|---|---|---|
+| Medium | P2 | Login | Always, 3 of 3 |
 
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
 **Impact:** A customer whose username contains a locked-out username cannot log in. A locked-out user can log in by typing the username as `ALICE@example.com`.
+
+**Test Cases:**
+
+- [Login-TC16](#login-tc16) - Username similar to the locked-out one
+- [Login-TC19](#login-tc19) - Locked-out username in capital letters
 
 **Steps to Reproduce**
 1. Open Menu > Log In.
@@ -294,18 +314,19 @@ Each case starts logged in as the normal user (bod@example.com), with one produc
 **Expected:** The locked-out message is not shown, because this is a different username.
 **Actual:** "Sorry this user has been locked out." is shown.
 
-**Notes:** The same happens with `alice@example.comx`. The check also depends on capital letters: `ALICE@example.com` is logged in, although it is the locked-out account (Login-TC19).
+**Notes:** The same happens with alice@example.comx.
 
 <img src="screenshots/bug-07-locked-out-partial-match.png" alt="Locked-out message for a different username" width="240">
 
 ### BUG-08: [P2][Login] "Username is required" stays after a username is entered
 
-| Severity | Priority | Area | Reproducibility | Found By |
-|---|---|---|---|---|
-| Low | P2 | Login | Always, 3 of 3 | [Login-TC17](#login-tc17) |
+| Severity | Priority | Area | Reproducibility |
+|---|---|---|---|
+| Low | P2 | Login | Always, 3 of 3 |
 
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
-**Impact:** The screen shows an error that no longer applies, which can confuse the user.
+**Impact:** The screen shows an error that no longer applies, which can confuse the user.  
+**Test Case:** [Login-TC17](#login-tc17) - Old error is cleared on the next attempt
 
 **Steps to Reproduce**
 1. Open Menu > Log In.
@@ -320,12 +341,13 @@ Each case starts logged in as the normal user (bod@example.com), with one produc
 
 ### BUG-09: [P1][Checkout] Back from Checkout Complete returns to the order review screen, and the order can be placed again
 
-| Severity | Priority | Area | Reproducibility | Found By |
-|---|---|---|---|---|
-| Medium | P1 | Checkout | Always, 3 of 3 | [Checkout-TC25](#checkout-tc25) |
+| Severity | Priority | Area | Reproducibility |
+|---|---|---|---|
+| Medium | P1 | Checkout | Always, 3 of 3 |
 
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
-**Impact:** A customer who presses Back after ordering can place the same order a second time.
+**Impact:** A customer who presses Back after ordering can place the same order a second time.  
+**Test Case:** [Checkout-TC25](#checkout-tc25) - Back button after the order is placed
 
 **Steps to Reproduce**
 1. Add a product, go through checkout and tap Place Order.
@@ -339,12 +361,13 @@ Each case starts logged in as the normal user (bod@example.com), with one produc
 
 ### BUG-10: [P2][Checkout] Error messages for Zip Code and Country are incomplete
 
-| Severity | Priority | Area | Reproducibility | Found By |
-|---|---|---|---|---|
-| Low | P2 | Checkout | Always, 3 of 3 | [Checkout-TC07](#checkout-tc07) |
+| Severity | Priority | Area | Reproducibility |
+|---|---|---|---|
+| Low | P2 | Checkout | Always, 3 of 3 |
 
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
-**Impact:** The customer is not told what to enter. Nothing is blocked, because the field is still marked in red.
+**Impact:** The customer is not told what to enter. Nothing is blocked, because the field is still marked in red.  
+**Test Case:** [Checkout-TC07](#checkout-tc07) - Empty address
 
 **Steps to Reproduce**
 1. Add a product, proceed to checkout and log in.
@@ -358,12 +381,13 @@ Each case starts logged in as the normal user (bod@example.com), with one produc
 
 ### BUG-11: [P2][Checkout] Card Number shows no error message when it is empty
 
-| Severity | Priority | Area | Reproducibility | Found By |
-|---|---|---|---|---|
-| Low | P2 | Checkout | Always, 3 of 3 | [Checkout-TC11](#checkout-tc11) |
+| Severity | Priority | Area | Reproducibility |
+|---|---|---|---|
+| Low | P2 | Checkout | Always, 3 of 3 |
 
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
-**Impact:** The customer sees a red field but is not told what is wrong with it. Nothing is blocked, because the order cannot continue.
+**Impact:** The customer sees a red field but is not told what is wrong with it. Nothing is blocked, because the order cannot continue.  
+**Test Case:** [Checkout-TC11](#checkout-tc11) - Empty payment fields
 
 **Steps to Reproduce**
 1. Add a product, proceed to checkout, log in and enter a valid address.
@@ -377,12 +401,13 @@ Each case starts logged in as the normal user (bod@example.com), with one produc
 
 ### BUG-12: [P2][Login] Tapping the locked-out user fills in the wrong username
 
-| Severity | Priority | Area | Reproducibility | Found By |
-|---|---|---|---|---|
-| Low | P2 | Login | Always, 3 of 3 | [Login-TC13](#login-tc13) |
+| Severity | Priority | Area | Reproducibility |
+|---|---|---|---|
+| Low | P2 | Login | Always, 3 of 3 |
 
 **Environment:** App 2.2.0, Android 17 emulator (Pixel 10 Pro XL)  
-**Impact:** The app fills in an invalid username.
+**Impact:** The app fills in an invalid username.  
+**Test Case:** [Login-TC13](#login-tc13) - Tap the locked-out username
 
 **Steps to Reproduce**
 1. Open Menu > Log In.
