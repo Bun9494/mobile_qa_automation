@@ -144,15 +144,6 @@ Each case starts logged in as the normal user (bod@example.com), with one produc
 |  | **Checkout-TC23**<br><sub>Req: Checkout 1</sub> | **App closed and opened again during checkout**<br>1. Add a product and go to the address screen.<br>2. Fill in the address.<br>3. Close the app completely.<br>4. Open the app again. | username = bod@example.com<br>valid address | P2 | • The app opens without a crash.<br>• The user can start checkout again. | Pass<br><sub>The cart was emptied and the user was logged out. See the product owner questions.</sub> |
 |  | **Checkout-TC26**<br><sub>Req: Checkout 4</sub> | **Phone rotated on the address screen**<br>1. Fill in the address.<br>2. Rotate the phone to landscape, then back. | valid address | P2 | • The entered values are kept. | Pass<br><sub>The app stays in portrait.</sub> |
 
-### Not Covered
-
-- Products screen (only explored, which is how BUG-01 was found)
-- Billing address on the payment screen
-- Back button on the address and payment screens
-- Same product in two colours
-- Very large quantities
-- iOS, tablets and other Android devices
-
 ## 3. Bugs
 
 | ID | Title | Area | Severity | Priority |
